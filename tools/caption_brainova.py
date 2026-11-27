@@ -6,17 +6,9 @@ Pemakaian:
 
 words.json: daftar {"w": kata, "s": detik_mulai, "e": detik_selesai}
             (output timing.py dari skill stickman-world-short-v2).
-Kata kunci: kalau di naskah sebuah kata ditulis *seperti ini*, kata itu yang disorot kuning.
-            Kalau tidak ada tanda, dipilih otomatis (angka > kata terpanjang yang bukan kata umum).
+Warna: kata yang sedang diucapkan VO menyala kuning, lalu pindah ke kata berikutnya (gaya karaoke).
 """
 import argparse, json, os, re, subprocess, sys
-
-STOP = set("""
-ada adalah agar akan aku anda apa atau bagi bahwa baru begitu belum bisa buat dalam dan dari dengan di dia
-ini itu jadi jika juga kalau kami kamu kan karena ke kita lagi lalu mau maka masih mereka meski nah oleh pada
-para saat saja sama sampai sang satu se sebagai sedang sejak semua sendiri seperti si sudah supaya tak tapi
-tetapi tidak untuk yang ya pun lah kah nya tuh sih deh dong kok
-""".split())
 
 YELLOW = "&H1AE8FF&"   # #FFE81A dalam urutan BGR
 WHITE = "&HFFFFFF&"
@@ -25,12 +17,11 @@ WHITE = "&HFFFFFF&"
 def clean(word):
     """Huruf kapital, buang tanda baca di tepi, angka seperti 3.00 / 500.000 tetap utuh."""
     w = word.strip()
-    star = w.startswith("*") or w.rstrip(".,!?;:\"'”)").endswith("*")
     w = w.replace("*", "")
     w = re.sub(r"^[\"'“‘(\[]+", "", w)
     w = re.sub(r"[\"'”’)\],;:!?…]+$", "", w)
     w = re.sub(r"\.+$", "", w)                  # titik akhir kalimat ("3.00." -> "3.00")
-    return w.upper(), star
+    return w.upper(), False
 
 
 def ends_sentence(word):
@@ -64,19 +55,6 @@ def chunk(words, max_words=3, max_chars=16, gap=0.35):
     return out
 
 
-def pick_keyword(items):
-    starred = [i for i, (t, s) in enumerate(items) if s]
-    if starred:
-        return starred[0]
-    nums = [i for i, (t, s) in enumerate(items) if re.search(r"\d", t)]
-    if nums:
-        return nums[0]
-    cand = [(len(t), i) for i, (t, s) in enumerate(items) if t.lower() not in STOP and len(t) > 2]
-    if cand:
-        return max(cand)[1]
-    return len(items) - 1
-
-
 def fix_brand(text, warnings):
     def rep(m):
         if m.group(0) != "BRAINOVA":
@@ -92,29 +70,30 @@ def ts(t):
 
 
 def build_ass(words, font, duration=None):
+    """Gaya karaoke: kata yang sedang diucapkan VO berwarna kuning, kata lain putih."""
     warnings = []
     chunks = chunk(words)
     lines = []
+    pop = "{\\fscx112\\fscy112\\t(0,90,\\fscx100\\fscy100)}"
     for n, c in enumerate(chunks):
-        items = [clean(w["w"]) for w in c]
-        items = [(fix_brand(t, warnings), s) for t, s in items if t]
-        if not items:
+        pairs = [(w, clean(w["w"])[0]) for w in c]
+        pairs = [(w, fix_brand(t, warnings)) for w, t in pairs if t]
+        if not pairs:
             continue
-        k = pick_keyword(items)
-        parts = []
-        for i, (t, _) in enumerate(items):
-            col = YELLOW if i == k else WHITE
-            parts.append(f"{{\\c{col}}}{t}")
-        start = c[0]["s"]
         nxt_start = chunks[n + 1][0]["s"] if n + 1 < len(chunks) else None
-        end = c[-1]["e"] + 0.25
+        end = pairs[-1][0]["e"] + 0.25
         if nxt_start is not None:
-            end = min(end, nxt_start) if nxt_start - c[-1]["e"] > 0.6 else nxt_start
+            end = min(end, nxt_start) if nxt_start - pairs[-1][0]["e"] > 0.6 else nxt_start
         if duration:
             end = min(end, duration)
-        end = max(end, start + 0.3)
-        pop = "{\\fscx112\\fscy112\\t(0,90,\\fscx100\\fscy100)}"
-        lines.append(f"Dialogue: 0,{ts(start)},{ts(end)},Cap,,0,0,0,,{pop}" + " ".join(parts))
+        end = max(end, pairs[0][0]["s"] + 0.3)
+        for i, (w, _) in enumerate(pairs):
+            s0 = w["s"]
+            s1 = pairs[i + 1][0]["s"] if i + 1 < len(pairs) else end
+            if s1 <= s0:
+                continue
+            text = " ".join(f"{{\\c{YELLOW if j == i else WHITE}}}{t}" for j, (_, t) in enumerate(pairs))
+            lines.append(f"Dialogue: 0,{ts(s0)},{ts(s1)},Cap,,0,0,0,,{pop if i == 0 else ''}{text}")
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -168,7 +147,7 @@ def main():
            "-c:v", "libx264", "-preset", "veryfast", "-crf", a.crf, "-pix_fmt", "yuv420p",
            "-c:a", "copy", "-movflags", "+faststart", a.output]
     subprocess.run(cmd, check=True)
-    print(f"OK: {n} potongan caption -> {a.output}")
+    print(f"OK: {n} baris caption (per kata) -> {a.output}")
     for w in warnings:
         print("PERINGATAN:", w)
 
