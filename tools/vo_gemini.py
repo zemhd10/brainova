@@ -12,7 +12,7 @@ API key:
     generativelanguage.googleapis.com (header x-goog-api-key). Skrip tidak perlu key.
   - Di laptop: set environment variable GEMINI_API_KEY.
 """
-import base64, json, os, re, sys, time, urllib.error, urllib.request
+import base64, io, json, os, re, shutil, subprocess, sys, time, urllib.error, urllib.request, wave
 from pathlib import Path
 
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions"
@@ -26,10 +26,16 @@ PROFIL = {
     },
     "cerita": {  # cerita & series
         "suara": "Algieba",
-        "gaya": "pria dewasa, tenang, lembut, tempo pelan, seperti sedang bercerita, "
-                "sedikit misterius",
+        "gaya": "pria dewasa, tenang, lembut, seperti sedang bercerita, sedikit misterius, "
+                "tempo sedang dan mengalir (jangan lambat)",
     },
 }
+
+MAKS_DETIK = 66          # batas durasi VO Shorts Brainova
+KATA_PER_DETIK = 2.2     # tempo target untuk menghitung durasi ideal
+MAKS_PERCEPAT = 1.2      # percepatan maksimal dengan ffmpeg atempo (suara tetap natural)
+TEMPO_INSTRUKSI = ("Bacakan dengan tempo normal pembawa konten Shorts, sekitar 2,2 kata per detik; "
+                   "jeda singkat saja. ")
 
 MODEL_LIST = [
     "gemini-3.8-flash-tts",
@@ -89,21 +95,45 @@ def panggil(model, teks, suara, gaya):
 
 def buat_vo(teks, suara, gaya):
     galat = []
-    for model in MODEL_LIST:
-        for coba in range(2):            # satu kali ulang untuk error sementara
+    for urutan, model in enumerate(MODEL_LIST):
+        percobaan = 3 if urutan == 0 else 2      # model utama diusahakan dulu supaya suara konsisten
+        for coba in range(percobaan):
             try:
                 return panggil(model, teks, suara, gaya), model
             except urllib.error.HTTPError as e:
                 pesan = e.read().decode("utf-8", "replace")[:200]
                 galat.append(f"{model}: HTTP {e.code} {pesan}")
-                if e.code in (429, 500, 503) and coba == 0:
-                    time.sleep(20)
+                if e.code in (429, 500, 502, 503, 504) and coba < percobaan - 1:
+                    time.sleep(30 * (coba + 1))
                     continue
                 break
             except Exception as e:
                 galat.append(f"{model}: {str(e)[:200]}")
+                if coba < percobaan - 1:
+                    time.sleep(15)
+                    continue
                 break
     raise RuntimeError(" || ".join(galat))
+
+
+def durasi(wav_bytes):
+    with wave.open(io.BytesIO(wav_bytes)) as w:
+        return w.getnframes() / float(w.getframerate())
+
+
+def percepat(wav_bytes, faktor):
+    """Percepat tanpa mengubah nada suara (ffmpeg atempo)."""
+    if faktor <= 1.0 or not shutil.which("ffmpeg"):
+        return wav_bytes
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        masuk, keluar = os.path.join(d, "in.wav"), os.path.join(d, "out.wav")
+        open(masuk, "wb").write(wav_bytes)
+        r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", masuk, "-af", f"atempo={faktor:.3f}",
+                            "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", keluar], capture_output=True)
+        if r.returncode == 0 and os.path.exists(keluar):
+            return open(keluar, "rb").read()
+    return wav_bytes
 
 
 def main():
@@ -118,7 +148,7 @@ def main():
     gagal = 0
     for p in berkas:
         wav = out_dir / f"{p.stem}.wav"
-        if wav.exists() and wav.stat().st_size > 0:
+        if wav.exists() and wav.stat().st_size > 0 and os.environ.get("VO_ULANG") != "1":
             print(f"[sudah ada] {wav.name}")
             continue
         md = p.read_text(encoding="utf-8")
@@ -131,15 +161,30 @@ def main():
         prof = PROFIL[jenis]
         arahan = bersihkan(bagian(md, "Arahan suara")).replace("\n", " ")
         gaya = prof["gaya"] + (f". Arahan: {arahan}" if arahan else "")
+        target = min(MAKS_DETIK, max(len(teks.split()) / KATA_PER_DETIK, 20))
         try:
-            audio, model = buat_vo(teks, prof["suara"], gaya)
+            audio, model = buat_vo(teks, prof["suara"], TEMPO_INSTRUKSI + gaya)
+            dur = durasi(audio)
+            if dur > target * MAKS_PERCEPAT:        # terlalu lambat: buat ulang sekali, lebih cepat
+                print(f"[ulang] {p.name}: {dur:.0f} dtk, target {target:.0f} dtk")
+                audio2, model2 = buat_vo(teks, prof["suara"],
+                                         "Tempo agak cepat dan padat, tanpa jeda panjang. " + TEMPO_INSTRUKSI + gaya)
+                if durasi(audio2) < dur:
+                    audio, model, dur = audio2, model2, durasi(audio2)
         except RuntimeError as e:
             print(f"[gagal] {p.name}: {e}")
             gagal += 1
             continue
+        if dur > target:
+            faktor = min(dur / target, MAKS_PERCEPAT)
+            audio = percepat(audio, faktor)
+            print(f"[tempo] {p.name}: {dur:.0f} dtk dipercepat x{faktor:.2f} -> {durasi(audio):.0f} dtk")
+            dur = durasi(audio)
+        if dur > MAKS_DETIK:
+            print(f"[peringatan] {p.name}: masih {dur:.0f} dtk (> {MAKS_DETIK}); naskah mungkin terlalu panjang")
         wav.write_bytes(audio)
         (out_dir / f"{p.stem}.txt").write_text(teks + "\n", encoding="utf-8")
-        print(f"[ok] {wav.name}  ({jenis}, suara {prof['suara']}, model {model})")
+        print(f"[ok] {wav.name}  ({jenis}, suara {prof['suara']}, model {model}, {dur:.0f} dtk)")
 
     status = "SELESAI" if gagal == 0 else f"SELESAI DENGAN {gagal} GAGAL"
     (out_dir / "status.txt").write_text(status + "\n", encoding="utf-8")
