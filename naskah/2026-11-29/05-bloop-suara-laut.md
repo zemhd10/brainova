@@ -1,5 +1,5 @@
 # Bloop: Suara Laut yang Terlalu Keras untuk Makhluk Hidup
-Channel: Brainova | Format: Misteri (terpecahkan) | Tayang: Minggu, 29 Nov 2026, 18.00 WIB | Perkiraan durasi: ±57 detik | Jumlah kata: 127
+Channel: Brainova | Format: Misteri (terpecahkan) | Tayang: Minggu, 29 Nov 2026, 18.00 WIB | Durasi VO final: 59 detik | Jumlah kata: 127
 Kenapa sekarang: evergreen; misteri laut populer dengan jawaban ilmiah yang jelas.
 
 ## Naskah VO (utuh)

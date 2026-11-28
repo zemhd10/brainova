@@ -1,5 +1,5 @@
 # Lagi Tidur Siang, Tiba-tiba Kena Meteorit
-Channel: Brainova | Format: Storytelling sejarah/sains | Tayang: Minggu, 29 Nov 2026, 15.00 WIB | Perkiraan durasi: ±56 detik | Jumlah kata: 124
+Channel: Brainova | Format: Storytelling sejarah/sains | Tayang: Minggu, 29 Nov 2026, 15.00 WIB | Durasi VO final: 57 detik | Jumlah kata: 124
 Kenapa sekarang: peringatan 72 tahun kejadian (30 November 1954) jatuh sehari setelah tayang.
 
 ## Naskah VO (utuh)

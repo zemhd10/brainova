@@ -1,5 +1,5 @@
 # Panggilan Jam Empat – Part 3 (Final): Rara, Kamu Sudah Dijemput
-Channel: Brainova | Format: Cerita series (3/3, final) | Tayang: Minggu, 29 Nov 2026, 11.00 WIB | Perkiraan durasi: ±64 detik | Jumlah kata: 143
+Channel: Brainova | Format: Cerita series (3/3, final) | Tayang: Minggu, 29 Nov 2026, 11.00 WIB | Durasi VO final: 71 detik | Jumlah kata: 143
 
 **Ringkasan Part 1–2:** Bima hilang setelah menjawab panggilan speaker. Buku absen tua menunjukkan satu siswi tahun 1998, Rara, tidak pernah dicentang "Sudah dijemput". Lampu ON AIR ruang siaran yang terkunci sejak 1998 menyala.
 
@@ -16,7 +16,7 @@ Hening lama. Lalu dari speaker, suara gadis yang pelan.
 "Hadir."
 Lampu ON AIR padam. Dari bawah terdengar suara Bima. "Nad? Kok gelap?"
 Besok paginya, di buku absen, nama Rara sudah dicentang.
-Kalau suatu sore namamu dipanggil… kamu akan menjawab? Tulis di komentar. Follow Brainova untuk cerita berikutnya.
+Kalau suatu sore namamu dipanggil… kamu akan menjawab? Tulis di komentar. Follow Brainova untuk cerita menarik lainnya.
 
 ## Arahan suara
 Nada: sunyi dan tegang di awal, berubah haru di akhir | Tempo: pelan di ruang siaran, lega setelah "Hadir." | Penekanan: **hangat**, **Tidak ada yang memanggil**, **tidak menculik**, **Boleh pulang**, **Hadir** | Jeda: 1 detik sebelum "Tidak ada yang memanggil", 2 detik sebelum "Hadir." | Suara Rara: gadis remaja, lirih, sedikit efek radio.

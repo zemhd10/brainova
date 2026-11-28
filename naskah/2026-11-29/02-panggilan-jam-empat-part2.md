@@ -1,5 +1,5 @@
 # Panggilan Jam Empat – Part 2: Suara Mama
-Channel: Brainova | Format: Cerita series (2/3) | Tayang: Minggu, 29 Nov 2026, 09.00 WIB | Perkiraan durasi: ±62 detik | Jumlah kata: 139
+Channel: Brainova | Format: Cerita series (2/3) | Tayang: Minggu, 29 Nov 2026, 09.00 WIB | Durasi VO final: 72 detik | Jumlah kata: 139
 
 **Ringkasan Part 1:** Bima menjawab "Hadir!" saat speaker memanggil namanya setelah jam 4 sore, lalu lenyap. Speaker lalu memanggil Nadia.
 
@@ -17,7 +17,7 @@ Semua nama dicentang. Kecuali satu. Rara, kelas dua B, 1998.
 Di bawahnya, ada nama baru. Tintanya masih basah.
 Bima Pratama.
 Lalu di lantai dua, lampu ON AIR ruang siaran yang terkunci dua puluh delapan tahun itu… menyala.
-Siapa Rara? Part tiga jam sebelas. Follow Brainova.
+Siapa Rara? Follow Brainova, part tiga segera tayang.
 
 ## Arahan suara
 Nada: tegang, berbisik di awal; suara "Mama" hangat tapi sedikit terlalu datar (janggal) | Tempo: cepat saat Nadia lari, melambat di buku absen | Penekanan: **ini Mama**, **1998**, **kecuali satu**, **masih basah**, **menyala** | Jeda: 1 detik setelah "Diam.", 1 detik sebelum "Bima Pratama.", 1,5 detik sebelum "menyala".
@@ -37,7 +37,7 @@ Nada: tegang, berbisik di awal; suara "Mama" hangat tapi sedikit terlalu datar (
 | 10 | 5 dtk | Semua nama dicentang… Rara, kelas dua B, 1998. | Deretan centang, satu baris kosong: RARA – 2B | RARA, 1998 |
 | 11 | 5 dtk | Di bawahnya… Bima Pratama. | Tinta basah menetes; nama BIMA PRATAMA | — |
 | 12 | 6 dtk | Lalu di lantai dua… menyala. | Dari luar gedung, lampu merah ON AIR menyala | ON AIR |
-| 13 | 4 dtk | Siapa Rara?… Follow Brainova. | Bayangan gadis berseragam di balik kaca ruang siaran; logo BRAINOVA | FINAL – 11.00 |
+| 13 | 4 dtk | Siapa Rara?… Follow Brainova. | Bayangan gadis berseragam di balik kaca ruang siaran; logo BRAINOVA | PART 3 SEGERA TAYANG |
 
 ## Tokoh & lokasi (untuk episode berikutnya)
 - **Nadia Putri**, **Bima Pratama** (masih hilang) — lihat Part 1.

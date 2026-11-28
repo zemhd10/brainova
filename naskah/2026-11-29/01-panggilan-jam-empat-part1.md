@@ -1,5 +1,5 @@
 # Panggilan Jam Empat – Part 1: Jangan Dijawab
-Channel: Brainova | Format: Cerita series (1/3) | Tayang: Minggu, 29 Nov 2026, 07.00 WIB | Perkiraan durasi: ±55 detik | Jumlah kata: 121
+Channel: Brainova | Format: Cerita series (1/3) | Tayang: Minggu, 29 Nov 2026, 07.00 WIB | Durasi VO final: 63 detik | Jumlah kata: 121
 
 **Premis (1 kalimat):** Di sebuah SMA, siapa pun yang menjawab saat namanya dipanggil speaker sekolah setelah jam 4 sore akan menghilang.
 
@@ -16,7 +16,7 @@ Kursi Bima kosong. Pulpennya masih berputar di atas meja.
 Speaker berdesis lagi. "Terima kasih. Sudah hadir."
 Hening. Lalu suara itu bicara sekali lagi.
 "Berikutnya… Nadia Putri."
-Kalau kamu jadi Nadia, kamu jawab… atau lari? Follow Brainova, part dua tayang jam sembilan.
+Kalau kamu jadi Nadia, kamu jawab… atau lari? Follow Brainova, part dua segera tayang.
 
 ## Arahan suara
 Nada: misterius-hangat, makin tegang menjelang akhir | Tempo: sedang, melambat di "jangan dijawab" dan "Berikutnya…" | Penekanan: **jangan dijawab**, **Hadir!**, **kosong**, **Nadia Putri** | Jeda: 1 detik setelah "Lampu berkedip sekali", 1,5 detik sebelum "Berikutnya…" | Suara speaker: perempuan, datar, sopan, sedikit efek radio/desis.
@@ -36,7 +36,7 @@ Nada: misterius-hangat, makin tegang menjelang akhir | Tempo: sedang, melambat d
 | 10 | 5 dtk | Kursi Bima kosong… berputar di atas meja. | Kursi kosong, pulpen berputar pelan | — |
 | 11 | 4 dtk | "Terima kasih. Sudah hadir." | Speaker close-up, Nadia mundur | — |
 | 12 | 5 dtk | Hening… "Berikutnya… Nadia Putri." | Zoom pelan ke wajah Nadia yang pucat | NADIA PUTRI |
-| 13 | 6 dtk | Kalau kamu jadi Nadia… jam sembilan. | Nadia menatap speaker; logo BRAINOVA | PART 2 – 09.00 |
+| 13 | 6 dtk | Kalau kamu jadi Nadia… segera tayang. | Nadia menatap speaker; logo BRAINOVA | PART 2 SEGERA TAYANG |
 
 ## Tokoh & lokasi (untuk episode berikutnya)
 - **Nadia Putri** — kelas 11, anak mading, rasional, tidak percaya cerita seram.

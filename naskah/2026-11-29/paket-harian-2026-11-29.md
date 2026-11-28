@@ -7,11 +7,11 @@ Detail lengkap (scene, arahan suara, sumber, metadata) ada di file per video di 
 
 | # | Jam | Jenis | Judul YouTube | Judul TikTok | Durasi | File |
 |---|---|---|---|---|---|---|
-| 1 | 07.00 | Series | Jangan Jawab Panggilan Speaker Setelah Jam 4 – Part 1 | Kalau Namamu Dipanggil Speaker Sekolah Setelah Jam 4 Sore… Jangan Dijawab (Part 1) | ±55 detik | [01-panggilan-jam-empat-part1.md](01-panggilan-jam-empat-part1.md) |
-| 2 | 09.00 | Series | Speaker Sekolah Memanggilku Pakai Suara Mamaku – Part 2 | Speaker Sekolah Memanggil Namaku… Pakai Suara Mamaku (Part 2) | ±62 detik | [02-panggilan-jam-empat-part2.md](02-panggilan-jam-empat-part2.md) |
-| 3 | 11.00 | Series | Gadis dari 1998 Menunggu Namanya Dipanggil – Part 3 | 28 Tahun Dia Menunggu Namanya Dipanggil dari Speaker Itu (Final) | ±64 detik | [03-panggilan-jam-empat-part3.md](03-panggilan-jam-empat-part3.md) |
-| 4 | 15.00 | Non-series | Wanita Ini Kena Meteorit Saat Tidur Siang di Sofa | Lagi Tidur Siang, Tiba-tiba Kena Meteorit dari Luar Angkasa | ±56 detik | [04-meteorit-tidur-siang.md](04-meteorit-tidur-siang.md) |
-| 5 | 18.00 | Non-series | Bloop: Suara Laut Lebih Keras dari Paus Mana Pun | Suara Misterius dari Laut Ini Terdengar Sampai Ribuan Kilometer | ±57 detik | [05-bloop-suara-laut.md](05-bloop-suara-laut.md) |
+| 1 | 07.00 | Series | Jangan Jawab Panggilan Speaker Setelah Jam 4 – Part 1 | Kalau Namamu Dipanggil Speaker Sekolah Setelah Jam 4 Sore… Jangan Dijawab (Part 1) | 63 dtk (VO) | [01-panggilan-jam-empat-part1.md](01-panggilan-jam-empat-part1.md) |
+| 2 | 09.00 | Series | Speaker Sekolah Memanggilku Pakai Suara Mamaku – Part 2 | Speaker Sekolah Memanggil Namaku… Pakai Suara Mamaku (Part 2) | 72 dtk (VO) | [02-panggilan-jam-empat-part2.md](02-panggilan-jam-empat-part2.md) |
+| 3 | 11.00 | Series | Gadis dari 1998 Menunggu Namanya Dipanggil – Part 3 | 28 Tahun Dia Menunggu Namanya Dipanggil dari Speaker Itu (Final) | 71 dtk (VO) | [03-panggilan-jam-empat-part3.md](03-panggilan-jam-empat-part3.md) |
+| 4 | 15.00 | Non-series | Wanita Ini Kena Meteorit Saat Tidur Siang di Sofa | Lagi Tidur Siang, Tiba-tiba Kena Meteorit dari Luar Angkasa | 57 dtk (VO) | [04-meteorit-tidur-siang.md](04-meteorit-tidur-siang.md) |
+| 5 | 18.00 | Non-series | Bloop: Suara Laut Lebih Keras dari Paus Mana Pun | Suara Misterius dari Laut Ini Terdengar Sampai Ribuan Kilometer | 59 dtk (VO) | [05-bloop-suara-laut.md](05-bloop-suara-laut.md) |
 
 **Series:** *Panggilan Jam Empat* (3 part, selesai di Part 3). Premis: di sebuah SMA, siapa pun yang menjawab saat namanya dipanggil speaker sekolah setelah jam 4 sore akan menghilang.
 
@@ -46,7 +46,7 @@ Kursi Bima kosong. Pulpennya masih berputar di atas meja.
 Speaker berdesis lagi. "Terima kasih. Sudah hadir."
 Hening. Lalu suara itu bicara sekali lagi.
 "Berikutnya… Nadia Putri."
-Kalau kamu jadi Nadia, kamu jawab… atau lari? Follow Brainova, part dua tayang jam sembilan.
+Kalau kamu jadi Nadia, kamu jawab… atau lari? Follow Brainova, part dua segera tayang.
 ```
 
 ### 2. 09.00 WIB — Panggilan Jam Empat – Part 2: Suara Mama
@@ -65,7 +65,7 @@ Semua nama dicentang. Kecuali satu. Rara, kelas dua B, 1998.
 Di bawahnya, ada nama baru. Tintanya masih basah.
 Bima Pratama.
 Lalu di lantai dua, lampu ON AIR ruang siaran yang terkunci dua puluh delapan tahun itu… menyala.
-Siapa Rara? Part tiga jam sebelas. Follow Brainova.
+Siapa Rara? Follow Brainova, part tiga segera tayang.
 ```
 
 ### 3. 11.00 WIB — Panggilan Jam Empat – Part 3 (Final): Rara, Kamu Sudah Dijemput
@@ -83,7 +83,7 @@ Hening lama. Lalu dari speaker, suara gadis yang pelan.
 "Hadir."
 Lampu ON AIR padam. Dari bawah terdengar suara Bima. "Nad? Kok gelap?"
 Besok paginya, di buku absen, nama Rara sudah dicentang.
-Kalau suatu sore namamu dipanggil… kamu akan menjawab? Tulis di komentar. Follow Brainova untuk cerita berikutnya.
+Kalau suatu sore namamu dipanggil… kamu akan menjawab? Tulis di komentar. Follow Brainova untuk cerita menarik lainnya.
 ```
 
 ### 4. 15.00 WIB — Lagi Tidur Siang, Tiba-tiba Kena Meteorit
@@ -115,6 +115,9 @@ Tahun 2005, NOAA memasang hidrofon lebih dekat ke Antartika. Mereka menemukan su
 Jadi yang "berteriak" di tengah laut itu… es yang pecah.
 Kalau es saja bisa sekeras itu, suara apa lagi yang belum pernah kita dengar dari laut?
 ```
+
+## Catatan VO final
+- VO final diterima 28 Nov. Teks Part 1–3 sudah disesuaikan dengan VO (CTA penutup diubah pengguna); 04 & 05 sesuai paket.
 
 ## Perlu dicek manual
 - **Meteorit:** bagian tubuh yang terkena — Encyclopedia of Alabama & Astronomy.com menyebut *pinggul*, Wikipedia menyebut *paha atas dan tangan*. Naskah memakai "pinggul".
