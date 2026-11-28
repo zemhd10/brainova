@@ -7,6 +7,7 @@ Pemakaian:
 words.json: daftar {"w": kata, "s": detik_mulai, "e": detik_selesai}
             (output timing.py dari skill stickman-world-short-v2).
 Warna: kata yang sedang diucapkan VO menyala kuning, lalu pindah ke kata berikutnya (gaya karaoke).
+v2: satu baris per potongan + caption ditahan melewati jeda pendek, jadi tidak berkedip.
 """
 import argparse, json, os, re, subprocess, sys
 
@@ -69,41 +70,55 @@ def ts(t):
     return f"{h}:{m:02d}:{s:05.2f}"
 
 
-def build_ass(words, font, duration=None):
-    """Gaya karaoke: kata yang sedang diucapkan VO berwarna kuning, kata lain putih."""
+def build_ass(words, font, duration=None, hold=1.0):
+    """Satu baris ASS per potongan (tidak ganti event tiap kata, jadi tidak berkedip).
+    Kuning dipindah dari kata ke kata dengan \\t berdurasi nol di dalam baris yang sama.
+    Caption tetap tampil selama jeda antar-potongan <= `hold` detik, sampai potongan berikutnya muncul."""
     warnings = []
     chunks = chunk(words)
+    groups = []
+    for c in chunks:
+        pairs = [(w, fix_brand(clean(w["w"])[0], warnings)) for w in c]
+        pairs = [(w, t) for w, t in pairs if t]
+        if pairs:
+            groups.append(pairs)
     lines = []
-    pop = "{\\fscx112\\fscy112\\t(0,90,\\fscx100\\fscy100)}"
-    for n, c in enumerate(chunks):
-        pairs = [(w, clean(w["w"])[0]) for w in c]
-        pairs = [(w, fix_brand(t, warnings)) for w, t in pairs if t]
-        if not pairs:
-            continue
-        nxt_start = chunks[n + 1][0]["s"] if n + 1 < len(chunks) else None
-        end = pairs[-1][0]["e"] + 0.25
-        if nxt_start is not None:
-            end = min(end, nxt_start) if nxt_start - pairs[-1][0]["e"] > 0.6 else nxt_start
+    pop = "{\\fscx104\\fscy104\\t(0,70,\\fscx100\\fscy100)}"
+    for n, pairs in enumerate(groups):
+        start = pairs[0][0]["s"]
+        last_e = pairs[-1][0]["e"]
+        nxt = groups[n + 1][0][0]["s"] if n + 1 < len(groups) else None
+        if nxt is not None and nxt - last_e <= hold:
+            end = nxt                      # tahan sampai potongan berikutnya: tidak ada celah kosong
+        else:
+            end = last_e + 0.35
+            if nxt is not None:
+                end = min(end, nxt)
         if duration:
             end = min(end, duration)
-        end = max(end, pairs[0][0]["s"] + 0.3)
-        for i, (w, _) in enumerate(pairs):
-            s0 = w["s"]
-            s1 = pairs[i + 1][0]["s"] if i + 1 < len(pairs) else end
-            if s1 <= s0:
-                continue
-            text = " ".join(f"{{\\c{YELLOW if j == i else WHITE}}}{t}" for j, (_, t) in enumerate(pairs))
-            lines.append(f"Dialogue: 0,{ts(s0)},{ts(s1)},Cap,,0,0,0,,{pop if i == 0 else ''}{text}")
+        end = max(end, start + 0.3)
+        # snap ke grid 1/100 detik yang sama supaya akhir baris = awal baris berikutnya
+        s_cs, e_cs = round(start * 100), round(end * 100)
+        parts = []
+        for i, (w, t) in enumerate(pairs):
+            on = max(0, round(w["s"] * 100) - s_cs) * 10            # ms relatif awal baris
+            off = (round(pairs[i + 1][0]["s"] * 100) - s_cs) * 10 if i + 1 < len(pairs) else (e_cs - s_cs) * 10 + 1000
+            if i == 0:
+                tag = f"{{\\c{YELLOW}\\t({off},{off},\\c{WHITE})}}"
+            else:
+                tag = f"{{\\c{WHITE}\\t({on},{on},\\c{YELLOW})\\t({off},{off},\\c{WHITE})}}"
+            parts.append(tag + t)
+        lines.append(f"Dialogue: 0,{ts(s_cs / 100)},{ts(e_cs / 100)},Cap,,0,0,0,,{pop}{' '.join(parts)}")
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
 PlayResY: 1920
-WrapStyle: 0
+WrapStyle: 2
 ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{font},84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,7,3,2,130,130,400,1
+Style: Cap,{font},84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,7,3,2,90,90,400,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -147,7 +162,7 @@ def main():
            "-c:v", "libx264", "-preset", "veryfast", "-crf", a.crf, "-pix_fmt", "yuv420p",
            "-c:a", "copy", "-movflags", "+faststart", a.output]
     subprocess.run(cmd, check=True)
-    print(f"OK: {n} baris caption (per kata) -> {a.output}")
+    print(f"OK: {n} baris caption (1 baris per potongan, tanpa kedip) -> {a.output}")
     for w in warnings:
         print("PERINGATAN:", w)
 
