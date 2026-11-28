@@ -33,7 +33,7 @@ PROFIL = {
 
 MAKS_DETIK = 66          # batas durasi VO Shorts Brainova
 KATA_PER_DETIK = 2.2     # tempo target untuk menghitung durasi ideal
-MAKS_PERCEPAT = 1.2      # percepatan maksimal dengan ffmpeg atempo (suara tetap natural)
+MAKS_PERCEPAT = 1.08     # percepatan maksimal ffmpeg atempo (di atas ini terdengar terlalu cepat)
 TEMPO_INSTRUKSI = ("Bacakan dengan tempo normal pembawa konten Shorts, sekitar 2,2 kata per detik; "
                    "jeda singkat saja. ")
 
