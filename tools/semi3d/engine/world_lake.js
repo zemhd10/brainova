@@ -8,7 +8,7 @@ export function buildWorld(api) {
   const sandC = (() => { const [c, g] = api.cv(256, 256); g.fillStyle = '#d9b48a'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 400; i++) { g.fillStyle = `hsla(${25 + R() * 15},40%,${55 + R() * 25}%,.5)`; g.beginPath(); g.ellipse(R() * 256, R() * 256, 2 + R() * 8, 1 + R() * 5, R() * 3, 0, 7); g.fill(); } return c; })();
   const shore = add(new THREE.PlaneGeometry(400, 200), toon({ map: K.tx(sandC, 60, 30) }), 0, 0.03, 100, scene, { cast: false }); shore.rotation.x = -Math.PI / 2;
   const salt = toon({ color: '#f6f2ea' }), salt2 = toon({ color: '#ece0d4' });
-  for (let i = 0; i < 70; i++) { const r = 0.6 + R() * 2.6; const d = add(new THREE.CircleGeometry(r, 9), i % 3 ? salt : salt2, (R() - 0.5) * 60, 0.02, -1 - R() * 22, scene, { cast: false }); d.rotation.x = -Math.PI / 2; d.rotation.z = R() * 6; d.scale.y = 0.6 + R() * 0.6; }
+  for (let i = 0; i < 70; i++) { const r = 0.6 + R() * 2.6; const d = add(new THREE.CircleGeometry(r, 9), i % 3 ? salt : salt2, (R() - 0.5) * 60, 0.07, -1 - R() * 22, scene, { cast: false }); d.rotation.x = -Math.PI / 2; d.rotation.z = R() * 6; d.scale.y = 0.6 + R() * 0.6; }
   // far shore + volcano
   const hill = toon({ color: '#b07a5a' }), hillFar = toon({ color: '#9c8aa0' });
   add(new THREE.ConeGeometry(110, 70, 48), toon({ color: '#6f6a78' }), 90, 30, -460, scene, { cast: false });

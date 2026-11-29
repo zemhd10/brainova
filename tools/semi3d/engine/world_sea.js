@@ -55,7 +55,7 @@ export function buildWorld(api) {
     add(new THREE.BoxGeometry(0.2, 0.06, 1.4), wood, 0, 0.38, 0, LB); add(new THREE.BoxGeometry(0.2, 0.06, 1.4), wood, 1.1, 0.38, 0, LB); }
   // fog bank cards (clouds)
   // ---------- HOLD (x=300) ----------
-  const H = new THREE.Group(); H.position.set(300, 0, 0); scene.add(H);
+  const H = new THREE.Group(); H.position.set(300, 0.04, 0); scene.add(H);
   const hf = add(new THREE.PlaneGeometry(10, 8), toon({ map: K.tx(P.planks(8), 3, 3), color: '#b08a62' }), 0, 0, 0, H, { cast: false }); hf.rotation.x = -Math.PI / 2;
   add(tbox(10, 3.4, 0.2, 2), wood, 0, 1.7, -3.5, H); add(tbox(0.2, 3.4, 8, 2), wood, -5, 1.7, 0, H); add(tbox(0.2, 3.4, 8, 2), wood, 5, 1.7, 0, H);
   for (let x = -4; x <= 4; x += 2) add(new THREE.BoxGeometry(0.25, 0.3, 8), toon({ color: '#5a3a28' }), x, 3.3, 0, H);
@@ -69,7 +69,7 @@ export function buildWorld(api) {
   const lantern = new THREE.PointLight('#ffcf80', 10, 14, 1.3); lantern.position.set(300, 2.8, 1.5); scene.add(lantern);
   add(new THREE.SphereGeometry(0.12, 8, 6), glow('#ffd890'), 0, 2.9, 1.5, H, { cast: false });
   // ---------- CABIN (x=400) ----------
-  const C = new THREE.Group(); C.position.set(400, 0, 0); scene.add(C);
+  const C = new THREE.Group(); C.position.set(400, 0.04, 0); scene.add(C);
   const cf = add(new THREE.PlaneGeometry(8, 8), toon({ map: K.tx(P.planks(4), 3, 3), color: '#a87a52' }), 0, 0, 0, C, { cast: false }); cf.rotation.x = -Math.PI / 2;
   add(tbox(8, 3, 0.2, 2), toon({ map: K.tx(P.planks(6), 2, 1), color: '#9a6a44' }), 0, 1.5, -2.5, C); add(tbox(0.2, 3, 8, 2), wood, -3, 1.5, 0, C); add(tbox(0.2, 3, 8, 2), wood, 3, 1.5, 0, C);
   add(new THREE.CylinderGeometry(0.35, 0.35, 0.06, 20), glow('#bfe0f4'), -1.6, 1.8, -2.38, C, { cast: false }).rotation.x = Math.PI / 2; // porthole

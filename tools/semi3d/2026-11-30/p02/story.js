@@ -36,7 +36,7 @@ const shots = [
   { f0: T(18.45), light: 'corridor', dof: { cinf: 9 }, cam: [{ u: 0, pos: [59.6, 0.22, -9.2], look: [58.7, 0.1, -10.0], fov: 38 }, { u: 1, pos: [59.45, 0.2, -9.4], look: [58.7, 0.08, -10.0], fov: 36 }], world: () => ({ under7: 1 }) },
   // 7 trembling hands, replies
   { f0: T(20.0), light: 'corridor', dof: { cinf: 5 }, cam: [{ u: 0, pos: [60.2, 1.3, -12.8], look: [60.4, 1.05, -11.0], fov: 38 }, { u: 1, pos: [60.22, 1.3, -12.6], look: [60.4, 1.07, -11.0], fov: 37 }],
-    actors: (lf, f) => [ch('raka', f, RK[0], 0, RK[1], { expr: 'scared', R: 'phone', phone: true, look: [0.3, 0.7], tilt: (lf % 4 < 2 ? 1.5 : -1.5), sweat: true })] },
+    actors: (lf, f) => [ch('raka', f, RK[0], 0, RK[1], { expr: 'scared', R: 'phone', phone: true, look: [0.3, 0.7], tilt: q(1.5 * Math.sin(lf * 0.8), 1), sweat: true })] },
   // 8 typing "Kamu siapa?"
   { f0: T(22.76), light: 'corridor', dof: { cinf: 12 }, cam: phCam(-20, 0.6, 0.52, CX), actors: (lf, f) => { const txt = 'Kamu siapa?'; const n = Math.min(txt.length, Math.floor(lf / 3)); const sent = f > T(23.9);
     return [ph({ mode: sent ? 'chat' : 'typing', time: '23.14', batt: 8, typing: txt.slice(0, n), msgs: [m1, m2, ...(sent ? [{ t: txt, time: '23.14', me: true, a: pop(f, 23.9) }] : [])] }, { x: CX, z: -20 })]; } },
