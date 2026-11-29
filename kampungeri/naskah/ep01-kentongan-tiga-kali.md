@@ -37,7 +37,17 @@ Nada: pencerita horor yang tenang dan sedikit berbisik, seperti menceritakan pan
 - Lokasi: pos ronda + gang malam (world_ronda.js), lampu jalan yang bisa padam berurutan.
 - Prop baru: papan aturan kentongan, pemukul kentongan, rantang susun, piring gorengan, buku arisan bersampul batik, jam dinding.
 
-## Metadata awal
-Judul YouTube (maks 60 karakter): Jangan Pukul Kentongan Tiga Kali Lewat Tengah Malam
-Caption TikTok: Kentongan dipukul 3x lewat tengah malam... yang datang malah bawa rantang 👻🍱
-3–5 hashtag: #kampungeri #horor #ceritahoror #pocong #kuntilanak
+## Metadata final
+
+### YouTube Shorts
+Judul: Jangan Pukul Kentongan Tiga Kali Lewat Tengah Malam (52 karakter)
+Deskripsi:
+Bimo cuma iseng memukul kentongan pos ronda tiga kali. Yang datang setelah lampu gang padam... ternyata bukan maling.
+Follow Kampungeri, besok ada cerita baru.
+#ceritahoror #animasiclay #kampungeri
+Kategori: 1 (Film & Animation) | Made for kids: tidak | Label AI: aktif (VO AI)
+
+### TikTok
+Judul: Kentongan Tiga Kali
+Caption: Iseng mukul kentongan 3x lewat tengah malam... yang datang malah bawa rantang 🍱 #ceritahoror #animasiclay #pocong #kampungeri
+Label AI: aktif
