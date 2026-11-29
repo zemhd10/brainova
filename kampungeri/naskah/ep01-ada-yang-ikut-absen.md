@@ -1,5 +1,5 @@
 # Ada yang Ikut Absen Ronda
-Channel: Kampungeri | Format: Cerita (episode lepas, horor-komedi) | Jenis VO: cerita | Perkiraan durasi: 55 detik | Jumlah kata: 124
+Channel: Kampungeri | Format: Cerita (episode lepas, horor-komedi) | Jenis VO: cerita | Perkiraan durasi: 56 detik | Jumlah kata: 129
 
 ## Naskah VO (utuh)
 Setiap malam, Pak Darto mengabsen petugas ronda. Dan setiap malam, ada yang ikut menjawab dari tempat gelap. "Ujang?" "Hadir!" "Darto? Ya, saya sendiri." Lalu, dari balik pohon pisang, terdengar suara pelan. "Poci. Hadir." Masalahnya, di kampung ini tidak ada warga bernama Poci. Besok paginya, di buku absen ada tanda tangan baru. Bentuknya seperti ikatan tali. Malam berikutnya, Pak Darto memasang jebakan. Buku dan pulpen ditaruh di bale, lalu mereka bersembunyi. Tepat jam dua belas, kentongan berbunyi sendiri. Tok. Tok. Tok. Sesosok putih melompat masuk, menggigit pulpen, lalu tanda tangan dengan rapi. Ujang gemetar. Tapi sosok itu belum selesai. Dia membalik halaman, berhenti di satu nama yang kosong tiga malam berturut-turut. Nama Ujang. Lalu dia menulis besar-besar: denda. Hantu saja rajin ronda. Kamu kapan? Follow Kampungeri, besok ada cerita baru.
