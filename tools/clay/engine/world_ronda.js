@@ -62,7 +62,7 @@ export function buildWorld(api) {
   add(new THREE.BoxGeometry(1.7, 0.1, 0.1), toon({ color: '#8a6a38' }), 0, 2.4, 1.25, H); add(new THREE.BoxGeometry(1.7, 0.1, 0.1), toon({ color: '#8a6a38' }), 0, 2.4, -1.25, H);
   add(new THREE.BoxGeometry(0.1, 0.1, 2.7), toon({ color: '#8a6a38' }), 0.75, 2.4, 0, H);
   const roof = add(new THREE.ConeGeometry(1.75, 0.95, 4), toon({ map: K.tx(P.roof(9), 2, 2) }), 0, 2.92, 0, H); roof.rotation.y = Math.PI / 4; roof.scale.set(0.95, 1, 1.32);
-  const sign = add(new THREE.PlaneGeometry(1.25, 0.36), K.textMat('POS RONDA', 700, 200, '#f2e6c4', '#7a2a1a', 'bold 120px sans-serif', false, '#5a3a1a'), 0.82, 2.12, 0, H, { cast: false }); sign.rotation.y = Math.PI / 2;
+  const sign = add(new THREE.PlaneGeometry(1.25, 0.36), K.textMat('POS RONDA', 700, 200, '#f2e6c4', '#7a2a1a', 'bold 92px sans-serif', false, '#5a3a1a'), 0.82, 2.12, 0, H, { cast: false }); sign.rotation.y = Math.PI / 2;
   // props on the bale: thermos, two glasses, checker board
   add(new THREE.CylinderGeometry(0.07, 0.07, 0.3, 12), toon({ color: '#c63a32' }), -0.45, 0.64, 0.25, H);
   for (const zz of [-0.1, 0.05]) add(new THREE.CylinderGeometry(0.04, 0.035, 0.1, 10), toon({ color: '#5a3420' }), -0.3, 0.54, zz, H);

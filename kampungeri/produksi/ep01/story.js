@@ -21,7 +21,7 @@ const shots = [
   { f0: 0, light: 'kgNight', dof: { cinf: 12 }, fadeIn: 8, cam: [{ u: 0, pos: [-1.05, 1.38, -5.45], look: [-2.15, 1.3, -6.12], fov: 38 }, { u: 1, pos: [-1.2, 1.36, -5.55], look: [-2.15, 1.3, -6.12], fov: 37 }],
     world: (lf) => ({ kSwing: 0.08 * Math.sin(lf * 0.12) }), show: { bimo: 'phone', wiryo: 'sit' } },
   // 2 pull back to the whole pos ronda, moon over the roofs
-  { f0: C.s2, light: 'kgNight', cam: [{ u: 0, pos: [-1.2, 1.4, -5.4], look: [-2.15, 1.3, -6.1], fov: 40 }, { u: 1, pos: [2.2, 2.0, -1.6], look: [-2.4, 1.4, -5.6], fov: 42, ease: 'smooth' }],
+  { f0: C.s2, light: 'kgNight', cam: [{ u: 0, pos: [2.05, 1.9, -2.95], look: [-2.6, 1.5, -5.05], fov: 42 }, { u: 1, pos: [1.75, 1.82, -3.1], look: [-2.6, 1.5, -5.05], fov: 41 }],
     show: { bimo: 'phone', wiryo: 'sit' } },
   // 3 the rule board on the post
   { f0: C.s3, light: 'kgNight', dof: { cinf: 10 }, cam: [{ u: 0, pos: [-0.35, 1.58, -3.8], look: [-2.08, 1.55, -3.78], fov: 40 }, { u: 1, pos: [-0.5, 1.57, -3.8], look: [-2.08, 1.55, -3.78], fov: 39 }],
@@ -57,7 +57,7 @@ const shots = [
   { f0: C.gend, light: 'kgDark', dof: { cinf: 8 }, cam: [{ u: 0, pos: [-1.95, 1.42, -6.0], look: [-0.8, 1.45, -6.2], fov: 46 }, { u: 1, pos: [-1.83, 1.42, -6.0], look: [-0.8, 1.45, -6.2], fov: 44 }], world: () => ({ lampOff: 5.6 }), show: { sign: 1, ghosts: 'front', rantang: 'bale' } },
   { f0: C.senyum, light: 'kgDark', cam: [{ u: 0, pos: [-3.15, 1.72, -5.75], look: [-0.95, 0.95, -4.95], fov: 52 }, { u: 1, pos: [-3.15, 1.7, -5.7], look: [-0.95, 0.97, -4.95], fov: 50 }], world: () => ({ lampOff: 5.6 }), show: { bimo: 'freeze', sign: 1, ghosts: 'front', rantang: 'bale' } },
   // 13 arisan hantu: everyone around the bale, rantang open, steam
-  { f0: C.s13, light: 'kgDark', lightMod: () => ({ hemi: 0.75 }), cam: [{ u: 0, pos: [0.5, 2.2, -4.2], look: [-2.6, 0.85, -5.05], fov: 44 }, { u: 1, pos: [0.3, 2.1, -4.3], look: [-2.6, 0.87, -5.05], fov: 42 }],
+  { f0: C.s13, light: 'kgDark', lightMod: () => ({ hemi: 0.75 }), creep: 0, cam: [{ u: 0, pos: [1.0, 2.25, -4.15], look: [-2.6, 1.08, -5.05], fov: 46 }, { u: 1, pos: [0.85, 2.2, -4.2], look: [-2.6, 1.1, -5.05], fov: 45 }],
     world: () => ({ lampOff: 5.6 }), show: { bimo: 'freeze', sign: 1, ghosts: 'circle', rantang: 'open' } },
   // 14 Kunti holds out the arisan book ... insert: last line BIMO
   { f0: C.s14, light: 'kgDark', lightMod: () => ({ hemi: 0.75 }), dof: { cinf: 7 }, cam: [{ u: 0, pos: [-1.05, 1.32, -4.35], look: [-2.65, 1.25, -4.85], fov: 40 }, { u: 1, pos: [-1.15, 1.31, -4.4], look: [-2.65, 1.25, -4.85], fov: 38 }],
@@ -68,7 +68,7 @@ const shots = [
   { f0: C.s15, light: 'kgDark', lightMod: () => ({ hemi: 0.8 }), dof: { cinf: 10 }, cam: [{ u: 0, pos: [-1.15, 1.2, -5.0], look: [-2.36, 1.12, -5.0], fov: 38 }, { u: 1, pos: [-1.3, 1.19, -5.0], look: [-2.36, 1.12, -5.0], fov: 36 }],
     world: () => ({ lampOff: 5.6 }), show: { bimo: 'pale', sign: 1, ghosts: 'circleBook', rantang: 'open', phoneFall: 1 } },
   // 16 every ghost turns to the camera and smiles; the bulb flickers
-  { f0: C.s16, light: 'kgDark', lightMod: () => ({ hemi: 0.8 }), fadeOut: 16, cam: [{ u: 0, pos: [1.2, 1.45, -4.85], look: [-2.55, 1.05, -5.1], fov: 44 }, { u: 1, pos: [0.9, 1.42, -4.9], look: [-2.55, 1.07, -5.1], fov: 42 }],
+  { f0: C.s16, light: 'kgDark', lightMod: () => ({ hemi: 0.8 }), fadeOut: 16, creep: 0, cam: [{ u: 0, pos: [1.25, 1.48, -4.85], look: [-2.55, 1.1, -5.1], fov: 45 }, { u: 1, pos: [1.1, 1.47, -4.88], look: [-2.55, 1.11, -5.1], fov: 44 }],
     world: (lf, f) => ({ lampOff: 5.6, hut: f > C.follow + 12 && f < C.follow + 18 ? 0.15 : 1 }), show: { bimo: 'pale', sign: 1, ghosts: 'circleTurn', rantang: 'open' } },
 ];
 const S = build(TOTAL, shots, { world: () => ({ hut: 1.4 }) });
