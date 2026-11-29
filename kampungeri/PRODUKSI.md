@@ -1,6 +1,6 @@
 # Produksi harian Kampung Ngeri (clay) — panduan agent
 
-Channel YouTube **Kampung Ngeri** (Buffer channelId `6b0c2db68541f09ecbe4654b`, organisasi "My organization" `6b04463c1dab9ea78526528c`).
+Channel YouTube **Kampung Ngeri** — logo/banner bertuliskan "KAMPUNGERI" (biarkan, jangan diubah), tapi di VO, judul, dan deskripsi selalu ditulis dan diucapkan "Kampung Ngeri". (Buffer channelId `6b0c2db68541f09ecbe4654b`, organisasi "My organization" `6b04463c1dab9ea78526528c`).
 Tayang **1 episode per hari**, tiap episode berdiri sendiri. Gaya: animasi **clay** (engine `tools/clay/`), VO Gemini TTS suara **Enceladus**.
 Semua langkah di bawah dijalankan tanpa ditunggui: ambil keputusan paling masuk akal, catat di laporan, jangan berhenti untuk bertanya.
 
