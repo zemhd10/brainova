@@ -1,0 +1,2 @@
+{"music":[{"at":"start","style":"mystery"},{"at":"e","style":"drone"},{"at":"i","style":"fact"}],"ambient":{"type":"cricket","until":"e"},
+ "sfx":[{"at":"b","sfx":"steps","n":4,"gain":0.5},{"at":"d","sfx":"doorcreak"},{"at":"f","sfx":"whoosh","gain":0.5},{"at":"g","sfx":"thud"},{"at":"i","sfx":"sting"}]}

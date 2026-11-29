@@ -50,5 +50,10 @@ Audio, timing, caption, dan finishing sama seperti engine semi-3D (`tools/semi3d
 - Gerak halus 30 fps (bukan stop-motion 12 fps yang patah-patah).
 - Tidak ada tokoh dari film/IP lain; hantu digambarkan lucu, tidak sadis.
 
+## Produksi otomatis (episode baru)
+Episode harian memakai **sutradara otomatis**: `world_kampung.js` (pos ronda, gang, warung, rumah, beringin) + `marks.js` (titik, kamera wide, solids)
++ `director.js` (episode.js → shot, kamera berframing otomatis, aktor, prop, fx) + `check.mjs` (cek framing sebelum render) + `audio_ep.py` (musik & SFX dari sound.json).
+Panduan lengkap: `kampungeri/PRODUKSI.md`. Contoh: `examples/director/`.
+
 ## Status (29 Nov 2026)
 Tokoh & avatar/banner sudah jadi. Belum: set pos ronda versi clay penuh (sekarang masih tekstur lukis dengan bump clay), klip tes bergerak 10 dtk, dan rig animasi (jalan/lompat/bicara) untuk tiap tokoh.

@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Music + SFX stems for a director episode.  python3 audio_ep.py <project_dir>
+Reads <project>/web/cues.js (frame cues) and <project>/sound.json:
+{
+  "music":   [{"at": "s1", "style": "mystery"}, {"at": "s9", "style": "drone"}, {"at": "rantang", "style": "fact"}, {"at": "end", "style": "none"}],
+  "ambient": {"type": "cricket", "until": "s8"},            # cricket | wind | none
+  "sfx":     [{"at": "tok1", "sfx": "tok"}, {"at": "s5", "sfx": "steps", "n": 6, "gain": 0.5}, {"at": "s9", "sfx": "lampsoff", "n": 5, "until": "s10"}]
+}
+music styles: mystery, fact, sea (sfxlib loops), drone (tense hum), none (silence).
+sfx: any sfxlib name (whoosh thud step sting pop ting laugh click off creak knock wind shutter splash ring heart ...)
+     plus tok (kentongan), clank (metal), snore, hop (soft thud), steps (n steps), lampsoff (n clicks spread to "until"), doorcreak.
+Writes <project>/music.wav and <project>/sfx.wav; then mix with tools/semi3d/engine/mix.py voice.wav music.wav sfx.wav.
+"""
+import sys, os, re, json
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), '..', '..', 'semi3d', 'engine'))
+import numpy as np
+from sfxlib import music, sfx, put, tone, noise, lpf, hpf, wav, SR
+
+P = sys.argv[1] if len(sys.argv) > 1 else '.'
+src = open(os.path.join(P, 'web', 'cues.js')).read()
+CUE = {k: v / 30 for k, v in json.loads(re.search(r'CUE = (\{.*?\});', src).group(1)).items()}
+DUR = int(re.search(r'TOTAL = (\d+)', src).group(1)) / 30
+CUE['end'] = DUR; CUE['start'] = 0
+SND = json.load(open(os.path.join(P, 'sound.json')))
+N = int(DUR * SR)
+T = lambda v: float(v) if isinstance(v, (int, float)) else CUE[v]
+
+def seg(style, a, b, fade=0.4):
+    if b - a < 0.3 or style == 'none': return np.zeros(int(max(0, b - a) * SR))
+    if style == 'drone':
+        t = np.arange(int((b - a) * SR)) / SR
+        m = (np.sin(2 * np.pi * 55 * t) * 0.5 + np.sin(2 * np.pi * 82.4 * t) * 0.3 + lpf(noise(b - a, 0.5, 0.5), 200) * 0.4) * np.minimum(1, t / 1.5) * 0.35
+    else: m = music(b - a + 0.5, style)[: int((b - a) * SR)]
+    f = min(int(fade * SR), len(m) // 2)
+    if f: m[:f] *= np.linspace(0, 1, f); m[-f:] *= np.linspace(1, 0, f)
+    return m
+def cricket(d):
+    out = np.zeros(int(d * SR)); t = 0.0; r = np.random.default_rng(3)
+    while t < d - 0.3:
+        for k in range(3): put(out, tone(4300, 0.035, 'sine', 0.004, 0.02) * 0.5, t + k * 0.06)
+        t += 0.55 + r.random() * 0.5
+    return out
+def tok():
+    t = np.arange(int(0.35 * SR)) / SR
+    return (np.sin(2 * np.pi * 540 * t) * np.exp(-t * 28) + 0.5 * np.sin(2 * np.pi * 1180 * t) * np.exp(-t * 40) + hpf(noise(0.35, 0.0005, 0.02), 1500) * 0.4) * 0.9
+def clank():
+    t = np.arange(int(0.5 * SR)) / SR
+    return sum(np.sin(2 * np.pi * f * t) * np.exp(-t * d) for f, d in ((1320, 9), (1980, 12), (2710, 16))) * 0.3
+def snore():
+    t = np.arange(int(1.1 * SR)) / SR
+    return lpf(noise(1.1, 0.25, 0.4), 260) * (0.6 + 0.4 * np.sin(2 * np.pi * 28 * t)) * np.sin(np.pi * t / 1.1) * 1.6
+CUSTOM = {'tok': tok, 'clank': clank, 'snore': snore}
+
+m = np.zeros(N); s = np.zeros(N)
+mus = sorted(SND.get('music', []), key=lambda x: T(x['at']))
+for i, sec in enumerate(mus):
+    a = T(sec['at']); b = T(mus[i + 1]['at']) if i + 1 < len(mus) else DUR
+    put(m, seg(sec['style'], a, b), a)
+amb = SND.get('ambient') or {}
+if amb.get('type') == 'cricket': put(s, cricket(T(amb.get('until', 'end'))), 0, amb.get('gain', 0.2))
+if amb.get('type') == 'wind': put(s, sfx('wind'), 0, amb.get('gain', 0.3))
+for e in SND.get('sfx', []):
+    t0, g, name = T(e['at']) + e.get('offset', 0), e.get('gain', 0.8), e['sfx']
+    if name == 'steps':
+        for k in range(e.get('n', 6)): put(s, sfx('step'), t0 + k * e.get('every', 0.45), g)
+    elif name == 'hop':
+        for k in range(e.get('n', 1)): put(s, sfx('thud'), t0 + k * e.get('every', 0.47), g * 0.6)
+    elif name == 'lampsoff':
+        t1 = T(e.get('until', 'end')); n = e.get('n', 5)
+        for k in range(n): put(s, sfx('off'), t0 + 0.3 + k * (t1 - t0 - 0.8) / max(1, n), g)
+    elif name == 'doorcreak': put(s, sfx('creak'), t0, g)
+    elif name in CUSTOM: put(s, CUSTOM[name](), t0, g)
+    else: put(s, sfx(name), t0, g)
+m = m / max(1e-6, np.abs(m).max()) * 0.6
+wav(os.path.join(P, 'music.wav'), m); wav(os.path.join(P, 'sfx.wav'), s / max(1e-6, np.abs(s).max()) * 0.8)
+print('stems ok', round(DUR, 2), 's')
