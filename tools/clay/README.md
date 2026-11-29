@@ -12,9 +12,9 @@ Semua di `engine/cast.js` (`SPEC` + builder) dan pocong di `engine/clay.js`.
 | **Kunti** | kuntilanak | rambut hitam panjang, gaun putih melayang, wajah pucat, bibir merah, lingkar mata ungu |
 | **Gendu** | genderuwo | besar berbulu cokelat, mata merah, taring kecil, pemalu |
 | **Ucil** | tuyul | kecil, botak, kulit hijau-abu, telinga runcing, celana kolor putih, koin emas |
-| **Pak Darto** | ketua ronda | peci hitam, kumis, kaus putih, sarung kotak merah-kuning di leher, celana hijau |
-| **Bu Sri** | pemilik warung | kerudung marun, daster hijau motif bunga kuning |
-| **Ujang** | pemuda kampung | kupluk biru, jaket oranye, celana navy, sepatu putih, pegang HP |
+| **Pak Wiryo** | ketua ronda | peci hitam, kumis, kaus putih, sarung kotak merah-kuning di leher, celana hijau |
+| **Bu Ningsih** | pemilik warung | kerudung marun, daster hijau motif bunga kuning |
+| **Bimo** | pemuda kampung | kupluk biru, jaket oranye, celana navy, sepatu putih, pegang HP |
 
 Lembar karakter: `kampungeri/branding/kampungeri-pemain.jpg`. Avatar & banner channel juga di folder itu.
 
@@ -24,7 +24,7 @@ import { makeCast } from './cast.js';
 export const INK = 0;                       // clay: tanpa outline
 export function update3d(api, f) {          // dipanggil main_clay.js tiap frame
   if (!C) { const K = makeCast(api);
-    C = { poci: K.pocong({ expr: 'grin' }), darto: K.person('darto', { pose: 'sit', expr: 'sleep' }), gendu: K.gendu() };
+    C = { poci: K.pocong({ expr: 'grin' }), wiryo: K.person('wiryo', { pose: 'sit', expr: 'sleep' }), gendu: K.gendu() };
     /* posisikan, rotation.y = Math.PI/2 kalau menghadap +x, lalu api.scene.add(...) */ }
   /* animasi per frame: ubah position/rotation/scale grup (lompat Poci, dsb.) */
 }

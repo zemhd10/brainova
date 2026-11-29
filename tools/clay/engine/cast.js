@@ -2,9 +2,9 @@
 // or hips on y=0 (pose 'sit', place the group at seat height). Designs live in SPEC: reuse, never redesign per episode.
 import { makeClay } from './clay.js';
 export const SPEC = {
-  darto: { skin: '#e7bf98', top: 'tee', topCol: '#f1ede4', pants: '#3f5040', shoes: '#6b4a32', hat: 'peci', mustache: true, sarung: ['#8a2f2f', '#d9a441'], brow: '#2a2226' },
-  ujang: { skin: '#f0caa6', top: 'jacket', topCol: '#d08a34', inner: '#2b2b33', pants: '#2f3a5a', shoes: '#efefef', hat: 'kupluk', hatCol: '#2f5e8a', brow: '#2a2226' },
-  busri: { skin: '#e9c09a', top: 'dress', topCol: '#3f7f5a', flower: '#f2d27a', hat: 'hijab', hatCol: '#8a2f45', shoes: '#6b3a2a', plump: 1.12, brow: '#3a2420' },
+  wiryo: { skin: '#e7bf98', top: 'tee', topCol: '#f1ede4', pants: '#3f5040', shoes: '#6b4a32', hat: 'peci', mustache: true, sarung: ['#8a2f2f', '#d9a441'], brow: '#2a2226' },
+  bimo: { skin: '#f0caa6', top: 'jacket', topCol: '#d08a34', inner: '#2b2b33', pants: '#2f3a5a', shoes: '#efefef', hat: 'kupluk', hatCol: '#2f5e8a', brow: '#2a2226' },
+  ningsih: { skin: '#e9c09a', top: 'dress', topCol: '#3f7f5a', flower: '#f2d27a', hat: 'hijab', hatCol: '#8a2f45', shoes: '#6b3a2a', plump: 1.12, brow: '#3a2420' },
   kunti: { skin: '#ebe6f0', top: 'dress', topCol: '#f4f2ee', hat: 'longhair', hatCol: '#16141c', float: true, lips: '#b8283a', ring: '#a89ab8', brow: '#16141c', tall: 1.08 },
   ucil:  { skin: '#aebb9c', top: 'none', pants: '#f2efe6', shoeless: true, hat: 'bald', ears: 'pointy', kid: true, brow: '#5a6450', browTilt: 0.35 },
 };
