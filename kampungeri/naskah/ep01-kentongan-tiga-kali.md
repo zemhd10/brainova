@@ -1,5 +1,5 @@
 # Kentongan Tiga Kali
-Channel: Kampungeri | Format: Cerita (episode lepas, horor-komedi berbasis aturan) | Jenis VO: cerita | Perkiraan durasi: 57 detik | Jumlah kata: 120
+Channel: Kampungeri | Format: Cerita (episode lepas, horor-komedi berbasis aturan) | Jenis VO: horor | Perkiraan durasi: 57 detik | Jumlah kata: 120
 
 ## Naskah VO (utuh)
 Kentongan dipukul tiga kali biasanya tanda bahaya. Di Kampungeri, artinya lain. Aturannya cuma satu: lewat tengah malam, kentongan pos ronda tidak boleh dipukul tiga kali. Malam itu, Bimo ronda sendirian. Pak Wiryo pulang duluan, katanya sakit perut. Bimo bosan. Dia menatap kentongan. Tok. Tok. Tok. Hening. Lalu lampu gang padam satu per satu, dari ujung sampai depan pos. Dari kegelapan, ada yang melompat. Ada yang melayang. Ada yang besar sekali. Mereka berhenti tepat di depan Bimo, lalu meletakkan rantang. Pocong, kuntilanak, tuyul, genderuwo. Semuanya tersenyum. Ternyata, tiga ketukan itu tanda arisan hantu. Kuntilanak menyodorkan buku arisan. Di halaman terakhir, sudah tertulis satu nama. Bimo. Tuan rumah bulan depan. Dan arisan hantu, tidak boleh ditolak. Follow Kampungeri, besok ada cerita baru.

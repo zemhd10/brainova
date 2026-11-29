@@ -24,6 +24,12 @@ PROFIL = {
         "gaya": "pria dewasa, jelas dan meyakinkan, antusias, tempo sedang, "
                 "seperti pembawa fakta menarik",
     },
+    "horor": {   # Kampungeri: horor-komedi kampung (dongeng di pos ronda)
+        "suara": "Enceladus",
+        "cadangan": "Algieba",
+        "gaya": "pria dewasa, suara hangat dan sedikit berbisik seperti mendongeng horor di pos ronda, "
+                "tegang di bagian seram lalu jenaka di bagian lucu, tempo sedang dan mengalir (jangan lambat)",
+    },
     "cerita": {  # cerita & series
         "suara": "Algieba",
         "gaya": "pria dewasa, tenang, lembut, seperti sedang bercerita, sedikit misterius, "
@@ -57,7 +63,7 @@ def bersihkan(teks):
 
 
 def jenis_vo(md):
-    m = re.search(r"Jenis VO:\s*(fakta|cerita)", md, re.I)
+    m = re.search(r"Jenis VO:\s*(fakta|cerita|horor)", md, re.I)
     if m:
         return m.group(1).lower()
     fmt = re.search(r"Format:\s*([^|\n]+)", md)
@@ -140,7 +146,8 @@ def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     naskah_dir, out_dir = Path(sys.argv[1]), Path(sys.argv[2])
-    berkas = sorted(p for p in naskah_dir.glob("*.md") if re.match(r"^\d{2}-", p.name))
+    pola = os.environ.get("VO_POLA", r"^\d{2}-")   # Kampungeri: VO_POLA='^ep\d{2}-'
+    berkas = sorted(p for p in naskah_dir.glob("*.md") if re.match(pola, p.name))
     if not berkas:
         sys.exit(f"Tidak ada naskah NN-*.md di {naskah_dir}")
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -163,7 +170,14 @@ def main():
         gaya = prof["gaya"] + (f". Arahan: {arahan}" if arahan else "")
         target = min(MAKS_DETIK, max(len(teks.split()) / KATA_PER_DETIK, 20))
         try:
-            audio, model = buat_vo(teks, prof["suara"], TEMPO_INSTRUKSI + gaya)
+            try:
+                audio, model = buat_vo(teks, prof["suara"], TEMPO_INSTRUKSI + gaya)
+            except RuntimeError:
+                if not prof.get("cadangan"):
+                    raise
+                print(f"[cadangan] {p.name}: suara {prof['suara']} gagal, pakai {prof['cadangan']}")
+                prof = {**prof, "suara": prof["cadangan"]}
+                audio, model = buat_vo(teks, prof["suara"], TEMPO_INSTRUKSI + gaya)
             dur = durasi(audio)
             if dur > target * MAKS_PERCEPAT:        # terlalu lambat: buat ulang sekali, lebih cepat
                 print(f"[ulang] {p.name}: {dur:.0f} dtk, target {target:.0f} dtk")

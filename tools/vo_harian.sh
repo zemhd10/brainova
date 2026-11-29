@@ -21,4 +21,14 @@ python3 tools/vo_gemini.py "$NASKAH" "$OUT"
 HASIL=$?
 set -e
 echo "$(TZ=Asia/Jakarta date '+%F %H:%M') WIB" >> "$OUT/status.txt"
+
+# ---- Kampungeri: antrean episode (kampungeri/naskah/epNN-*.md) -> kampungeri/vo/epNN-*.wav ----
+# Hanya naskah yang belum punya VO yang dibuat; kegagalan Kampungeri tidak menggagalkan VO Brainova.
+if ls kampungeri/naskah/ep[0-9][0-9]-*.md >/dev/null 2>&1; then
+  set +e
+  VO_POLA='^ep\d{2}-' python3 tools/vo_gemini.py kampungeri/naskah kampungeri/vo
+  echo "Kampungeri VO selesai dengan kode $?"
+  echo "$(TZ=Asia/Jakarta date '+%F %H:%M') WIB" >> kampungeri/vo/status.txt
+  set -e
+fi
 exit $HASIL
