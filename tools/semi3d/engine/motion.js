@@ -32,7 +32,7 @@ export const camFromKeys = (K, f, { creep = 0.0012, kicks = [] } = {}) => {
     } else c = { pos: lerp3(a.pos, b.pos, t), look: lerp3(a.look, b.look, t), fov: lerp(a.fov, b.fov, t), roll: lerp(a.roll || 0, b.roll || 0, t) };
   }
   c.fov *= 1 - creep * Math.max(0, f - K[0].f) * 0.15; // gentle push-in during holds
-  for (const k of kicks) { const d = f - k.f; if (d >= 0 && d < 9) { const dist = Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]); const s = Math.min(k.a, 0.3) * Math.sin(d / 9 * Math.PI) * (1 - d / 12); c.look = [c.look[0], c.look[1] - s * dist * 0.05, c.look[2]]; c.roll = (c.roll || 0) + s * 6; } }
+  // camera shake (kicks) disabled on purpose: Brainova wants no shake frames. kicks are ignored.
   return c;
 };
 /** Idle life for a card: breathing bob + small sway, deterministic per seed. Use on EVERY on-screen character. */
