@@ -1,4 +1,4 @@
-# Produksi harian Kampungeri (clay) — panduan agent
+# Produksi harian Kampung Ngeri (clay) — panduan agent
 
 Channel YouTube **Kampung Ngeri** (Buffer channelId `6b0c2db68541f09ecbe4654b`, organisasi "My organization" `6b04463c1dab9ea78526528c`).
 Tayang **1 episode per hari**, tiap episode berdiri sendiri. Gaya: animasi **clay** (engine `tools/clay/`), VO Gemini TTS suara **Enceladus**.
@@ -79,7 +79,7 @@ export const EP = { title: 'Kentongan Tiga Kali', shots: [
 - Tanpa guncangan kamera; gerak pelan. Variasikan ukuran shot (wide → cu → two → insert → reaksi). Satu shot per kalimat VO kira-kira.
 - Hook visual di frame 0. Shot terakhir: semua tokoh hadir/menoleh ke kamera saat CTA.
 - Tulisan papan (POS RONDA, WARUNG BU NINGSIH, papan aturan) harus utuh atau tidak terlihat sama sekali.
-- Caption: `caption_brainova.py` (karaoke kuning). Penutup VO baku: "Follow Kampungeri, besok ada cerita baru."
+- Caption: `caption_brainova.py` (karaoke kuning). Penutup VO baku: "Follow Kampung Ngeri, besok ada cerita baru."
 
 ## Buffer (draft saja)
 YouTube "Kampung Ngeri": `metadata.youtube` = { type: short, title (dari Metadata final), categoryId: "1", madeForKids: false, isAiGenerated: true },

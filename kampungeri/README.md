@@ -1,4 +1,6 @@
-# Kampungeri
+# Kampung Ngeri
+
+Nama channel YouTube: **Kampung Ngeri** (folder repo: kampungeri/). Episode 1 sudah tayang; episode berikutnya mulai ep02.
 
 Channel Shorts horor-komedi kampung dalam animasi **clay**. Tayang **1 episode per hari**; tiap episode berdiri sendiri.
 
@@ -16,4 +18,4 @@ Channel Shorts horor-komedi kampung dalam animasi **clay**. Tayang **1 episode p
 ## Aturan cerita
 - Pemain tetap: Poci, Kunti, Gendu, Ucil, Pak Wiryo, Bu Ningsih, Bimo (desain terkunci di `tools/clay/engine/cast.js`).
 - Premis harus lolos cek orisinalitas (catat di naskah).
-- CTA penutup baku: "Follow Kampungeri, besok ada cerita baru."
+- CTA penutup baku: "Follow Kampung Ngeri, besok ada cerita baru."
