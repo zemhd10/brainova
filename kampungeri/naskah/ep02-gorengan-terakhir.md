@@ -44,7 +44,7 @@ Dicek 30 Nov 2026 dengan WebSearch (ID & EN): "gorengan terakhir jangan diambil 
 ## Metadata final
 
 ### YouTube Shorts
-Judul: Jangan Ambil Gorengan Terakhir di Warung Ini (45 karakter)
+Judul: Jangan Ambil Gorengan Terakhir di Warung Ini (44 karakter)
 Deskripsi:
 Kata Bu Ningsih, gorengan terakhir sudah ada yang pesan. Bimo nekat mengambilnya, dan yang datang dari ujung gang ternyata punya urusan yang belum lunas.
 Follow Kampung Ngeri, besok ada cerita baru.
