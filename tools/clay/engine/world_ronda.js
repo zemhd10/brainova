@@ -47,7 +47,7 @@ export function buildWorld(api) {
   banana(-5.0, -8.4, 1.1); banana(-5.2, -1.4, 0.95);
   // wires + lamps
   for (let k = 0; k < 7; k++) { const wire = add(new THREE.CylinderGeometry(0.012, 0.012, 3.8, 4), toon({ color: '#1f2230' }), 0, 3.6 + (k % 2) * 0.2, 8 - k * 11, W, { cast: false }); wire.rotation.z = Math.PI / 2 + (k % 2 ? 0.05 : -0.04); }
-  const lamps = [K.lamp(1.5, -3.5, 4.2, -1, W), K.lamp(-1.5, -19, 4.2, 1, W), K.lamp(1.5, -34, 4.2, -1, W), K.lamp(-1.5, 9, 4.2, 1, W)];
+  const lamps = [K.lamp(1.5, -34, 4.2, -1, W), K.lamp(-1.5, -27, 4.2, 1, W), K.lamp(-1.5, -19, 4.2, 1, W), K.lamp(1.5, -11, 4.2, -1, W), K.lamp(1.5, -3.5, 4.2, -1, W), K.lamp(-1.5, 9, 4.2, 1, W)];  // ordered far -> near
   for (let k = 0; k < 16; k++) for (const s of [-1, 1]) { const r = add(new THREE.ConeGeometry(3, 1.6, 4), toon({ color: k % 2 ? '#8a4a3a' : '#5a6a8a' }), s * (4.8 + R() * 2), 3.8 + R(), 10 - k * 5, W, { cast: false }); r.rotation.y = Math.PI / 4; }
   // moon (never fogged)
   const moon = new THREE.Mesh(new THREE.SphereGeometry(9, 24, 16), new THREE.MeshBasicMaterial({ color: '#fff4cf', fog: false })); moon.position.set(-38, 95, -230); W.add(moon);
@@ -81,7 +81,8 @@ export function buildWorld(api) {
 
   return {
     state(S, f, L) {
-      lamps.forEach((l) => { l.light.intensity = 9 * (S.lamps ?? 1); });
+      const off = S.lampOff ?? 0;  // how many lamps are switched off, counted from the far end of the alley
+      lamps.forEach((l, i) => { const k = Math.max(0, Math.min(1, off - i)); l.light.intensity = 9 * (S.lamps ?? 1) * (1 - k); l.head.material.color.set(k > 0.5 ? '#3a3a40' : '#ffe7a8'); });
       hl.intensity = 7 * (S.hut ?? 1);
       kp.rotation.x = S.kSwing || 0; kp.rotation.z = (S.kSwing || 0) * 0.4;
     },

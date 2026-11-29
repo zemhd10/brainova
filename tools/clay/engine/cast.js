@@ -16,10 +16,11 @@ export function makeCast(api) {
   const floral = (a, b) => tex((g) => { g.fillStyle = a; g.fillRect(0, 0, 256, 256); let s = 5; const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
     for (let i = 0; i < 26; i++) { const x = r() * 256, y = r() * 256; g.fillStyle = b; for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(x + Math.cos(k * 1.26) * 9, y + Math.sin(k * 1.26) * 9, 6, 0, 7); g.fill(); } g.fillStyle = '#ffffff'; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); } }, [3, 3]);
   const ARM = { hang: [[0.25, 0.18, 0.0], [0.26, -0.02, 0.04]], lap: [[0.23, 0.2, 0.06], [0.1, 0.1, 0.2]], front: [[0.24, 0.19, 0.08], [0.06, 0.1, 0.19]],
-    phone: [[0.23, 0.2, 0.1], [0.07, 0.3, 0.22]], up: [[0.33, 0.52, 0.02], [0.37, 0.74, 0.04]], reach: [[0.2, 0.34, 0.2], [0.16, 0.33, 0.41]], coin: [[0.3, 0.42, 0.1], [0.24, 0.62, 0.2]] };
+    phone: [[0.23, 0.2, 0.1], [0.07, 0.3, 0.22]], up: [[0.33, 0.52, 0.02], [0.37, 0.74, 0.04]], reach: [[0.2, 0.34, 0.2], [0.16, 0.33, 0.41]], coin: [[0.3, 0.42, 0.1], [0.24, 0.62, 0.2]],
+    hit: [[0.28, 0.46, 0.12], [0.16, 0.55, 0.34]], carry: [[0.22, 0.24, 0.18], [0.1, 0.3, 0.34]], book: [[0.2, 0.3, 0.2], [0.11, 0.36, 0.38]], belly: [[0.26, 0.2, 0.12], [0.07, 0.2, 0.22]] };
 
   function head(H, sp, o) {
-    const SK = sp.skin, ex = o.expr || 'smile', R = 0.2, fz = 0.178;
+    const SK = sp.skin, ex = o.expr || 'smile', R = 0.2, fz = 0.178; const shock = ex === 'shock';
     mesh(sph(R, 40, 0.005, 6), SK, H, 0, 0.18, 0, 1, 0.96, 0.95);
     if (sp.ears === 'pointy') for (const s of [-1, 1]) { const e = mesh(lump(new THREE.ConeGeometry(0.05, 0.16, 12), 0.004), SK, H, s * 0.21, 0.22, -0.01); e.rotation.z = -s * 1.15; }
     else if (sp.hat !== 'hijab' && sp.hat !== 'longhair') for (const s of [-1, 1]) mesh(sph(0.045, 14, 0.003), SK, H, s * 0.2, 0.18, -0.01, 0.5, 1, 0.8);
@@ -37,8 +38,8 @@ export function makeCast(api) {
     const EY = 0.2;
     for (const s of [-1, 1]) {
       if (sp.ring) mesh(sph(0.05, 14, 0), sp.ring, H, s * 0.07, EY - 0.005, fz - 0.025, 1.1, 1, 0.3);
-      if (ex === 'sleep') closedEye(H, s * 0.07, EY, fz + 0.005); else eye(H, s * 0.07, EY, fz - 0.01, sp.kid ? 1.2 : 1.05, o.look || [0, 0], sp.kid ? '#1a1a14' : '#3a2214');
-      const b = mesh(cap(0.01, 0.05, 0.001), sp.brow, H, s * 0.07, EY + 0.068 + (sp.kid ? 0.01 : 0), fz - 0.012); b.rotation.z = Math.PI / 2 + s * (o.brow ?? sp.browTilt ?? -0.1);
+      if (ex === 'sleep') closedEye(H, s * 0.07, EY, fz + 0.005); else eye(H, s * 0.07, EY, fz - 0.01, (sp.kid ? 1.2 : 1.05) * (shock ? 1.18 : 1), o.look || [0, 0], sp.kid ? '#1a1a14' : '#3a2214');
+      const b = mesh(cap(0.01, 0.05, 0.001), sp.brow, H, s * 0.07, EY + 0.068 + (sp.kid ? 0.01 : 0) + (shock ? 0.025 : 0), fz - 0.012); b.rotation.z = Math.PI / 2 + s * (shock ? -0.3 : (o.brow ?? sp.browTilt ?? -0.1));
       blush(H, s * 0.12, EY - 0.07, fz - 0.04);
       if (sp.mustache) { const mu = mesh(cap(0.022, 0.05, 0.002, 5), '#2a201c', H, s * 0.04, EY - 0.085, fz + 0.012); mu.rotation.z = Math.PI / 2 - s * 0.35; }
     }
@@ -47,6 +48,8 @@ export function makeCast(api) {
     const my = EY - 0.12;
     if (ex === 'sleep') mesh(sph(0.022, 12, 0), '#4a1e26', H, 0, my, fz - 0.005, 1, 1.2, 0.5);
     else if (ex === 'grin') { mesh(sph(0.045, 16, 0), '#5a2232', H, 0, my + 0.005, fz - 0.01, 1.2, 0.6, 0.4); mesh(new THREE.BoxGeometry(0.022, 0.02, 0.01), '#ffffff', H, -0.012, my + 0.022, fz + 0.012); }
+    else if (shock) mesh(sph(0.032, 16, 0), '#4a1a24', H, 0, my, fz - 0.006, 0.9, 1.25, 0.45);
+    else if (ex === 'flat') { const fl = mesh(cap(0.008, 0.045, 0.001), '#3a1e24', H, 0, my + 0.012, fz + 0.004); fl.rotation.z = Math.PI / 2; }
     else if (sp.lips) { mesh(sph(0.03, 14, 0), sp.lips, H, 0, my + 0.005, fz - 0.002, 1.3, 0.55, 0.4); }
     else smile(H, 0, my + 0.012, fz + 0.005, 0.03);
   }
@@ -82,14 +85,16 @@ export function makeCast(api) {
     // arms
     const long = sp.top === 'jacket' || sp.top === 'dress'; const armCol = long ? sp.topCol : SK; const sleeve = sp.flower ? toonOf({ map: floral(sp.topCol, sp.flower) }) : sp.topCol;
     const poses = [o.L || o.arms || (sit ? 'lap' : 'hang'), o.R || o.arms || (sit ? 'lap' : 'hang')];
+    const hands = [];
     [-1, 1].forEach((s, i) => { const [e, h] = ARM[poses[i]] || ARM.hang; const S = [s * 0.21, 0.38, 0], E = [s * e[0], e[1], e[2]], Hn = [s * h[0], h[1], h[2]];
       if (sp.top !== 'none') mesh(sph(0.075, 16, 0.004), sleeve, B, s * 0.2, 0.4, 0);
       limb(B, S, E, 0.045, long ? sleeve : armCol); limb(B, E, Hn, 0.042, long ? sleeve : SK);
-      mesh(sph(0.05, 16, 0.004), SK, B, ...Hn);
+      mesh(sph(0.05, 16, 0.004), SK, B, ...Hn); hands.push(Hn);
       if (poses[i] === 'phone') { const ph = mesh(new THREE.BoxGeometry(0.06, 0.11, 0.012), '#1d1f2a', B, Hn[0], Hn[1] + 0.05, Hn[2] + 0.03); ph.rotation.x = -0.5;
         const sc = mesh(new THREE.BoxGeometry(0.05, 0.09, 0.002), new THREE.MeshBasicMaterial({ color: '#bfe3ff' }), B, Hn[0], Hn[1] + 0.05, Hn[2] + 0.025); sc.rotation.x = -0.5; }
       if (poses[i] === 'coin') { const c = mesh(lump(new THREE.CylinderGeometry(0.07, 0.07, 0.018, 28), 0.002), toonOf({ color: '#e8b830', roughness: 0.35, metalness: 0.4 }), B, Hn[0], Hn[1] + 0.07, Hn[2]); c.rotation.x = Math.PI / 2; }
     });
+    if (o.hold) o.hold(B, hands);
     limb(B, [0, 0.42, 0], [0, 0.5, 0], 0.06, SK);
     const H = new THREE.Group(); H.position.set(0, 0.5, 0); H.rotation.z = o.headTilt ?? 0; H.rotation.y = o.headTurn ?? 0; B.add(H); head(H, sp, o);
     if (sp.kid) { H.scale.setScalar(1.3); H.position.y = 0.46; G.scale.setScalar(0.7); }
@@ -115,7 +120,8 @@ export function makeCast(api) {
       limb(G, [s * 0.22, 0.3, 0], [s * 0.25, 0.08, 0.04], 0.14, FUR); mesh(sph(0.14, 18, 0.01), FACE, G, s * 0.25, 0.05, 0.1, 1, 0.5, 1.3); }
     mesh(sph(0.075, 18, 0.004), '#6a4430', G, 0, 1.45, 0.36, 1.2, 0.9, 0.9);
     smile(G, 0, 1.36, 0.355, 0.05, '#2a1010');
+    if (o.hold) o.hold(G, [[-0.45, 0.45, 0.36], [0.45, 0.45, 0.36]]);
     return G;
   }
-  return { person, gendu, pocong: K.pocong };
+  return { person, gendu, pocong: K.pocong, K, tex };
 }
