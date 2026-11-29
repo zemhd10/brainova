@@ -33,7 +33,7 @@ const shots = [
   { f0: C.s5, light: 'kgNight', cam: [{ u: 0, pos: [0.4, 1.35, -1.6], look: [0, 1.0, -9], fov: 40 }, { u: 1, pos: [0.35, 1.33, -2.0], look: [0, 1.0, -9.5], fov: 38 }],
     show: { bimo: 'phone', sign: 1, wiryo: 'walk' } },
   // 6 Bimo puts the phone down and stares at the kentongan; push in
-  { f0: C.s6, light: 'kgNight', dof: { cinf: 9 }, cam: [{ u: 0, pos: [-1.25, 1.22, -4.65], look: [-2.36, 1.14, -5.0], fov: 40 }, { u: 0.35, pos: [-1.3, 1.22, -4.7], look: [-2.36, 1.14, -5.02], fov: 39 }, { u: 1, pos: [-1.3, 1.26, -5.25], look: [-2.15, 1.3, -6.1], fov: 37 }],
+  { f0: C.s6, light: 'kgNight', dof: { cinf: 9 }, cam: [{ u: 0, pos: [-1.25, 1.22, -4.65], look: [-2.36, 1.14, -5.0], fov: 40 }, { u: 0.68, pos: [-1.3, 1.22, -4.7], look: [-2.36, 1.14, -5.02], fov: 39 }, { u: 1, pos: [-1.3, 1.26, -5.25], look: [-2.15, 1.3, -6.1], fov: 37 }],
     show: { bimo: 'stare', sign: 1 } },
   // 7 three strikes
   { f0: C.tok1 - 10, light: 'kgNight', dof: { cinf: 6 }, cam: [{ u: 0, pos: [-0.95, 1.28, -7.25], look: [-1.98, 1.12, -5.8], fov: 40 }, { u: 1, pos: [-1.05, 1.27, -7.15], look: [-1.98, 1.13, -5.8], fov: 38 }],
@@ -51,9 +51,11 @@ const shots = [
   { f0: C.s11, light: 'kgDark', cam: [{ u: 0, pos: [-3.1, 1.5, -5.6], look: [-0.95, 1.0, -5.2], fov: 50 }, { u: 1, pos: [-3.1, 1.47, -5.5], look: [-0.95, 1.02, -5.2], fov: 48 }],
     world: () => ({ lampOff: 5.6 }), show: { bimo: 'freeze', sign: 1, ghosts: 'front', rantang: 'carry' } },
   // 12 Bimo's POV: face after face, all smiling
-  { f0: C.s12, light: 'kgDark', dof: { cinf: 8 }, cam: [{ u: 0, pos: [-2.25, 1.12, -4.75], look: [-1.5, 1.0, -4.25], fov: 40 }, { f: C.kunti - C.s12, pos: [-2.25, 1.2, -4.9], look: [-1.15, 1.45, -4.8], fov: 40 },
-      { f: C.tuyul - C.s12, pos: [-2.25, 1.0, -5.1], look: [-1.3, 0.75, -5.45], fov: 40 }, { f: C.gend - C.s12, pos: [-2.25, 1.15, -5.2], look: [-0.6, 1.45, -5.95], fov: 42 }, { u: 1, pos: [-2.25, 1.15, -5.0], look: [-1.0, 1.1, -5.1], fov: 46 }],
-    world: () => ({ lampOff: 5.6 }), show: { sign: 1, ghosts: 'front', rantang: 'bale' } },
+  { f0: C.s12, light: 'kgDark', dof: { cinf: 8 }, cam: [{ u: 0, pos: [-2.1, 0.88, -4.0], look: [-1.25, 0.83, -4.0], fov: 40 }, { u: 1, pos: [-1.98, 0.88, -4.0], look: [-1.25, 0.83, -4.0], fov: 38 }], world: () => ({ lampOff: 5.6 }), show: { sign: 1, ghosts: 'front', rantang: 'bale' } },
+  { f0: C.kunti, light: 'kgDark', dof: { cinf: 8 }, cam: [{ u: 0, pos: [-2.1, 1.52, -4.7], look: [-1.2, 1.5, -4.7], fov: 40 }, { u: 1, pos: [-1.98, 1.52, -4.7], look: [-1.2, 1.5, -4.7], fov: 38 }], world: () => ({ lampOff: 5.6 }), show: { sign: 1, ghosts: 'front', rantang: 'bale' } },
+  { f0: C.tuyul, light: 'kgDark', dof: { cinf: 8 }, cam: [{ u: 0, pos: [-2.4, 1.02, -5.4], look: [-1.25, 0.98, -5.4], fov: 48 }, { u: 1, pos: [-2.3, 1.02, -5.4], look: [-1.25, 0.98, -5.4], fov: 46 }], world: () => ({ lampOff: 5.6 }), show: { sign: 1, ghosts: 'front', rantang: 'bale' } },
+  { f0: C.gend, light: 'kgDark', dof: { cinf: 8 }, cam: [{ u: 0, pos: [-1.95, 1.42, -6.0], look: [-0.8, 1.45, -6.2], fov: 46 }, { u: 1, pos: [-1.83, 1.42, -6.0], look: [-0.8, 1.45, -6.2], fov: 44 }], world: () => ({ lampOff: 5.6 }), show: { sign: 1, ghosts: 'front', rantang: 'bale' } },
+  { f0: C.senyum, light: 'kgDark', cam: [{ u: 0, pos: [-3.15, 1.72, -5.75], look: [-0.95, 0.95, -4.95], fov: 52 }, { u: 1, pos: [-3.15, 1.7, -5.7], look: [-0.95, 0.97, -4.95], fov: 50 }], world: () => ({ lampOff: 5.6 }), show: { bimo: 'freeze', sign: 1, ghosts: 'front', rantang: 'bale' } },
   // 13 arisan hantu: everyone around the bale, rantang open, steam
   { f0: C.s13, light: 'kgDark', lightMod: () => ({ hemi: 0.75 }), cam: [{ u: 0, pos: [0.5, 2.2, -4.2], look: [-2.6, 0.85, -5.05], fov: 44 }, { u: 1, pos: [0.3, 2.1, -4.3], look: [-2.6, 0.87, -5.05], fov: 42 }],
     world: () => ({ lampOff: 5.6 }), show: { bimo: 'freeze', sign: 1, ghosts: 'circle', rantang: 'open' } },
@@ -127,8 +129,8 @@ export function update3d(api, f) {
     else put(A[k], BIMO, faceX); }
   if (show.wiryo === 'sit') put(A.wiryo_sit, WIRYO, faceX);
   if (show.wiryo === 'walk') { const d = lf / 30 * 0.9; const g = A.wiryo_walk; put(g, [0.15, 0.025 * Math.abs(Math.sin(lf * 0.45)), -4.2 - d], PI); g.rotation.z = 0.06 * Math.sin(lf * 0.225); }
-  const GH = { poci: [-1.55, 0, -4.25], kunti: [-1.1, 0, -4.8], ucil: [-1.3, 0, -5.45], gendu: [-0.55, 0, -5.95] };
-  const toBimo = (p) => face(p[0], p[2], BIMO[0], BIMO[2]);
+  const GH = { poci: [-1.25, 0, -4.0], kunti: [-1.2, 0, -4.7], ucil: [-1.25, 0, -5.4], gendu: [-0.8, 0, -6.2] };
+  const toBimo = (p) => -PI / 2;   // the row faces the bale straight on
   if (show.ghostsIn) { // silhouettes arriving from the dark end of the alley, one after the other
     const h = hop(f, C.s10, 14, 5, [-0.2, 0, -14.5], [-0.35, 0, -10.5], 0.3); put(A.poci, h.p, 0, 0.78); A.poci.scale.y = 0.78 * h.sq;
     if (f >= C.melayang - 6) { const t = R(f, C.melayang - 6, C.besar); put(A.kunti, [lerp(-1.3, -1.0, t), 0.12 + 0.05 * Math.sin(f * 0.15), lerp(-15.5, -11.5, t)], 0); }
