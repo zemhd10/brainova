@@ -29,6 +29,7 @@ if ls kampungeri/naskah/ep[0-9][0-9]-*.md >/dev/null 2>&1; then
   VO_POLA='^ep\d{2}-' python3 tools/vo_gemini.py kampungeri/naskah kampungeri/vo
   echo "Kampungeri VO selesai dengan kode $?"
   echo "$(TZ=Asia/Jakarta date '+%F %H:%M') WIB" >> kampungeri/vo/status.txt
+  git add kampungeri/vo 2>/dev/null || true   # ikut ter-commit bersama vo/[tanggal]/ oleh tugas VO harian
   set -e
 fi
 exit $HASIL
