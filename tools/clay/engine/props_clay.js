@@ -11,7 +11,7 @@ export function makeProps(api, C) {
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
   function sign(lines) { const G = new THREE.Group();
     mesh(lump(new THREE.BoxGeometry(0.62, 0.42, 0.04, 8, 6, 1), 0.006), '#8a5a32', G);
-    const face = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.36), toonOf({ map: textTex(lines, 560, 360, '#e9d6a8', '#6a1a12', 'bold 70px sans-serif') })); face.position.z = 0.022; G.add(face);
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.36), toonOf({ map: textTex(lines, 560, 360, '#e9d6a8', '#6a1a12', 'bold 52px sans-serif') })); face.position.z = 0.022; G.add(face);
     return G; }
   function stick() { const G = new THREE.Group(); const s = mesh(cap(0.018, 0.3, 0.002), '#7a4a26', G); s.position.y = 0.17; return G; }
   function rantang(cols = ['#d8392b', '#e6a229', '#2f7d5a']) { const G = new THREE.Group();
