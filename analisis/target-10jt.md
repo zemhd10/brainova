@@ -1,0 +1,67 @@
+# Target Brainova: 10 juta views YouTube dalam 3 bulan
+
+Ditetapkan pengguna: 30 Nov 2026. Periode: **30 Nov 2026 – 28 Feb 2027** (90 hari). Platform: **YouTube Shorts saja** (TikTok tidak dihitung).
+Dibaca oleh semua agent Brainova (Rina, Nanda, Maya, Putra, Andi). Diperbarui oleh Andi kalau data mengubah strategi.
+
+## Angka kebutuhan
+
+| | Angka |
+|---|---|
+| Target | 10.000.000 views YouTube |
+| Rata-rata yang dibutuhkan | **±111 rb views/hari** (±780 rb/minggu) |
+| Per video (5 Shorts/hari, ±450 video) | rata-rata **±22 rb views/video** |
+| Posisi awal (23–29 Nov) | 210 rb/minggu (30 rb/hari); 4 hari terakhir ±18 rb/hari |
+| Median 1 video YouTube sekarang | ±1,9 rb views |
+
+Artinya: tempo sekarang perlu naik ±4–6×. Itu hanya mungkin kalau **video viral (50 rb – 1 jt+) muncul rutin**, bukan sesekali.
+
+**Checkpoint kumulatif** (views YouTube dari video yang tayang sejak 30 Nov):
+- 31 Des 2026: ≥ 1,5 jt (kalau < 1 jt, target perlu dievaluasi jujur bersama pengguna)
+- 31 Jan 2027: ≥ 5 jt
+- 28 Feb 2027: 10 jt
+
+## Apa yang sudah terbukti dari data sendiri (23–29 Nov)
+
+- **Semua video YouTube terbesar adalah series.** Median views YouTube untuk episode series ±7,9 rb (n=18), video fakta ±1,8 rb (n=14). Video fakta belum pernah lewat ±4,6 rb. Ada beberapa ID series yang masih dugaan, tapi selisih 4× itu terlalu besar untuk kebetulan.
+- **Premis "satu aturan → melanggarnya berbahaya" adalah yang menang**: Reno (sisa umur), 100 orang terjebak, Lantai 13, Panggilan Jam Empat (Part 1 dapat 16 rb dalam 18 jam). Premis metafora/moral gagal.
+- **Part final bisa naik atau anjlok tergantung judul**: Lantai 13 Final 113% dari Part 1 (judul penasaran), Panggilan Part 3 9% (judul/deskripsi membongkar twist).
+- **Pertanyaan pilihan A/B di akhir video** memancing komentar terbanyak.
+
+## Fakta dari riset (YouTube)
+
+- Sejak 31 Mar 2025, **setiap kali Short mulai diputar atau diputar ulang dihitung 1 view**. Video yang ditonton berulang (loop) menambah views. Monetisasi tetap memakai "engaged views".
+- YouTube menegaskan aturan **"inauthentic content"** (Jul 2026). Konten AI dengan template generik yang terlihat diproduksi massal, alur templat, dan tokoh yang ditaruh di situasi yang sama dengan akhir yang sama berulang-ulang tidak bisa dimonetisasi. Begitu juga konten yang meniru format atau cerita yang sudah ada. Channel ini (VO AI, 5 video/hari) **langsung terpapar risiko ini**, jadi variasi dan orisinalitas wajib, bukan opsional.
+- Hook: menurut kreator di blog resmi YouTube, penonton Shorts diputuskan dalam ±1 detik. Struktur: kejutan → rasa penasaran → kepuasan. Hampir semua views datang dari feed Shorts, bukan thumbnail.
+- Patokan komunitas (bukan resmi YouTube): "viewed vs swiped away" 70–79% = jalan, 80%+ = kuat; rata-rata % ditonton untuk video 60 detik+: 60–75% = jalan.
+
+## Strategi
+
+1. **Series adalah mesin utama.** Semua tenaga terbaik ke premis series: aturan/anomali yang terasa berbahaya, dipahami dalam 1 kalimat, dan **lolos cek orisinalitas**.
+2. **Gandakan pemenang secepatnya.** Kalau Part 1 series dapat ≥10 rb views YouTube dalam 24 jam (±5× median), Andi menandainya di laporan sebagai **"LANJUTKAN"**. Rina/Nanda menulis Season 2 untuk series itu dalam 1–2 hari, dengan tokoh dan aturan yang sama, tapi **situasi, eskalasi, dan akhir yang baru**, tidak boleh mengulang alur Season 1 (aturan inauthentic content). Untuk Season 2, nama tokoh dari series itu boleh dipakai lagi.
+3. **Judul tiap part berdiri sendiri, dan part final tidak membongkar twist.** Judul final berupa pertanyaan yang belum terjawab; resolusi hanya ada di dalam video.
+4. **Detik pertama = ancaman atau anomali**, diucapkan dan terlihat di layar sejak frame pertama. Tidak ada pembuka basa-basi.
+5. **Desain loop:** kalimat atau gambar terakhir menyambung ke kalimat pertama, supaya penonton memutar ulang tanpa sadar (replay dihitung views).
+6. **Tutup dengan pertanyaan pilihan A/B** yang terkait premis ("kamu jawab, atau lari?"), bukan "tulis di komentar".
+7. **Video fakta ≤55–60 detik**, kalimat pertama = fakta paling mengejutkan. Fungsinya menjaga frekuensi, bukan mesin hit.
+8. **Anti "produksi massal":** variasikan struktur pembuka, lokasi, gaya visual adegan, dan jenis akhir antar hari. Jangan pakai pola cerita yang sama dengan akhir yang sama.
+
+## Tugas per agent
+
+- **Rina (riset ide):** Utamakan premis series yang berpotensi 50 rb+ views (aturan berbahaya, taruhan jelas, orisinal). Di file episode 1, tulis 1 kalimat "Kenapa premis ini bisa viral" dan premis 1 kalimatnya. Kalau laporan Andi menandai series "LANJUTKAN", prioritaskan Season 2 untuk series itu.
+- **Nanda (naskah):** Hook 1 detik (poin 4), loop (poin 5), pertanyaan A/B (poin 6), dan setiap episode punya situasi baru (poin 8).
+- **Maya (metadata):** Judul YouTube ≤60 karakter yang berdiri sendiri per part. Judul dan deskripsi part final tidak menyebut jawaban atau twist. Caption TikTok juga tanpa spoiler. Deskripsi tiap part menyebut part lain.
+- **Putra (produksi):** Frame pertama sudah menampilkan anomali/ancaman, bukan establishing shot kosong. Variasikan komposisi dan lokasi antar series supaya tidak terlihat seperti template.
+- **Andi (analisis):** Setiap laporan harian memuat baris progres: kumulatif views YouTube dari video sejak 30 Nov, % target, rata-rata harian 7 hari terakhir, dan views/hari yang dibutuhkan untuk sisa periode. Tandai series "LANJUTKAN" (poin 2). Perbarui file ini kalau data membantah strategi.
+
+## Yang perlu dilakukan pengguna (tidak bisa otomatis)
+
+- **Link "Video terkait" di YouTube Studio:** pasang link Part 1 → Part 2 → Part 3 (dan Part 3 → Part 1), supaya penonton pindah ke part berikutnya.
+- **Seminggu sekali, tempel data YouTube Studio** (viewed vs swiped away, rata-rata % ditonton per Short) ke chat Andi. Buffer tidak menyediakan data ini, padahal ini sinyal utama distribusi Shorts.
+
+## Sumber riset
+
+- TechCrunch, 26 Mar 2025 — perubahan cara hitung views Shorts: https://techcrunch.com/2025/03/26/youtube-is-changing-how-youtube-shorts-views-are-counted
+- Tubefilter, 13 Jul 2026 — pembaruan panduan inauthentic content: https://www.tubefilter.com/2026/07/13/youtube-inauthentic-content-monetization-policy-update/
+- YouTube Blog, Jan 2025 — Shorts deep dive (hook, struktur): https://blog.youtube/creator-and-artist-stories/youtube-shorts-deep-dive/
+- Social Media Today, Jul 2026 — tips resmi YouTube (link video terkait): https://www.socialmediatoday.com/news/youtube-offers-tips-on-working-with-shorts-videos/
+- 1of10, Okt 2026 — patokan komunitas metrik Shorts: https://1of10.com/blog/youtube-shorts-analytics/
