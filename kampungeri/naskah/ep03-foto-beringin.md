@@ -45,7 +45,7 @@ Dicek 1 Des 2026 dengan WebSearch (ID & EN): "kuntilanak minta difoto ulang ceri
 ## Metadata final
 
 ### YouTube Shorts
-Judul: Jangan Foto Pohon Beringin Lewat Jam Sepuluh Malam (51 karakter)
+Judul: Jangan Foto Pohon Beringin Lewat Jam Sepuluh Malam (50 karakter)
 Deskripsi:
 Kata Pak Wiryo, beringin di ujung gang tidak boleh difoto malam-malam. Bimo nekat, fotonya kosong, tapi ada yang belum siap.
 Follow Kampung Ngeri, besok ada cerita baru.
