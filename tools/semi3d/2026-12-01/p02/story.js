@@ -61,12 +61,17 @@ const shots = [
     actors: (lf, f) => [mama(f, { expr: f < 946 ? 'neutral' : 'smile', look: f < 946 ? [-0.3, 0.6] : [1, -0.2], headTilt: f < 946 ? 0 : -8 }), ch('laras', f, 120.3, 0, -1.6, { expr: f < 990 ? 'worry' : 'shock', look: [-0.7, 0] }, { shadow: false }),
       groundShadow('laras', f, DOOR[0], 0.04, DOOR[1] + 0.25, { expr: 'smile' }, { dir: Math.PI - 0.2, s: 0.75, alpha: 0.45 })],
     hud: (lf, f) => [hudText(f, 'BUKAN KE LARAS', 992, 0, 0.82, { size: 130, col: '#ffffff' })] },
-  // 9 Mama smiles at the door: the spot where Laras stood 3 s ago (ghost) and where the shadow lingers
-  { f0: 1040, light: 'kitchen', dof: { cinf: 6 },
-    cam: [{ u: 0, pos: [119.2, 1.55, -0.6], look: [121.2, 1.1, -3.1], fov: 40 }, { u: 1, pos: [119.5, 1.5, -1.0], look: [121.25, 1.05, -3.1], fov: 38 }],
-    actors: (lf, f) => [ch('mama', f, MAMA[0] + 0.05, 0, MAMA[1] + 0.25, { expr: 'smile', look: [1, 0] }, { seed: 9, s: 0.75 }),
-      f >= 1100 ? ch('laras', f, DOOR[0], 0, DOOR[1], { ...wave(f), talk: false }, { tint: '#bfe3ff', alpha: q(0.35 * ramp(f, 1100, 1120), 2), blob: false, shadow: false }) : null,
-      groundShadow('laras', f, DOOR[0], 0.04, DOOR[1] + 0.25, { expr: 'smile' }, { dir: Math.PI - 0.2, s: 0.75, alpha: 0.5 })],
+  // 9a Mama smiles at the door (kitchen wide)
+  { f0: 1040, light: 'kitchen', dof: { cinf: 4 },
+    cam: [kitCam, { u: 1, pos: [120.5, 1.5, 1.4], look: [120.55, 1.15, -2.4], fov: 48 }],
+    actors: (lf, f) => [mama(f, { expr: 'smile', look: [1, -0.2], headTilt: -8 }), ch('laras', f, 120.3, 0, -1.6, { expr: 'shock', look: [-0.7, 0] }, { shadow: false }),
+      groundShadow('laras', f, DOOR[0], 0.04, DOOR[1] + 0.25, { expr: 'smile' }, { dir: Math.PI - 0.2, s: 0.75, alpha: 0.45 })],
+    hud: (lf, f) => [hudText(f, 'KE ARAH PINTU', 1044, 0, 0.82, { size: 130, col: '#ffffff' })] },
+  // 9b the doorway: where Laras stood 3 s ago (ghost) and where the shadow lingers
+  { f0: 1099, light: 'kitchen', dof: { cinf: 4 },
+    cam: [{ u: 0, pos: [120.75, 1.5, -0.3], look: [121.2, 1.1, -3.1], fov: 44 }, { u: 1, pos: [120.85, 1.45, -0.8], look: [121.25, 1.05, -3.1], fov: 42 }],
+    actors: (lf, f) => [f >= 1100 ? ch('laras', f, DOOR[0], 0, DOOR[1], { ...wave(f), talk: false }, { tint: '#bfe3ff', alpha: q(0.35 * ramp(f, 1100, 1120), 2), blob: false, shadow: false }) : null,
+      groundShadow('laras', f, DOOR[0], 0.04, DOOR[1] + 0.25, { expr: 'smile' }, { dir: Math.PI - 0.2, s: 0.75, alpha: 0.55 })],
     hud: (lf, f) => [hudText(f, '3 DETIK YANG LALU', 1102, 1184, 0.82, { size: 120 }), hudText(f, 'BAYANGANNYA', 1188, 0, 0.82, { size: 130, col: '#ffffff' })] },
   // 10 "Eh, sudah pulang. Sini, makan."
   { f0: 1257, lift: 0.22, light: 'kitchen', dof: { cinf: 8 },
@@ -95,7 +100,7 @@ const shots = [
     hud: (lf, f) => [hudText(f, 'BELUM SAMPAI', 1648, 1712, 0.84, { size: 140, col: '#ffffff' }), hudCard(f, 'sw' + Math.floor(f / 3), (g, dw) => stopwatch(g, dw, 3 + Math.max(0, f - 1714) / 120, { col: '#ff8a5a' }), 1714, 0, 0.3, 0.62, 0.45, 1), hudText(f, 'TERUS NAIK', 1716, 0, 0.88, { size: 130 })] },
   // 14 question + BRAINOVA part 3
   { f0: 1785, lift: 0.22, light: 'kitchenCold', dof: { cinf: 9 },
-    cam: [{ u: 0, pos: [120.6, 1.55, 0.6], look: [120.5, 1.42, -1.0], fov: 38 }, { u: 1, pos: [120.6, 1.55, 0.25], look: [120.5, 1.44, -1.0], fov: 36 }],
+    cam: [{ u: 0, pos: [120.6, 1.55, 0.9], look: [120.5, 1.42, -1.0], fov: 38 }, { u: 1, pos: [120.6, 1.55, 0.7], look: [120.5, 1.44, -1.0], fov: 37 }],
     actors: (lf, f) => [ch('laras', f, 120.5, 0, -1.0, { expr: 'worry', look: [0, 0] }, { shadow: false })],
     hud: (lf, f) => [hudText(f, 'CERITA KE MAMA…\nATAU CARI SENDIRI?', 1789, 1891, 0.68, { size: 120 }), hudCard(f, 'logo3', (g, dw) => logo(g, dw, 'PART 3 SEGERA'), 1891, 0, 0, 0.55, 0.62, 1.6)] },
 ];
