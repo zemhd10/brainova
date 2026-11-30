@@ -1,0 +1,8 @@
+{"music":[{"at":"start","style":"mystery"},{"at":"s8","style":"drone"},{"at":"s12","style":"fact"},{"at":"end","style":"none"}],
+ "ambient":{"type":"cricket","until":"s8","gain":0.18},
+ "sfx":[{"at":"s4","sfx":"steps","n":7,"every":0.46,"gain":0.45},{"at":"s7","sfx":"pop","gain":0.5,"offset":0.3},
+  {"at":"s8","sfx":"lampsoff","n":3,"until":"s9","gain":0.6},
+  {"at":"bum1","sfx":"thud","gain":1.0},{"at":"bum2","sfx":"thud","gain":1.0},{"at":"bum3","sfx":"thud","gain":1.0},
+  {"at":"s10","sfx":"steps","n":4,"every":0.55,"gain":0.6},{"at":"s10b","sfx":"sting","gain":0.8},{"at":"s11b","sfx":"heart","gain":0.7},
+  {"at":"s12b","sfx":"whoosh","gain":0.35},{"at":"s14","sfx":"ting","gain":0.6},{"at":"s14b","sfx":"thud","gain":0.6,"offset":0.6},
+  {"at":"s15","sfx":"pop","gain":0.4,"offset":0.45},{"at":"s15","sfx":"pop","gain":0.4,"offset":0.85},{"at":"s16","sfx":"off","gain":0.5,"offset":1.5},{"at":"s16","sfx":"ting","gain":0.5,"offset":0.2}]}

@@ -61,6 +61,7 @@ export function makeDirector(EP, CUE, TOTAL) {
     for (const k of Object.keys(s.castFull)) if (s.castFull[k] === null) delete s.castFull[k]; });
 
   // ---------- actor state at frame f ----------
+  let turning = false;   // turn-to-camera while the camera itself is being framed from the cast: ignore the turn
   const pos3 = (m) => (Array.isArray(m) ? m : MARKS[m].p);
   const ryOf = (m, d) => (Array.isArray(m) ? d ?? 0 : MARKS[m].ry);
   function actorAt(name, a, s, f) {
@@ -81,7 +82,7 @@ export function makeDirector(EP, CUE, TOTAL) {
     for (const act of a.act || []) {
       if (act.type === 'turn' && f >= at(act.at)) { const k = M.smooth(clamp((f - at(act.at)) / 20));
         let tr = act.to === 'cam' ? null : typeof act.to === 'number' ? act.to : null;
-        if (act.to === 'cam') { const c = camOf(s, at(act.at) + 20); tr = Math.atan2(c.pos[0] - p[0], c.pos[2] - p[2]); }
+        if (act.to === 'cam') { if (turning) continue; turning = true; let c; try { c = camOf(s, at(act.at) + 20); } finally { turning = false; } tr = Math.atan2(c.pos[0] - p[0], c.pos[2] - p[2]); }
         else if (typeof act.to === 'string') { const t2 = pos3(act.to); tr = Math.atan2(t2[0] - p[0], t2[2] - p[2]); }
         let d = tr - ry; while (d > PI) d -= 2 * PI; while (d < -PI) d += 2 * PI; ry += d * k; }
       if (act.type === 'hit') for (const h of act.at) { const fh = at(h); if (f >= fh - 4 && f < fh + 6) lean = Math.max(lean, 0.12 * Math.sin(clamp((f - fh + 4) / 10) * PI)); }
@@ -179,7 +180,7 @@ export function makeDirector(EP, CUE, TOTAL) {
     return { focus: sh.dof.focus ?? Math.hypot(...(tgt || c.look).map((v, i) => v - c.pos[i])), cinf: sh.dof.cinf }; }
   function worldOf(s, f) { const w = s.world || {}, t = clamp((f - s.f0) / Math.max(1, s.f1 - s.f0)), o = {};
     for (const [k, v] of Object.entries(w)) { if (k === 'kentongan') o.kSwing = v.reduce((acc, h) => acc + (f >= at(h) ? 0.4 * Math.exp(-(f - at(h)) * 0.1) * Math.sin((f - at(h)) * 0.45) : 0), 0);
-      else if (k === 'flicker') o.hut = (o.hut ?? 1) * ([].concat(v).some((c) => f >= at(c) && f < at(c) + 6) ? 0.15 : 1);
+      else if (k === 'flicker') { const dim = [].concat(v).some((c) => f >= at(c) && f < at(c) + 6) ? 0.15 : 1; o.hut = (o.hut ?? 1) * dim; o.warung = (o.warung ?? 1) * dim; }
       else o[k] = Array.isArray(v) ? lerp(v[0], v[1], M.smooth(t)) : v; }
     return o; }
 
@@ -210,15 +211,16 @@ export function makeDirector(EP, CUE, TOTAL) {
     if (hold === 'gorengan') { o.L = o.R = 'carry'; o.hold = (B, h) => { const b = P.gorengan(); b.position.set(0, h[0][1] + 0.04, h[0][2] + 0.02); B.add(b); }; }
     if (hold === 'stick') { o.R = 'hit'; o.hold = (B, h) => { const st = P.stick(); st.position.set(...h[1]); st.rotation.x = 1.1; B.add(st); }; }
     if (hold === 'phone') o.R = 'phone';
+    if (hold === 'bakwan') { o.R = o.R || 'phone'; o.hold = (B, h) => { P.bakwan(B, h[1][0], h[1][1] + 0.07, h[1][2] + 0.04); }; }
     if (name === 'poci') { g = K.pocong({ expr: o.expr === 'grin' || o.expr === 'smile' || o.expr === 'sleep' ? o.expr : 'grin', look: a.look }); g.userData.s0 = a.scale ?? (a.pose === 'sit' ? 0.62 : 0.78); }
     else if (name === 'gendu') { g = K.gendu(hold === 'rantang' ? { hold: (G) => { const r = P.rantang(); r.position.set(0, 0.5, 0.42); G.add(r); } } : {}); g.userData.s0 = a.scale ?? 1; }
     else g = K.person(name, o);
     g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); g.visible = false; api.scene.add(g); R.v.set(key, g); return g;
   }
-  function propObj(p) { const key = JSON.stringify([p.id, p.lines, p.names]); if (R.props.has(key)) return R.props.get(key); const { P, api } = R; let g;
+  function propObj(p) { const key = JSON.stringify([p.id, p.lines, p.names, p.n, p.title, p.sub]); if (R.props.has(key)) return R.props.get(key); const { P, api } = R; let g;
     switch (p.type || p.id) {
       case 'rantang': g = P.rantang(); break; case 'rantang_open': g = new api.THREE.Group(); [['#d8392b', -0.15], ['#e6a229', 0], ['#2f7d5a', 0.15]].forEach(([c, z]) => { const r = P.rantang([c]); r.position.set(0, 0, z * 1.6); r.children.slice(-2).forEach((m) => (m.visible = false)); g.add(r); }); break;
-      case 'gorengan': g = P.gorengan(); break; case 'book': g = P.bookClosed(); break; case 'book_open': g = P.bookOpen((p.names || []).map((t) => (typeof t === 'string' ? { t } : t))); break;
+      case 'gorengan': g = P.gorengan(p.n ?? 6); break; case 'bakwan': g = P.bakwan(); break; case 'book': g = P.bookClosed(); break; case 'book_open': g = P.bookOpen((p.names || []).map((t) => (typeof t === 'string' ? { t } : t)), p.title, p.sub); break;
       case 'phone': g = P.phone(); break; case 'stick': g = P.stick(); break; case 'sign': g = P.sign(p.lines || ['...']); break;
       default: g = new api.THREE.Group(); }
     g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); g.visible = false; api.scene.add(g); R.props.set(key, g); return g; }
