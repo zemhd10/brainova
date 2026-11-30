@@ -27,6 +27,7 @@ export function build(total, shots, extra = {}) {
   const shotAt = (f) => { const s = find(f); return { s, light: s.light }; };
   const camAt = (f) => { const s = find(f), lf = f - s.f0;
     const c = camFromKeys(s.keys, lf, { creep: s.creep ?? 0.0012, kicks: s.kicks || [] });
+    if (s.lift) { c.look = [c.look[0], c.look[1] - s.lift, c.look[2]]; c.pos = [c.pos[0], c.pos[1] - s.lift * 0.4, c.pos[2]]; } // raise faces above the caption band
     c.flash = s.flash && lf < 7 ? (1 - lf / 7) * 0.9 : 0;
     if (s.fadeOut && f > s.f1 - s.fadeOut) c.fade = clamp((f - (s.f1 - s.fadeOut)) / s.fadeOut);
     if (s.fadeIn && lf < s.fadeIn) c.fade = 1 - lf / s.fadeIn;
@@ -49,7 +50,7 @@ export function ch(name, f, x, y, z, ps = {}, o = {}) {
   if (P.talk) { P.mouth = q(Math.max(0, 0.45 + 0.55 * Math.sin(f * 0.95 + seed) * Math.sin(f * 0.37)), 1); }
   if (P.step !== undefined && P.step !== null) P.step = q(P.step, 2);
   const bobY = (ps.step == null ? id.bob : 0);
-  const key = name + '|' + JSON.stringify([P.expr, P.L, P.R, P.look, P.blink, P.headTilt, P.tilt, P.mouth, P.step, P.phone, P.sweat, P.phoneGlow]);
+  const key = name + '|' + JSON.stringify([P.expr, P.L, P.R, P.look, P.blink, P.headTilt, P.tilt, P.mouth, P.step, P.phone, P.sweat, P.phoneGlow, P.propL ? P.propL.name : 0, P.sit]);
   const sp = o.spec || CAST[name];
   return { key, draw: (g) => drawChar(g, sp, P), x, y: y + bobY * (o.s || 0.75) * 2.25, z, s: o.s || 0.75, flip: o.flip, tint: o.tint, alpha: o.alpha, blobOn: o.blob !== false, ground: y, shadow: o.shadow, fog: o.fog };
 }

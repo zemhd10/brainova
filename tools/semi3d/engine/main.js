@@ -106,6 +106,19 @@ class Card {
 }
 const cards = []; const getCard = (i) => cards[i] || (cards[i] = new Card());
 
+// HUD: flat 2D overlay cards drawn after DOF (story.hudAt(f) -> [{key, draw, asp, x, y, s, alpha, rot}]), x in [-W/H..W/H], y in [-1..1], s = height
+const hudScene = new THREE.Scene(); const hudCam = new THREE.OrthographicCamera(-W / H, W / H, 1, -1, -1, 1);
+const hudCards = [];
+const hudCard = (i) => hudCards[i] || (hudCards[i] = (() => { const o = { asp: 0, key: '' };
+  o.mat = new THREE.MeshBasicMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false });
+  o.mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), o.mat); hudScene.add(o.mesh); return o; })());
+function drawHud(list) {
+  hudCards.forEach((c) => (c.mesh.visible = false));
+  list.forEach((a, i) => { const c = hudCard(i), asp = a.asp || 1;
+    if (asp !== c.asp) { c.asp = asp; [c.c, c.g] = cv(Math.round(1000 * asp), 1000); if (c.t) c.t.dispose(); c.t = new THREE.CanvasTexture(c.c); c.t.colorSpace = THREE.SRGBColorSpace; c.mat.map = c.t; c.mat.needsUpdate = true; c.key = ''; }
+    if (a.key !== c.key) { c.key = a.key; const g = c.g; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.c.width, c.c.height); g.lineJoin = 'round'; g.lineCap = 'round'; a.draw(g, 1000 * asp); c.t.needsUpdate = true; }
+    c.mesh.visible = true; c.mesh.position.set(a.x || 0, a.y || 0, 0); c.mesh.scale.set((a.s || 0.3) * asp, a.s || 0.3, 1); c.mesh.rotation.z = a.rot || 0; c.mat.opacity = a.alpha ?? 1; c.mesh.renderOrder = i; });
+}
 // world
 const api = { THREE, scene, add, box, tbox, toon, texM, glow, P, rx, cv, waterMat, waterU, flatNd, grad };
 const WORLD = buildWorld(api);
@@ -210,6 +223,7 @@ window.renderFrame = (f) => {
   renderer.setRenderTarget(rtInk); renderer.render(inkScene, fsCam);
   dofU.focus.value = D.focus; dofU.cinf.value = D.cinf * SC;
   renderer.setRenderTarget(null); renderer.render(dofScene, fsCam);
+  if (story.hudAt) { const hl = story.hudAt(f).filter(Boolean); if (hl.length) { drawHud(hl); renderer.autoClear = false; renderer.render(hudScene, hudCam); renderer.autoClear = true; } }
   return true;
 };
 window.TOTAL = story.TOTAL;
