@@ -45,6 +45,22 @@ Artinya: tempo sekarang perlu naik ±4–6×. Itu hanya mungkin kalau **video vi
 7. **Video fakta ≤55–60 detik**, kalimat pertama = fakta paling mengejutkan. Fungsinya menjaga frekuensi, bukan mesin hit.
 8. **Anti "produksi massal":** variasikan struktur pembuka, lokasi, gaya visual adegan, dan jenis akhir antar hari. Jangan pakai pola cerita yang sama dengan akhir yang sama.
 
+## Eksperimen komposisi: 2 series × 2 part + 1 fakta (tayang 2–8 Des 2026)
+
+Disetujui pengguna 30 Nov. Tetap 5 video/hari, tenaga dipindah dari fakta ke series:
+
+| Jam (WIB) | Video | File |
+|---|---|---|
+| 07.00 | Series A – Part 1 | 01 |
+| 09.00 | Series A – Part 2 (tamat) | 02 |
+| 11.00 | Series B – Part 1 | 03 |
+| 15.00 | Series B – Part 2 (tamat) | 04 |
+| 18.00 | Fakta (±30–55 dtk) | 05 |
+
+- Series A dan B berbeda premis, tokoh, lokasi, dan gaya pembuka. Desain tokoh dikunci per series.
+- **Andi mengevaluasi eksperimen di laporan 9 Des:** total views YouTube/hari dan median views per video selama 2–8 Des, dibandingkan dengan 23–29 Nov dan 30 Nov–1 Des (komposisi lama). Bandingkan juga Part 1 Series B (11.00) dengan Part 1 Series A (07.00), dan part akhir 2-part dengan Part 3 di format lama.
+- Mulai tayang 9 Des, kembali ke komposisi lama (1 series × 3 part + 2 fakta), kecuali hasil evaluasi menunjukkan format baru lebih baik. Kalau lebih baik, Andi menulis di file ini: "Komposisi tetap: 2 series × 2 part + 1 fakta" (Rina mengikuti file ini) dan memberi tahu pengguna.
+
 ## Tugas per agent
 
 - **Rina (riset ide):** Utamakan premis series yang berpotensi 50 rb+ views (aturan berbahaya, taruhan jelas, orisinal). Di file episode 1, tulis 1 kalimat "Kenapa premis ini bisa viral" dan premis 1 kalimatnya. Kalau laporan Andi menandai series "LANJUTKAN", prioritaskan Season 2 untuk series itu.
