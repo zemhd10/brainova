@@ -9,9 +9,11 @@ export function makeProps(api, C) {
     lines.forEach((l, i) => { const t = typeof l === 'string' ? { t: l } : l; g.save(); g.fillStyle = t.c || fg; g.font = t.f || font; g.textAlign = t.a || 'center';
       g.fillText(t.t, t.a === 'left' ? 90 : w / 2, t.y ?? (h / 2 + (i - (lines.length - 1) / 2) * (h / (lines.length + 0.8)))); g.restore(); });
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
-  function sign(lines) { const G = new THREE.Group();
-    mesh(lump(new THREE.BoxGeometry(0.62, 0.42, 0.04, 8, 6, 1), 0.006), '#8a5a32', G);
-    const face = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.36), toonOf({ map: textTex(lines, 560, 360, '#e9d6a8', '#6a1a12', 'bold 52px sans-serif') })); face.position.z = 0.022; G.add(face);
+  // post: height of the board centre above the ground (sign planted on a wooden stake); without post the origin is the board centre
+  function sign(lines, post) { const G = new THREE.Group(), B = new THREE.Group(); G.add(B);
+    mesh(lump(new THREE.BoxGeometry(0.62, 0.42, 0.04, 8, 6, 1), 0.006), '#8a5a32', B);
+    const face = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.36), toonOf({ map: textTex(lines, 560, 360, '#e9d6a8', '#6a1a12', 'bold 52px sans-serif') })); face.position.z = 0.022; B.add(face);
+    if (post) { B.position.y = post; const st = mesh(lump(new THREE.BoxGeometry(0.06, post, 0.05, 2, 6, 2), 0.004), '#6a4426', G); st.position.set(0, post / 2 - 0.05, -0.05); }
     return G; }
   function stick() { const G = new THREE.Group(); const s = mesh(cap(0.018, 0.3, 0.002), '#7a4a26', G); s.position.y = 0.17; return G; }
   function rantang(cols = ['#d8392b', '#e6a229', '#2f7d5a']) { const G = new THREE.Group();

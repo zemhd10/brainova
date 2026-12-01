@@ -71,7 +71,7 @@ export function makeDirector(EP, CUE, TOTAL) {
       const A = pos3(spec.from ?? spec.to), B = p.slice(), by = spec.by || 'walk';
       const u = by === 'hop' ? (Math.floor(t * (spec.hops || 5)) + M.smooth((t * (spec.hops || 5)) % 1)) / (spec.hops || 5) : M.smooth(t);
       const P2 = [lerp(A[0], B[0], u), lerp(A[1], B[1], u), lerp(A[2], B[2], u)];
-      if (t > 0 && t < 1) { const dx = B[0] - A[0], dz = B[2] - A[2]; if (Math.hypot(dx, dz) > 0.2) ry = Math.atan2(inv ? -dx : dx, inv ? -dz : dz);
+      if (t > 0 && t < 1) { const dx = B[0] - A[0], dz = B[2] - A[2]; if (Math.hypot(dx, dz) > 0.2 && spec.face !== false) ry = Math.atan2(inv ? -dx : dx, inv ? -dz : dz);   // face:false keeps the actor's ry (e.g. floating towards someone)
         if (by === 'hop') { const k = (t * (spec.hops || 5)) % 1; y0 = 0.32 * Math.sin(PI * k); sq = k < 0.12 || k > 0.88 ? 0.9 : 1.06; }
         if (by === 'walk') { y0 = 0.025 * Math.abs(Math.sin(f * 0.45)); tilt = 0.05 * Math.sin(f * 0.225); }
         if (by === 'run') { y0 = 0.05 * Math.abs(Math.sin(f * 0.7)); lean = 0.12; } }
@@ -168,19 +168,22 @@ export function makeDirector(EP, CUE, TOTAL) {
   }
 
   // ---------- engine shots ----------
-  const shots = SH.map((s) => ({ f0: s.f0, light: LIGHT[s.light || 'night'] || s.light, fadeIn: s.fadeIn, fadeOut: s.fadeOut, creep: 0,
+  const shots = SH.map((s) => ({ f0: s.f0, light: LIGHT[s.light || 'night'] || s.light, fadeIn: s.fadeIn, fadeOut: s.fadeOut, creep: 0, flash: s.flash === true,
     lightMod: s.lightMod ? () => s.lightMod : undefined,
     dof: s.dof ?? ((s.cam || {}).type === 'cu' || (s.cam || {}).type === 'mcu' || (s.cam || {}).type === 'over' ? { cinf: 8 } : (s.cam || {}).type === 'insert' ? { cinf: 6 } : undefined),
     cam: [{ u: 0, pos: [0, 1, 0], look: [0, 1, -1], fov: 40 }], world: (lf, f) => worldOf(s, f) }));
   const S = build(TOTAL, shots, { world: () => ({ hut: 1.4 }) });
   const shotIdx = (f) => { let i = 0; while (i + 1 < SH.length && SH[i + 1].f0 <= f) i++; return SH[i]; };
-  function camAt(f) { const s = shotIdx(f); const c = camOf(s, f), base = S.camAt(f); return { ...base, pos: c.pos, look: c.look, fov: c.fov, roll: 0 }; }
+  function camAt(f) { const s = shotIdx(f); const c = camOf(s, f), base = S.camAt(f);
+    // flash: true (white flash at the shot start) or [cue…] (photo flash at each cue)
+    const flash = Array.isArray(s.flash) ? Math.max(0, ...s.flash.map((h) => { const d = f - at(h); return d >= 0 && d < 7 ? (1 - d / 7) * 0.9 : 0; })) : base.flash;
+    return { ...base, pos: c.pos, look: c.look, fov: c.fov, roll: 0, flash }; }
   function dofAt(f) { const s = shotIdx(f), sh = shots[SH.indexOf(s)]; if (!sh || !sh.dof) return { focus: 5, cinf: 0 }; const c = camAt(f); const T = (s.cam || {}).on;
     const tgt = typeof T === 'string' ? (castAt(s, f).find((a) => a.name === T) || {}).head || (OBJECTS[T] || {}).p : null;
     return { focus: sh.dof.focus ?? Math.hypot(...(tgt || c.look).map((v, i) => v - c.pos[i])), cinf: sh.dof.cinf }; }
   function worldOf(s, f) { const w = s.world || {}, t = clamp((f - s.f0) / Math.max(1, s.f1 - s.f0)), o = {};
     for (const [k, v] of Object.entries(w)) { if (k === 'kentongan') o.kSwing = v.reduce((acc, h) => acc + (f >= at(h) ? 0.4 * Math.exp(-(f - at(h)) * 0.1) * Math.sin((f - at(h)) * 0.45) : 0), 0);
-      else if (k === 'flicker') { const dim = [].concat(v).some((c) => f >= at(c) && f < at(c) + 6) ? 0.15 : 1; o.hut = (o.hut ?? 1) * dim; o.warung = (o.warung ?? 1) * dim; }
+      else if (k === 'flicker') { const dim = [].concat(v).some((c) => f >= at(c) && f < at(c) + 6) ? 0.15 : 1; o.hut = (o.hut ?? 1) * dim; o.warung = (o.warung ?? 1) * dim; o.field = (o.field ?? 1) * dim; }
       else o[k] = Array.isArray(v) ? lerp(v[0], v[1], M.smooth(t)) : v; }
     return o; }
 
@@ -217,11 +220,11 @@ export function makeDirector(EP, CUE, TOTAL) {
     else g = K.person(name, o);
     g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); g.visible = false; api.scene.add(g); R.v.set(key, g); return g;
   }
-  function propObj(p) { const key = JSON.stringify([p.id, p.lines, p.names, p.n, p.title, p.sub]); if (R.props.has(key)) return R.props.get(key); const { P, api } = R; let g;
+  function propObj(p) { const key = JSON.stringify([p.id, p.lines, p.names, p.n, p.title, p.sub, p.post]); if (R.props.has(key)) return R.props.get(key); const { P, api } = R; let g;
     switch (p.type || p.id) {
       case 'rantang': g = P.rantang(); break; case 'rantang_open': g = new api.THREE.Group(); [['#d8392b', -0.15], ['#e6a229', 0], ['#2f7d5a', 0.15]].forEach(([c, z]) => { const r = P.rantang([c]); r.position.set(0, 0, z * 1.6); r.children.slice(-2).forEach((m) => (m.visible = false)); g.add(r); }); break;
       case 'gorengan': g = P.gorengan(p.n ?? 6); break; case 'bakwan': g = P.bakwan(); break; case 'book': g = P.bookClosed(); break; case 'book_open': g = P.bookOpen((p.names || []).map((t) => (typeof t === 'string' ? { t } : t)), p.title, p.sub); break;
-      case 'phone': g = P.phone(); break; case 'stick': g = P.stick(); break; case 'sign': g = P.sign(p.lines || ['...']); break;
+      case 'phone': g = P.phone(); break; case 'stick': g = P.stick(); break; case 'sign': g = P.sign(p.lines || ['...'], p.post); break;
       default: g = new api.THREE.Group(); }
     g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); g.visible = false; api.scene.add(g); R.props.set(key, g); return g; }
   function update3d(api, f) {

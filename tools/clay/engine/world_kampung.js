@@ -128,8 +128,9 @@ export function buildWorld(api) {
   const bark = toon({ color: '#5a4a3a' }), bark2 = toon({ color: '#4a3c2e' }), leaf = toon({ color: '#2f5a32' }), leaf2 = toon({ color: '#264a2a' });
   [[0, 0, 0.55], [-0.35, 0.25, 0.32], [0.38, -0.2, 0.3], [0.1, 0.42, 0.28], [-0.2, -0.4, 0.26]].forEach(([x, z, r], i) => add(new THREE.CylinderGeometry(r * 0.8, r, 4.2, 10), i % 2 ? bark2 : bark, x, 2.1, z, Bt));
   for (let k = 0; k < 7; k++) { const a = k * 0.9 + 0.3, rr = 0.9 + (k % 3) * 0.25; const br = add(new THREE.CylinderGeometry(0.12, 0.2, 2.6, 7), bark, Math.cos(a) * rr * 0.6, 4.2, Math.sin(a) * rr * 0.6, Bt); br.rotation.z = Math.cos(a) * 0.7; br.rotation.x = -Math.sin(a) * 0.7; }
+  const canopy = [];   // leaf clumps; world state sway (0..1) makes them rustle on their own
   [[0, 5.6, 0, 3.0], [-2.4, 5.0, 0.6, 2.3], [2.3, 5.1, -0.4, 2.4], [0.8, 6.4, 1.4, 2.0], [-1.2, 6.1, -1.5, 2.2], [1.5, 4.6, 2.0, 1.8], [-1.6, 4.5, 1.9, 1.7]].forEach(([x, y, z, r], i) => {
-    const c = add(new THREE.SphereGeometry(r, 18, 12), i % 2 ? leaf : leaf2, x, y, z, Bt); c.scale.y = 0.75; });
+    const c = add(new THREE.SphereGeometry(r, 18, 12), i % 2 ? leaf : leaf2, x, y, z, Bt); c.scale.y = 0.75; canopy.push([c, x, y, z]); });
   for (let k = 0; k < 16; k++) { const a = Math.PI + (k / 15) * Math.PI, rr = 1.4 + (k % 4) * 0.6, len = 1.6 + (k % 3) * 0.7;   // roots only behind the trunk (never in front of the cast)
     add(new THREE.CylinderGeometry(0.02, 0.035, len, 5), bark2, Math.cos(a) * rr, 4.4 - len / 2, Math.sin(a) * rr, Bt, { cast: false }); }
   for (let k = 0; k < 5; k++) { const rk = add(new THREE.SphereGeometry(0.25 + (k % 2) * 0.12, 8, 6), toon({ color: '#7a7a7a' }), -2.6 + k * 1.3, 0.12, 1.6 + (k % 2) * 0.5, Bt); rk.scale.y = 0.6; }
@@ -146,6 +147,7 @@ export function buildWorld(api) {
       kp.rotation.x = S.kSwing || 0; kp.rotation.z = (S.kSwing || 0) * 0.4;
       wl.intensity = 6 * (S.warung ?? 1); rl.intensity = 5 * (S.rumah ?? 1); ml.intensity = 6 * (S.field ?? 1);
       doorP.rotation.y = -1.6 * (S.door || 0); doorDark.visible = (S.door || 0) > 0.02;
+      const sw = S.sway || 0; canopy.forEach(([c, x, y, z], i) => { c.position.set(x + sw * 0.16 * Math.sin(f * 0.21 + i * 1.7), y + sw * 0.05 * Math.sin(f * 0.33 + i), z + sw * 0.1 * Math.sin(f * 0.17 + i * 2.3)); c.rotation.z = sw * 0.06 * Math.sin(f * 0.19 + i); });
     },
   };
 }
