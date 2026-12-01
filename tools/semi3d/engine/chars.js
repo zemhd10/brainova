@@ -26,6 +26,14 @@ export const CAST = {
   doc:   { skin: '#d9a982', hair: 'bun', hairCol: '#2a1e1a', top: 'labcoat', col: '#f6f7f9', inner: '#4f8fc0', pads: '#ffffff', pants: '#3e4a5e', shoes: '#2e2e36', glasses: true },
   bima:  { skin: '#f3d2b4', hair: 'curly', hairCol: '#2a1d18', top: 'tee', col: '#3fa6c9', pads: '#e0f4fa', pants: '#2f3a55', shoes: '#f2f2f2', sole: '#3fa6c9' },
   photog:{ skin: '#f3d6bd', hair: 'hat', hairCol: '#c9b07a', top: 'vest', col: '#7f8a5a', inner: '#e9e4d6', pads: '#b9c294', pants: '#6a5a44', shoes: '#4a3a2a' },
+  // series "Panggilan Jam Empat S2" (2 Des 2026) — LOCKED for part 1-2
+  galih: { skin: '#f0cfae', hair: 'spiky', hairCol: '#1c1818', top: 'jacket', col: '#2e3240', inner: '#f4f4f4', pads: '#4a5064', pants: '#6f7480', shoes: '#22222a', sole: '#ffd23a', tag: true },
+  tegar: { skin: '#dcb08a', hair: 'short', hairCol: '#231a16', top: 'tee', col: '#f4f4f2', pads: '#ffffff', pants: '#6f7480', shoes: '#2a2a2a' },
+  nadia: { skin: '#f6d8c0', hair: 'ponytail', hairCol: '#3a2418', top: 'hoodie', col: '#6b4fa8', pads: '#9a86c8', pants: '#6f7480', shoes: '#f2f2f2', sole: '#6b4fa8' },
+  // series "Patok yang Pulang" (2 Des 2026) — LOCKED for part 1-2
+  wulan: { skin: '#f3d0b0', hair: 'pigtail', hairCol: '#2a1d18', top: 'tee', col: '#e8607a', pads: '#ffd6de', pants: '#3e6f8a', shoes: '#f4e6c8', sole: '#e8607a' },
+  kakek: { skin: '#d8a982', hair: 'peci', hairCol: '#cfcfcf', top: 'vest', col: '#7a5a3a', inner: '#efe6d2', pads: '#a8865e', pants: '#4a3a5a', shoes: '#3a2a22', mous: '#e8e8e8' },
+  mbahsum:{ skin: '#d9ab86', hair: 'bun', hairCol: '#bdbdbd', top: 'dress', col: '#8a5a7a', pads: '#c9a0b8', pants: '#8a5a7a', shoes: '#4a3424', apron: '#6a4a3a' },
 };
 
 // arm poses: [upper, fore] degrees from straight-down, + = outward
@@ -88,6 +96,11 @@ function hairFront(g, sp) {
     else { g.bezierCurveTo(120, 160, -110, 150, -150, 250); }
     g.closePath(); g.fillStyle = gr; g.fill(); g.stroke();
     g.strokeStyle = shade(c, 0.45); g.lineWidth = 6; g.beginPath(); g.arc(-30, 150, 60, R(200), R(250)); g.stroke();
+  } else if (sp.hair === 'peci') {
+    for (const k of [-1, 1]) { g.beginPath(); g.moveTo(k * 150, 260); g.bezierCurveTo(k * 158, 200, k * 140, 170, k * 112, 165); g.lineTo(k * 128, 250); g.closePath(); g.fillStyle = gr; g.fill(); g.stroke(); }
+    g.beginPath(); g.moveTo(-128, 178); g.lineTo(-118, 78); g.quadraticCurveTo(0, 62, 118, 78); g.lineTo(128, 178); g.quadraticCurveTo(0, 158, -128, 178); g.closePath();
+    g.fillStyle = lg(g, 0, 70, 0, 180, [[0, '#3a3a44'], [1, '#121218']]); g.fill(); g.stroke();
+    g.strokeStyle = '#5a5a66'; g.lineWidth = 5; g.beginPath(); g.moveTo(-110, 96); g.quadraticCurveTo(0, 82, 110, 96); g.stroke();
   } else if (sp.hair === 'curly') {
     g.beginPath(); for (let i = 0; i <= 9; i++) { const a = R(195 + i * 16.7); const x = Math.cos(a) * 150, y = 245 + Math.sin(a) * 150; if (i === 0) g.moveTo(x, y); else g.quadraticCurveTo(Math.cos(a - R(8)) * 182, 245 + Math.sin(a - R(8)) * 182, x, y); }
     g.bezierCurveTo(90, 175, -90, 175, Math.cos(R(195)) * 150, 245 + Math.sin(R(195)) * 150); g.closePath(); g.fillStyle = gr; g.fill(); g.stroke();

@@ -20,8 +20,11 @@ def clean(word):
     w = word.strip()
     w = w.replace("*", "")
     w = re.sub(r"^[\"'“‘(\[]+", "", w)
-    w = re.sub(r"[\"'”’)\],;:!?…]+$", "", w)
-    w = re.sub(r"\.+$", "", w)                  # titik akhir kalimat ("3.00." -> "3.00")
+    prev = None
+    while prev != w:                            # '"hadir".' -> 'hadir' (kutip + titik dalam urutan apa pun)
+        prev = w
+        w = re.sub(r"[\"'”’)\],;:!?…]+$", "", w)
+        w = re.sub(r"\.+$", "", w)              # titik akhir kalimat ("3.00." -> "3.00")
     return w.upper(), False
 
 

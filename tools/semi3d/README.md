@@ -17,6 +17,15 @@ Dunia 3D toon (three.js r160) + tokoh kartun semi-3D di kartu 2D (kepala besar b
   - `2026-12-01/run.sh <proyek> <N>` (2 proses paralel, RESUME=1), `fin.sh <proyek> <slug>` (finish.sh di latar belakang).
 - Butuh three.module.js r160 (`npm pack three@0.160.0`) di folder engine.
 
+- Tambahan 2 Des 2026:
+  - `engine/world_aula.js` — series "Panggilan Jam Empat S2" (TERKUNCI part 1–2): aula sekolah (panggung z −10,5..−6, meja mixer + laptop di (0,0,4), speaker corong sekolah di dinding kanan (6,75; 4,1; −1,5), pintu kiri depan). State: `lamp`, `hall`, `laptop`, `scr` ('list'|'blank'), `cables`, `reel`, `spk`, `stageOn`. Props: `engine/props_aula.js` (playlist, clock, waveEdit, countdown, stamp, nameTag, micHand).
+  - `engine/world_desa.js` — series "Patok yang Pulang" (TERKUNCI part 1–2): rumah kayu Kakek Sastro, kebun singkong, patok "TANAH SUMIRAH", kamar belakang, rumah Mbah Sum. Props: `engine/props_patok.js`.
+  - `engine/world_wow.js` + `engine/props_wow.js` — video fakta Sinyal Wow! (Big Ear, ruang kontrol 1977, luar angkasa).
+  - Tokoh baru di `CAST`: **galih** (jaket kru hitam, rambut jabrik), **tegar** (seragam putih-abu), **nadia** (hoodie ungu, kuncir), **wulan** (kaus pink, kuncir dua), **kakek** (peci, rompi cokelat, kumis putih; tipe rambut baru `peci`), **mbahsum** (sanggul abu, kebaya ungu).
+  - Setup sesi baru: `ln -sfn /home/claude/brainova/tools/semi3d ~/bv; mkdir -p ~/shorts/kit; ln -sfn $(npm root -g) ~/shorts/kit/node_modules` (mkweb.sh memakai ~/bv dan ~/shorts/kit).
+  - `2026-12-02/watch.sh` menunggu frame lengkap → scan_flicker → fin.sh otomatis (lewati proyek yang punya file `HOLD`).
+  - caption_brainova.py: kata seperti `"hadir".` sekarang bersih jadi HADIR (dulu tersisa tanda kutip).
+
 ## Aturan anti-glitch (wajib, sejak 29 Nov 2026)
 - **Tanpa guncangan kamera.** `kicks` di story diabaikan oleh `engine/motion.js`; jangan menambah shake/gemetar cepat (gerakan tubuh boleh, tapi pelan: periode ≥ ±1 detik).
 - **Scan sebelum push:** `python3 engine/scan_flicker.py <proyek>/frames <proyek>/flicker_sheet.jpg` untuk tiap video. Kalau ada frame yang ditandai, lihat sheet-nya (kolom: sebelum | frame | sesudah). Frame kedip/melompat sungguhan (z-fighting, kamera ke langit/lantai, kartu muncul-hilang) harus diperbaiki lalu dirender ulang dengan RESUME=1. Kedipan mata, flash kamera yang disengaja, atau animasi cap/pop boleh dibiarkan.
