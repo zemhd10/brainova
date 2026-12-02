@@ -1,3 +1,17 @@
 tools/semi3d/engine/three.module.js
 __pycache__/
 tools/semi3d/trash/
+# semi3d render byproducts (per-video project folders)
+tools/semi3d/20*/p*/frames/
+tools/semi3d/20*/p*/stills/
+tools/semi3d/20*/p*/out/
+tools/semi3d/20*/p*/web/
+tools/semi3d/20*/p*/work/
+tools/semi3d/20*/p*/node_modules
+tools/semi3d/20*/p*/*.wav
+tools/semi3d/20*/p*/*.log
+tools/semi3d/20*/p*/*.jpg
+tools/semi3d/20*/p*/script.txt
+tools/semi3d/20*/p*/READY
+tools/semi3d/20*/p*/HOLD
+tools/semi3d/20*/*.log
