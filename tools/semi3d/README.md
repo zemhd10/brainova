@@ -26,6 +26,13 @@ Dunia 3D toon (three.js r160) + tokoh kartun semi-3D di kartu 2D (kepala besar b
   - `2026-12-02/watch.sh` menunggu frame lengkap → scan_flicker → fin.sh otomatis (lewati proyek yang punya file `HOLD`).
   - caption_brainova.py: kata seperti `"hadir".` sekarang bersih jadi HADIR (dulu tersisa tanda kutip).
 
+- Tambahan 3 Des 2026:
+  - `engine/world_pantai.js` — series "Jaring Bapak" (TERKUNCI part 1–2): kampung nelayan, garis pantai z=4 (pasir y=0,05, laut y=0), rumah panggung Pak Darsa (lantai FY=2,1; beranda, kolong + kaleng biskuit bergembok di TIN, kamar Fajri dengan tikar), perahu biru-putih + jaring hijau di BOAT, tiang dengan garis kapur. State: `tinLid`, `tinLock`, `items` ('six'|'seven'|'watch'), `netSandal`, `pair`, `vapor`, `chalk`, `calm`, `petro`, `room`, `anklet`, `ankGlow`, `ring`, `soundLine`, `blackSand`. Props: `engine/props_jaring.js`.
+  - `engine/world_kos7.js` — series "Magnet Kamar Tujuh" (TERKUNCI part 1–2): ruang tamu kos neon + papan PENGHUNI (`rowY(r)`, kolom PULANG = r 11,5), pintu depan + gang, lorong lantai 2 (pintu 6–8, tangga), terminal bus (x≈40), dapur kampung Ibu + halaman (x≈-40). State: `sekar`, `tari` (baris magnet), `door8`, `drawer`, `book`, `clockH`, `neon`, `bus`. Props: `engine/props_kos7.js` (phoneCard, oldBook, ketupat, tiket).
+  - `engine/world_paus.js` + `engine/props_paus.js` — video fakta Paus 52 Hertz (laut dalam, paus dari primitif, cincin suara, hidrofon, ruang SOSUS 1989 x=200, lab Woods Hole x=240).
+  - Tokoh baru di `CAST`: **fajri** (kaus kuning pudar, celana pendek biru `shorts`, sandal biru), **darsa** (caping baru `caping`, kaus abu lengan panjang `long`, `sarung`), **sekar** (kardigan oranye bata, rambut `lowtail`), **ningsih** (kerudung krem `kerudung`, daster ungu `batik`), **tari** (cepol, kaus mint), **ibuk**, **navy** (`phones`), **watkins**.
+  - Kartu "bust" (dipotong di dada) untuk tokoh di jendela bus: lihat `bust()` di 2026-12-03/p04/story.js.
+
 ## Aturan anti-glitch (wajib, sejak 29 Nov 2026)
 - **Tanpa guncangan kamera.** `kicks` di story diabaikan oleh `engine/motion.js`; jangan menambah shake/gemetar cepat (gerakan tubuh boleh, tapi pelan: periode ≥ ±1 detik).
 - **Scan sebelum push:** `python3 engine/scan_flicker.py <proyek>/frames <proyek>/flicker_sheet.jpg` untuk tiap video. Kalau ada frame yang ditandai, lihat sheet-nya (kolom: sebelum | frame | sesudah). Frame kedip/melompat sungguhan (z-fighting, kamera ke langit/lantai, kartu muncul-hilang) harus diperbaiki lalu dirender ulang dengan RESUME=1. Kedipan mata, flash kamera yang disengaja, atau animasi cap/pop boleh dibiarkan.
