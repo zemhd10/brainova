@@ -88,6 +88,7 @@ export function makeDirector(EP, CUE, TOTAL) {
       if (act.type === 'hit') for (const h of act.at) { const fh = at(h); if (f >= fh - 4 && f < fh + 6) lean = Math.max(lean, 0.12 * Math.sin(clamp((f - fh + 4) / 10) * PI)); }
       if (act.type === 'tilt' && f >= at(act.at)) tilt = (act.deg || 12) * PI / 180 * M.smooth(clamp((f - at(act.at)) / (act.dur || 30)));
       if (act.type === 'jump' && f >= at(act.at) && f < at(act.at) + 14) y0 += 0.18 * Math.sin((f - at(act.at)) / 14 * PI);
+      if (act.type === 'lean' && f >= at(act.at)) lean = Math.max(lean, (act.deg || 20) * PI / 180 * M.smooth(clamp((f - at(act.at)) / (act.dur || 24))));   // sustained forward bow
     }
     const H = headOf(name, a);
     return { name, p: [p[0], p[1] + y0, p[2]], ry, sq, tilt, lean, head: [p[0], p[1] + H.y, p[2]], r: H.r, a };
@@ -183,7 +184,7 @@ export function makeDirector(EP, CUE, TOTAL) {
     return { focus: sh.dof.focus ?? Math.hypot(...(tgt || c.look).map((v, i) => v - c.pos[i])), cinf: sh.dof.cinf }; }
   function worldOf(s, f) { const w = s.world || {}, t = clamp((f - s.f0) / Math.max(1, s.f1 - s.f0)), o = {};
     for (const [k, v] of Object.entries(w)) { if (k === 'kentongan') o.kSwing = v.reduce((acc, h) => acc + (f >= at(h) ? 0.4 * Math.exp(-(f - at(h)) * 0.1) * Math.sin((f - at(h)) * 0.45) : 0), 0);
-      else if (k === 'flicker') { const dim = [].concat(v).some((c) => f >= at(c) && f < at(c) + 6) ? 0.15 : 1; o.hut = (o.hut ?? 1) * dim; o.warung = (o.warung ?? 1) * dim; o.field = (o.field ?? 1) * dim; }
+      else if (k === 'flicker') { const dim = [].concat(v).some((c) => f >= at(c) && f < at(c) + 6) ? 0.15 : 1; o.hut = (o.hut ?? 1) * dim; o.warung = (o.warung ?? 1) * dim; o.field = (o.field ?? 1) * dim; o.rumah = (o.rumah ?? 1) * dim; }
       else o[k] = Array.isArray(v) ? lerp(v[0], v[1], M.smooth(t)) : v; }
     return o; }
 
@@ -214,6 +215,7 @@ export function makeDirector(EP, CUE, TOTAL) {
     if (hold === 'gorengan') { o.L = o.R = 'carry'; o.hold = (B, h) => { const b = P.gorengan(); b.position.set(0, h[0][1] + 0.04, h[0][2] + 0.02); B.add(b); }; }
     if (hold === 'stick') { o.R = 'hit'; o.hold = (B, h) => { const st = P.stick(); st.position.set(...h[1]); st.rotation.x = 1.1; B.add(st); }; }
     if (hold === 'phone') o.R = 'phone';
+    if (hold === 'rantang' && name !== 'gendu') { o.L = o.R = 'carry'; o.hold = (B, h) => { const r = P.rantang(); r.scale.setScalar(0.72); r.position.set(0, h[0][1] - 0.07, h[0][2] + 0.03); B.add(r); }; }
     if (hold === 'bakwan') { o.R = o.R || 'phone'; o.hold = (B, h) => { P.bakwan(B, h[1][0], h[1][1] + 0.07, h[1][2] + 0.04); }; }
     if (name === 'poci') { g = K.pocong({ expr: o.expr === 'grin' || o.expr === 'smile' || o.expr === 'sleep' ? o.expr : 'grin', look: a.look }); g.userData.s0 = a.scale ?? (a.pose === 'sit' ? 0.62 : 0.78); }
     else if (name === 'gendu') { g = K.gendu(hold === 'rantang' ? { hold: (G) => { const r = P.rantang(); r.position.set(0, 0.5, 0.42); G.add(r); } } : {}); g.userData.s0 = a.scale ?? 1; }
