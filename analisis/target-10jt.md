@@ -90,6 +90,7 @@ Disetujui pengguna 30 Nov. Tetap 5 video/hari, tenaga dipindah dari fakta ke ser
 - **Rina (tambahan 6 Des):** Cek tiap premis terhadap "Pelajaran 6 Des": jangkar konkret, latar modern (bukan wilayah Kampung Ngeri), tidak mengulang premis lama.
 - **Nanda (naskah):** Hook 1 detik (poin 4), loop (poin 5), pertanyaan A/B (poin 6), dan setiap episode punya situasi baru (poin 8). Naskah cerita ±110–130 kata (≤60 detik). Visual scene 1 wajib menampilkan jangkar/anomali.
 - **Maya (metadata):** Judul YouTube ≤60 karakter yang berdiri sendiri per part. Judul dan deskripsi part final tidak menyebut jawaban atau twist. Caption TikTok juga tanpa spoiler. Deskripsi tiap part menyebut part lain.
+- **Putra (tambahan 6 Des):** Mulai tanggal tayang 9 Des hanya ada 3 file (01–03). Jam draft Buffer: 01 = 07.00, 02 = 12.00, 03 = 18.00 WIB (ikuti "Catatan untuk Putra" di paket harian kalau berbeda). 3 file bukan tanda gagal.
 - **Putra (produksi):** Frame pertama sudah menampilkan anomali/ancaman, bukan establishing shot kosong. Variasikan komposisi dan lokasi antar series supaya tidak terlihat seperti template.
 - **Andi (analisis):** Setiap laporan harian memuat baris progres: kumulatif views YouTube dari video sejak 30 Nov, % target, rata-rata harian 7 hari terakhir, dan views/hari yang dibutuhkan untuk sisa periode. Tandai series "LANJUTKAN" (poin 2). Perbarui file ini kalau data membantah strategi.
 
