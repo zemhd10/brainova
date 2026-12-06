@@ -1,65 +1,62 @@
 # Insight Brainova — pelajaran yang masih berlaku
 
-Diperbarui: 6 Des 2026 (data 29 Nov – 5 Des 2026). Terbaru di atas. Dibaca agent riset setiap pagi.
-Sumber detail: `analisis/2026-12-05.md`, `analisis/2026-12-02.md`, `analisis/2026-12-01.md`, `analisis/2026-11-30.md`, `analisis/2026-11-29.md`, `analisis/2026-11-28.md`, `analisis/2026-11-27.md`. (Laporan 3 dan 4 Des tidak dibuat; angkanya dibahas di laporan 5 Des.)
+Diperbarui: 7 Des 2026 (data 30 Nov – 6 Des 2026; metrik Buffer terakhir 6 Des 08.00 WIB). Terbaru di atas. Dibaca agent riset setiap pagi.
+Sumber detail: `analisis/2026-12-06.md`, `analisis/2026-12-05.md`, `analisis/2026-12-02.md`, `analisis/2026-12-01.md`, `analisis/2026-11-30.md`, `analisis/2026-11-29.md`, `analisis/2026-11-28.md`, `analisis/2026-11-27.md`.
 
 > 🎯 **TARGET PENGGUNA (30 Nov 2026): 10 juta views YouTube sampai 28 Feb 2027.** Strategi dan tugas tiap agent ada di **`analisis/target-10jt.md`**. Wajib dibaca sebelum memilih ide, menulis naskah, membuat metadata, atau memproduksi.
-> Progres (data 5 Des 08.19 WIB): 30.425 views dari video sejak 30 Nov (0,30%), rata-rata ±5,1 rb/hari. Butuh ±117 rb/hari selama 85 hari ke depan.
+> Progres (data 6 Des 08.00 WIB, belum termasuk 4 video 6 Des): 34.751 views dari video sejak 30 Nov (0,35%). Butuh ±119 rb/hari selama 84 hari ke depan.
 
-> 🚨 **Status per 6 Des 05.10 WIB: pipeline macet, Buffer KOSONG untuk 6 Des.**
-> - 2–5 Des hanya 9 dari 20 slot YouTube terisi, dan konten tayang 2–4 hari lebih lambat dari jadwal naskahnya.
-> - **Sudah jadi tapi belum tayang** (masih draft di Buffer): Sinyal Wow! 1977, Paus 52 Hertz.
-> - **Paket 4 Des** (Karcis Basement Tiga P1–P2, Token Kontrakan Nomor Tiga P1–P2, Dengung Taos) sudah punya naskah dan VO, tapi belum ada videonya.
-> - Naskah 5–6 Des belum ada.
-> - **Prioritas: habiskan stok yang sudah jadi sebelum menulis naskah baru.**
+> 🚦 **Status per 7 Des 05.10 WIB**
+> - 6 Des pulih: 4 video tayang (Sinyal Wow, Buku Ronda P1–P2, Paus 52 Hertz). Buku Ronda dari paket 7 Des tayang 1 hari lebih cepat.
+> - **7 Des: Buffer hanya punya DRAFT, tidak ada yang terjadwal.** Draft tidak tayang sendiri. Isinya Pinjaman Laut P1 11.00, P2 15.00, dan Radio Buzzer 18.00 (TikTok saja, draft YouTube tidak ada).
+> - Draft YouTube Paus 52 Hertz yang lama (3 Des) masih ada, padahal videonya sudah tayang 6 Des. Jangan dipublikasikan.
+> - Paket 4 Des (Karcis Basement Tiga, Token Kontrakan Nomor Tiga, Dengung Taos) sudah ada naskah dan VO, tapi belum diproduksi.
 
-1. **[6 Des, memperluas poin 2 Des] Hook terkuat sejauh ini adalah "orang terdekat tidak mengenaliku / tidak bisa melihatku". Pakai untuk membuka Part 1, jangan anomali benda.**
-   - Panggilan S1 P2 ("suara mirip Mama") 12,6 rb, Bayanganku P2 ("Mama menyapa tempat aku berdiri 3 detik lalu") 5,7 rb, keduanya 3–7× median.
-   - Magnet Kamar Tujuh P1 ("ibu kos tidak mengenaliku setelah 3 tahun") punya laju awal tercepat minggu ini: YT 849 dalam 2,5 jam, TikTok 174 dalam 3,5 jam dengan retensi 43%.
-   - Sebaliknya, Part 1 yang dibuka dengan anomali benda/fisik (sandal kembar, patok mendekat, rekaman cek mik, bayangan telat) berhenti di 1,1–1,8 rb.
-   - Kalau adegan personal itu ada di tengah cerita, jadikan cold open.
-   - *3 kasus, 1 masih pembacaan awal. Konfirmasi dengan angka Magnet setelah metrik diperbarui.*
-2. **[6 Des, menggantikan poin 3 Des] Part 1 series macet sejak Panggilan S1. Saatnya uji perubahan yang lebih besar.**
-   - Part 1 lima series berturut-turut tidak ada yang lewat 3,4 rb, dan 4 terakhir hanya 1,1–1,8 rb: Pesan 3.420, Bayanganku 1.786, S2 1.132, Jaring Bapak 1.683, Patok 1.229.
-   - Ini sudah pola, bukan kebetulan. Yang perlu diuji: jenis hook (poin 1), premis yang lebih personal, dan gaya pembukaan.
-   - Jangan hanya mengganti benda anomalinya.
-3. **[6 Des, memperluas poin 2–3 Des] Tayang lengkap dan tepat jam masih masalah terbesar.**
-   - 2–5 Des hanya 9 dari 20 slot YouTube terisi. Setiap slot kosong = ±1,5 rb views hilang.
-   - Post *draft* di Buffer tidak tayang sendiri. Buffer hanya bisa menampung 10 post terjadwal sekaligus.
-   - Slot pagi (<12.00) masih punya median YouTube tertinggi: 1,7 rb (n=12), siang 1,4 rb (n=6), sore/malam 1,7 rb (n=3). Efek jam masih tercampur dengan efek series. Tetap taruh Part 1 di pagi hari.
-4. **[6 Des, mengoreksi poin 1 Des] Series berhenti tumbuh setelah ±24 jam, tapi video fakta bisa punya ekor panjang. Nilai video fakta di umur ±72 jam.**
-   - Series hanya +1–2% setelah hari pertama (S2 P1 1.122 di 18 jam → 1.132 di 71 jam; Bayanganku P2 +2%).
-   - Bloop justru naik +15% di hari ke-4–6 (6.080 → 6.975), padahal sebelumnya dianggap datar.
-   - Pertumbuhan Mary Celeste +8% dan Emu +6% pada periode yang sama.
-5. **[3 Des] Untuk sementara jangan buat Season 2. Pakai slot series untuk premis baru.**
-   - Panggilan S2 P1 hanya 1.132, 5% dari S1 (22,8 rb), dan langsung datar.
-   - Kalau kembali ke dunia lama, judul/hook Part 1 harus berdiri sendiri tanpa label "Season 2". *1 kasus.*
-6. **[2 Des] Di YouTube, tiap part disebar sendiri-sendiri. Part lanjutan bisa mengalahkan Part 1.**
-   - Dalam 7 hari (29 Nov – 5 Des), part lanjutan menang di 3 dari 6 series: Bayanganku P2 5.736 vs P1 1.786, Panggilan S2 P2 1.328 vs 1.132, dan Patok P2 1.415 vs 1.229 (P2 4 jam lebih muda). Sebelumnya juga terjadi di 100 Orang dan Lantai 13.
+1. **[7 Des, memperbaiki poin 6 Des] Hook "tidak dikenali / tidak terlihat" baru menembus YouTube kalau pelakunya orang paling dekat (Mama/Bapak/pasangan/saudara), dan ancamannya terasa di kalimat pertama.**
+   - Hit YouTube: Panggilan S1 P2 ("suara mirip Mama") 12,6 rb dan Bayanganku P2 ("Mama menyapa tempat aku berdiri") 5,7 rb.
+   - Magnet Kamar Tujuh P1 ("ibu kos tidak mengenaliku") hanya 1.304 di YouTube (0,78×), walaupun jadi rekor TikTok (512, retensi 48%).
+   - Jangan buka Part 1 dengan anomali benda (sandal, patok, rekaman, bayangan). Semuanya berhenti di 1,1–1,8 rb.
+   - Uji yang sedang berjalan: Buku Ronda P1 (Bapak) dan Pinjaman Laut P1 (istri). *3 kasus positif + 1 campuran.*
+2. **[7 Des] Naskah series wajib ≤60 detik.**
+   - Satu-satunya episode ≤60 dtk minggu ini (Magnet P1, 60,0 dtk) punya retensi TikTok 48%. Median retensi 13 episode 62–72 dtk hanya 27%.
+   - Sejalan dengan aturan pengguna 6 Des (±110–130 kata). *Baru 1 kasus ≤60 dtk.*
+3. **[6 Des, diperbarui 7 Des] Part 1 series macet. Butuh perubahan premis/hook, bukan sekadar mengganti benda anomali.**
+   - 6 Part 1 terakhir di YouTube: Pesan 3.423, Bayanganku 1.792, S2 1.138, Jaring 1.696, Patok 1.342, Magnet 1.304. Mediannya 1,5 rb.
+   - Belum ada series berstatus LANJUTKAN (≥10 rb dalam 24 jam) sejak Panggilan S1 (29 Nov).
+4. **[7 Des, mengoreksi poin 6 Des] Series masih tumbuh sampai ±48 jam lalu datar. Ekor panjang video fakta hanya terjadi di video yang kuat.**
+   - Patok P2 +23% dari umur 20 ke 44 jam, P1 +9% dari 24 ke 48 jam. Jaring (45 → 69 jam) hanya +1–3%.
+   - Bloop masih naik di hari ke-7 (7.395, +6%), tapi Mary Celeste, Emu, dan Natron datar (+0,3%).
+   - Nilai series di umur ±48 jam, dan video fakta di ±72 jam.
+5. **[7 Des, menggantikan poin 2–6 Des soal fakta] Video fakta adalah "lantai" yang stabil, bukan mesin hit.**
+   - 7 hari terakhir: median fakta YouTube 1.843 (n=4, rentang 0,92–1,24×), median series 1.587 (n=14, rentang 0,68–3,43×).
+   - Jari Keriput (46 dtk) dapat 2.086 dalam 16 jam.
+   - Target fakta ≤50 dtk, kalimat pertama = fakta paling mengejutkan. Misteri suara/sinyal/laut paling kuat (Bloop).
+   - Uji "suara/sinyal nyata yang belum terpecahkan": Sinyal Wow dan Paus 52 Hertz tayang 6 Des, dinilai 9 Des.
+6. **[6 Des] Tayang lengkap dan tepat jam sangat menentukan.**
+   - Setiap slot kosong = ±1,5 rb views hilang.
+   - Draft Buffer tidak tayang sendiri, dan Buffer hanya bisa menampung 10 post terjadwal sekaligus.
+   - Jam tayang belum terbukti berpengaruh: median pagi 1,7 rb (n=10), siang 1,5 rb (n=3), sore/malam 1,7 rb (n=5).
+7. **[3 Des] Jangan buat Season 2 kecuali series berstatus LANJUTKAN.** Panggilan S2 P1 hanya 1.138, 5% dari S1 (22,8 rb). Premis tidak boleh diulang (lihat `target-10jt.md`).
+8. **[2 Des, diperbarui 7 Des] Di YouTube, tiap part disebar sendiri-sendiri.**
+   - Part 2 mengalahkan Part 1 di 3 dari 6 series minggu ini: Bayanganku, S2, dan Patok.
+   - 100 Orang (25 Nov) naik dari part ke part: 9,6 rb → 23,0 rb → dugaan P3 24,2 rb.
    - Judul dan hook tiap part harus bisa berdiri sendiri.
-7. **[28 Nov, diperkuat 2 Des] Premis series harus konkret, dan bahayanya terasa di detik pertama Part 1.**
+9. **[28 Nov, diperkuat 2 Des] Premis series harus konkret, dan bahayanya terasa di detik pertama.**
+   - Pola pemenang: aturan + taruhan + tenggat (100 Orang: "cuma yang jujur bisa keluar", "10 menit tersisa"; Panggilan S1: jangan jawab speaker).
    - Premis moral/samar dan trope umum gagal.
-   - Syarat ini perlu, tapi tidak cukup (lihat poin 1–2).
-8. **[2–6 Des] Video fakta di YouTube umumnya berhenti di ±1,5–2 rb. Hanya topik luar biasa yang menembus.**
-   - Bloop 6.975; Mary Celeste 2.022; Meteorit 1.960; Natron 1.653; Emu 1.531.
-   - Hipotesis "suara/sinyal nyata yang belum terpecahkan" belum teruji karena Paus 52 Hertz dan Sinyal Wow belum tayang. Dengung Taos (paket 4 Des) masuk kategori yang sama.
-   - Jangan jadikan bantahan mitos sebagai hook (praktik aman). Slot fakta bukan mesin untuk target 10 jt.
-9. **[1 Des, diperbarui 6 Des] TikTok: durasi ≤60 detik saja tidak cukup untuk video fakta. Retensi series juga sedang turun.**
-   - Targetkan video fakta ±35–45 detik, dan kalimat pertama harus fakta paling mengejutkan.
-   - Retensi episode series 2–4 Des hanya 22–28% (n=6), sedangkan 29 Nov – 1 Des median ±34%. Durasinya mirip (62–72 dtk), jadi penyebabnya belum jelas.
-10. **[1 Des; asalnya masukan pengguna 29 Nov] Cek orisinalitas wajib sebelum naskah ditulis, dan nama tokoh harus baru di tiap series.**
+10. **[1 Des] Cek orisinalitas wajib sebelum naskah ditulis, dan nama tokoh harus baru di tiap series.**
     - Hindari trope creepypasta umum (doppelganger, pesan dari diri sendiri, panggilan misterius versi umum, lantai yang tidak ada).
-    - Cari dulu dengan WebSearch (ID + EN), lalu catat hasilnya di "## Cek orisinalitas".
-11. **[28 Nov, diperbarui 6 Des] YouTube adalah mesin utama, dan TikTok macet untuk semua jenis konten.**
-    - Tidak ada video TikTok yang lewat 497 views sejak 29 Nov (n=21). Total harian TikTok 2–4 Des hanya 133–434.
+    - Cari dulu dengan WebSearch (ID + EN), lalu catat di "## Cek orisinalitas".
+11. **[28 Nov, diperbarui 7 Des] YouTube adalah mesin utama. TikTok hampir selalu 110–270 views.**
+    - Satu-satunya pengecualian sejak 29 Nov adalah Magnet P1 (512).
     - Nilai series dari YouTube, bukan TikTok.
-12. **[30 Nov, diperbarui 6 Des] Pertanyaan A/B di akhir video sudah tidak menghasilkan komentar.**
-    - YouTube dapat 0 komentar di 7 video berturut-turut sejak 2 Des.
-    - Kalau tetap dipakai, buat sekonkret dan sekontroversial Meteorit ("hak siapa? Yang punya rumah, atau yang kena?", 7 komentar). Atau uji CTA lain.
+12. **[30 Nov, diperbarui 7 Des] Pertanyaan A/B di akhir video sudah tidak menghasilkan komentar.**
+    - YouTube dapat 0 komentar di 9 video berturut-turut sejak 2 Des, termasuk video fakta ("fitur canggih atau kebetulan?").
+    - Yang pernah berhasil adalah pertanyaan soal hak atau pilihan moral yang kontroversial (Meteorit: "hak siapa?", 7 komentar). Uji CTA lain.
 13. **[30 Nov] Judul, deskripsi, dan caption part final jangan membongkar twist (praktik aman).** Tulis judul final sebagai pertanyaan yang belum terjawab.
 14. **[27–28 Nov] Di TikTok, retensi ≥50% adalah ciri video yang meledak, tapi bukan jaminan.** Part final selalu paling sepi di TikTok. Buka part lanjutan dengan ringkasan premis 1 kalimat.
-15. **[Catatan data, diperbarui 6 Des]**
-    - Metrik Buffer bisa tertinggal sampai ±21 jam atau lebih (6 Des: terakhir diperbarui 5 Des 08.19 WIB). Video yang tayang setelah itu bisa masih 0.
+15. **[Catatan data, diperbarui 7 Des]**
+    - Buffer memperbarui metrik sekali sehari sekitar pukul 08.00 WIB. Laporan yang dibuat ±05.10 WIB selalu melihat video kemarin dengan 0 views, jadi yang benar-benar terbaca adalah video H-2.
     - Video yang umurnya <24 jam selalu dianggap pembacaan awal.
-    - `shares` TikTok selalu 0 dan `reach` 0 sejak 3 Des: anggap tidak tersedia.
+    - `shares` TikTok selalu 0, dan `reach` 0 sejak 3 Des. Anggap tidak tersedia.
     - Upload YouTube langsung (tanpa Buffer) tidak membawa judul/durasi. Catat judul final dan jam tayang aktual di `naskah/[tanggal]/`.

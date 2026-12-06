@@ -36,7 +36,7 @@ Data Buffer 29 Nov–5 Des: sejak 2 Des tiap video Brainova cuma ±1,1–2 rb vi
 3. **Pembagian wilayah dengan Kampung Ngeri.** Kampung, pos ronda, ronda malam, warung, dan hantu klasik (pocong, kuntilanak, genderuwo, tuyul) adalah milik Kampung Ngeri. Brainova memakai latar modern/perkotaan: sekolah, kos, kantor, apartemen, teknologi, transportasi. Jangan membuat dua channel bersaing di topik yang sama.
 4. **Pendek lebih baik.** Kampung Ngeri 50–60 detik; Brainova 63–72 detik. Target naskah cerita Brainova ±110–130 kata (≤60 detik).
 5. **Komentar hampir nol di semua video.** Pertanyaan A/B (poin 6) wajib di setiap video, termasuk video fakta.
-6. **Video 25 Nov jam 13.00 WIB** (24 rb views, 1.293 like, rasio like ±5%, tertinggi) perlu dicek Andi: apa judul/premisnya, lalu dijadikan acuan.
+6. **Video 25 Nov jam 13.00 WIB** (24 rb views, 1.293 like, rasio like ±5%, tertinggi) perlu dicek Andi: apa judul/premisnya, lalu dijadikan acuan. *Andi 7 Des: YouTube `lsXMUSrZoUc`, 24.176 views, 1.293 likes. Buffer tidak menyimpan judulnya. Kemungkinan besar "Dika dan 100 Orang – Part 3" (TikTok Part 3 tayang 13.50 hari itu; YT P1 9,6 rb → P2 23,0 rb → P3 24,2 rb), belum terkonfirmasi dari halaman YouTube. Premis: 100 orang terjebak, cuma yang jujur bisa keluar, plus hitung mundur "10 menit tersisa" (aturan + taruhan + tenggat).*
 
 ## Komposisi mulai tayang 9 Des 2026: 3 video/hari
 
