@@ -27,6 +27,29 @@ Artinya: tempo sekarang perlu naik ±4–6×. Itu hanya mungkin kalau **video vi
 - **Part final bisa naik atau anjlok tergantung judul**: Lantai 13 Final 113% dari Part 1 (judul penasaran), Panggilan Part 3 9% (judul/deskripsi membongkar twist).
 - **Pertanyaan pilihan A/B di akhir video** memancing komentar terbanyak.
 
+## Pelajaran 6 Des 2026 (Brainova vs Kampung Ngeri) — disetujui pengguna
+
+Data Buffer 29 Nov–5 Des: sejak 2 Des tiap video Brainova cuma ±1,1–2 rb views, total ±3–4 rb/hari (29 Nov: 46 rb). Kampung Ngeri (1 video/hari) rata-rata ±5–7 rb/video. Penyebab yang paling mungkin:
+
+1. **Jangkar yang langsung dikenal.** Kampung Ngeri pakai hantu/benda yang semua orang Indonesia kenal (pocong, tuyul, kentongan, beringin) dalam situasi sehari-hari ("Bimo cuma…"). Horor Brainova akhir-akhir ini abstrak (bayangan telat, magnet kos, laut menjemput), jadi butuh penjelasan dulu dan penonton swipe. **Aturan:** premis series wajib punya 1 jangkar konkret yang dikenali dalam 1 detik (benda, tempat, atau sosok yang familiar: speaker sekolah, absen kelas, lift, grup WA keluarga, ojol, minimarket 24 jam), plus 1 aturan berbahaya.
+2. **Premis tidak boleh diulang.** "Jangan jawab speaker" dapat 22,7 rb pada 29 Nov, tapi versi ulangnya 2 Des cuma 1,1 rb. Season 2 hanya untuk series yang ditandai "LANJUTKAN" dan wajib punya aturan/eskalasi baru.
+3. **Pembagian wilayah dengan Kampung Ngeri.** Kampung, pos ronda, ronda malam, warung, dan hantu klasik (pocong, kuntilanak, genderuwo, tuyul) adalah milik Kampung Ngeri. Brainova memakai latar modern/perkotaan: sekolah, kos, kantor, apartemen, teknologi, transportasi. Jangan membuat dua channel bersaing di topik yang sama.
+4. **Pendek lebih baik.** Kampung Ngeri 50–60 detik; Brainova 63–72 detik. Target naskah cerita Brainova ±110–130 kata (≤60 detik).
+5. **Komentar hampir nol di semua video.** Pertanyaan A/B (poin 6) wajib di setiap video, termasuk video fakta.
+6. **Video 25 Nov jam 13.00 WIB** (24 rb views, 1.293 like, rasio like ±5%, tertinggi) perlu dicek Andi: apa judul/premisnya, lalu dijadikan acuan.
+
+## Komposisi mulai tayang 9 Des 2026: 3 video/hari
+
+Disetujui pengguna 6 Des: kurangi volume, tenaga dipindah ke kualitas hook dan premis (juga mengurangi risiko "inauthentic content"). Menggantikan komposisi lama 5 video/hari.
+
+| Jam (WIB) | Video | File |
+|---|---|---|
+| 07.00 | Series – Part 1 (premis aturan + jangkar konkret) | 01 |
+| 12.00 | Series – Part 2 (tamat) | 02 |
+| 18.00 | Fakta/misteri (≤55 dtk, misteri suara/laut/sinyal terbukti paling kuat) | 03 |
+
+Andi membandingkan median views per video dan total views/hari minggu 9–15 Des dengan 2–8 Des. Kalau total views/hari turun jelas, laporkan ke pengguna sebelum mengubah apa pun.
+
 ## Fakta dari riset (YouTube)
 
 - Sejak 31 Mar 2025, **setiap kali Short mulai diputar atau diputar ulang dihitung 1 view**. Video yang ditonton berulang (loop) menambah views. Monetisasi tetap memakai "engaged views".
@@ -59,12 +82,13 @@ Disetujui pengguna 30 Nov. Tetap 5 video/hari, tenaga dipindah dari fakta ke ser
 
 - Series A dan B berbeda premis, tokoh, lokasi, dan gaya pembuka. Desain tokoh dikunci per series.
 - **Andi mengevaluasi eksperimen di laporan 9 Des:** total views YouTube/hari dan median views per video selama 2–8 Des, dibandingkan dengan 23–29 Nov dan 30 Nov–1 Des (komposisi lama). Bandingkan juga Part 1 Series B (11.00) dengan Part 1 Series A (07.00), dan part akhir 2-part dengan Part 3 di format lama.
-- Mulai tayang 9 Des, kembali ke komposisi lama (1 series × 3 part + 2 fakta), kecuali hasil evaluasi menunjukkan format baru lebih baik. Kalau lebih baik, Andi menulis di file ini: "Komposisi tetap: 2 series × 2 part + 1 fakta" (Rina mengikuti file ini) dan memberi tahu pengguna.
+- ~~Mulai tayang 9 Des kembali ke komposisi lama.~~ Diganti 6 Des: mulai tayang 9 Des pakai **komposisi 3 video/hari** (lihat bagian di atas). Evaluasi eksperimen 2–8 Des tetap dilaporkan Andi.
 
 ## Tugas per agent
 
 - **Rina (riset ide):** Utamakan premis series yang berpotensi 50 rb+ views (aturan berbahaya, taruhan jelas, orisinal). Di file episode 1, tulis 1 kalimat "Kenapa premis ini bisa viral" dan premis 1 kalimatnya. Kalau laporan Andi menandai series "LANJUTKAN", prioritaskan Season 2 untuk series itu.
-- **Nanda (naskah):** Hook 1 detik (poin 4), loop (poin 5), pertanyaan A/B (poin 6), dan setiap episode punya situasi baru (poin 8).
+- **Rina (tambahan 6 Des):** Cek tiap premis terhadap "Pelajaran 6 Des": jangkar konkret, latar modern (bukan wilayah Kampung Ngeri), tidak mengulang premis lama.
+- **Nanda (naskah):** Hook 1 detik (poin 4), loop (poin 5), pertanyaan A/B (poin 6), dan setiap episode punya situasi baru (poin 8). Naskah cerita ±110–130 kata (≤60 detik). Visual scene 1 wajib menampilkan jangkar/anomali.
 - **Maya (metadata):** Judul YouTube ≤60 karakter yang berdiri sendiri per part. Judul dan deskripsi part final tidak menyebut jawaban atau twist. Caption TikTok juga tanpa spoiler. Deskripsi tiap part menyebut part lain.
 - **Putra (produksi):** Frame pertama sudah menampilkan anomali/ancaman, bukan establishing shot kosong. Variasikan komposisi dan lokasi antar series supaya tidak terlihat seperti template.
 - **Andi (analisis):** Setiap laporan harian memuat baris progres: kumulatif views YouTube dari video sejak 30 Nov, % target, rata-rata harian 7 hari terakhir, dan views/hari yang dibutuhkan untuk sisa periode. Tandai series "LANJUTKAN" (poin 2). Perbarui file ini kalau data membantah strategi.
