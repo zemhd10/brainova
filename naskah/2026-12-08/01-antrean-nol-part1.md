@@ -1,5 +1,5 @@
 # Antrean Nol – Part 1: Tiket yang Tidak Boleh Dibuang
-Channel: Brainova | Format: Cerita series (Series A, 1/2) | Jenis VO: cerita | Tayang: Selasa, 8 Des 2026, 07.00 WIB | Perkiraan durasi: ±57 detik | Jumlah kata: 121
+Channel: Brainova | Format: Cerita series (Series A, 1/2) | Jenis VO: cerita | Tayang: Selasa, 8 Des 2026, 07.00 WIB | Perkiraan durasi: ±57 detik | Jumlah kata: 120
 
 **Premis (1 kalimat):** Di IGD rumah sakit kota, mesin antrean kadang mencetak nomor 000; siapa pun yang memegang tiket itu saat nomornya dipanggil ikut "dipanggil", dan tiket itu hanya bisa berpindah kalau ada orang yang menerimanya dengan ikhlas.
 **Kenapa premis ini bisa viral:** jangkar yang dikenali dalam 1 detik (tiket antrean + layar nomor + suara panggilan loket), aturan + taruhan + tenggat yang terlihat di layar (hitung mundur nomor 9 → 1, pola pemenang 100 Orang), dan orang paling dekat (Mama) yang justru mengambil bahayanya karena sayang.
@@ -16,7 +16,7 @@ Mama membuka mata. Dia melihat tanganku.
 Sebelum aku sempat menolak, tiket itu sudah di genggamannya.
 Layar berbunyi lagi.
 Nomor satu.
-Kamu rebut tiketnya, atau biarkan Mama memegangnya? Follow Brainova, part dua tayang jam sembilan.
+Kamu rebut tiketnya, atau biarkan Mama memegangnya? Follow Brainova, part dua segera tayang.
 
 ## Arahan suara
 Nada: narator orang pertama (Yoga, ±25 tahun), tegang dan berbisik seperti di ruang tunggu rumah sakit, makin cepat saat nomor turun. Tempo: kalimat pertama lambat dan jelas, "Nol, nol, nol" dieja satu per satu dengan jeda; sedang di tengah; "Nomor satu." sangat lambat dan pelan. Penekanan: "tidak seharusnya ada", "nol", "tidak bisa dibuang", "ikut dipanggil", "ikhlas", "gemetar", "genggamannya", "satu". Jeda: setengah detik sebelum "Nol, nol, nol", satu detik sebelum "Nomor satu." Suara Bu Rukmini perempuan ±55 tahun, cepat dan rendah, panik yang ditahan. Suara Mama lemah, serak karena demam, tapi hangat.
@@ -34,7 +34,7 @@ Nada: narator orang pertama (Yoga, ±25 tahun), tegang dan berbisik seperti di r
 | 8 | 5 dtk | "Sini, Nak… gemetar." | Mama tersenyum lemah, mengulurkan tangan | — |
 | 9 | 4 dtk | Sebelum aku sempat menolak… genggamannya. | Tiket berpindah ke genggaman Mama; Yoga terlambat menahan | — |
 | 10 | 4 dtk | Layar berbunyi lagi. Nomor satu. | Layar LED berganti "001"; Bu Rukmini berdiri dari kursinya | NOMOR 1 |
-| 11 | 7 dtk | Kamu rebut… jam sembilan. | Yoga menatap tangan Mama yang menggenggam tiket; logo BRAINOVA | REBUT ATAU BIARKAN? |
+| 11 | 7 dtk | Kamu rebut… segera tayang. | Yoga menatap tangan Mama yang menggenggam tiket; logo BRAINOVA | REBUT ATAU BIARKAN? |
 
 ## Tokoh & lokasi (dikunci untuk Part 2)
 - **Yoga** — ±25 tahun, anak laki-laki, badan sedang, rambut ikal pendek berantakan, hoodie abu-abu tua, celana training hitam, sandal jepit biru (buru-buru dari rumah), HP di saku hoodie.

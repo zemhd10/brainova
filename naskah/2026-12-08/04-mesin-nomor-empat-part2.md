@@ -1,5 +1,5 @@
 # Mesin Nomor Empat – Part 2 (Tamat): Kita Bertiga
-Channel: Brainova | Format: Cerita series (Series B, 2/2, tamat) | Jenis VO: cerita | Tayang: Selasa, 8 Des 2026, 15.00 WIB | Perkiraan durasi: ±56 detik | Jumlah kata: 121
+Channel: Brainova | Format: Cerita series (Series B, 2/2, tamat) | Jenis VO: cerita | Tayang: Selasa, 8 Des 2026, 15.00 WIB | Perkiraan durasi: ±58 detik | Jumlah kata: 127
 
 **Ringkasan Part 1 (untuk penonton baru, sudah ada di kalimat pembuka):** mesin cuci nomor empat sedang menghapus Iqbal dari ingatan kakaknya.
 
@@ -19,7 +19,7 @@ Aku memeluknya. Lega.
 Lalu dia menoleh ke kursi tunggu yang kosong.
 "Bapak mana? Tadi kan kita bertiga."
 Aku menatap kemeja flanel yang ikut kucuci. Bapak?
-Kamu tanya siapa Bapak, atau pura-pura ingat?
+Kamu tanya siapa Bapak, atau pura-pura ingat? Follow Brainova, untuk cerita menarik lainnya.
 
 ## Arahan suara
 Nada: narator orang pertama (Iqbal), terengah dan putus asa di awal, menahan napas saat hitungan mundur, lega dan hangat saat dipeluk, lalu bingung dan dingin di akhir. Tempo: cepat di bagian halte; sangat lambat di "Tiga. Dua. Satu."; sedang di tengah; "Bapak?" diucapkan pelan, seperti mendengar kata asing. Penekanan: "menghapus aku", "sendirian", "kosong", "tidak membuka", "putih bersih", "kembali", "Iqbal", "Lega", "kita bertiga", "Bapak?". Jeda: satu detik di antara "Tiga. Dua. Satu.", setengah detik setelah "Lega.", satu detik sebelum "Bapak?" Suara Mbak Ratih: sopan-asing di halte, lalu serak hampir menangis saat ingat.
@@ -42,7 +42,7 @@ Nada: narator orang pertama (Iqbal), terengah dan putus asa di awal, menahan nap
 | 13 | 3 dtk | Lalu dia menoleh… kosong. | Kursi tunggu plastik biru dekat pintu, kosong | — |
 | 14 | 3 dtk | "Bapak mana?… bertiga." | Mbak Ratih menunjuk kursi kosong itu dengan wajar | KITA BERTIGA? |
 | 15 | 4 dtk | Aku menatap kemeja flanel… Bapak? | Close-up kemeja flanel hijau di keranjang, warnanya sudah pudar jadi abu-abu; wajah Iqbal kosong | — |
-| 16 | 4 dtk | Kamu tanya… pura-pura ingat? | Iqbal menatap kursi kosong; logo BRAINOVA | TANYA ATAU PURA-PURA? |
+| 16 | 4 dtk | Kamu tanya… cerita menarik lainnya. | Iqbal menatap kursi kosong; logo BRAINOVA | TANYA ATAU PURA-PURA? |
 
 ## Tokoh & lokasi
 Pakai ulang persis desain Part 1 (Iqbal, Mbak Ratih, laundry koin, mesin nomor 4, stiker kuning, kemeja flanel hijau tua, kursi tunggu biru). Tambahan Part 2: halte bus kota malam (atap seng, lampu putih, papan rute) dan trotoar basah. Kemeja flanel di akhir sudah pudar jadi abu-abu.

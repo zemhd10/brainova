@@ -6,18 +6,18 @@ Komposisi eksperimen (tayang 2–8 Des, hari terakhir): 2 series × 2 part + 1 f
 
 | No | Jam | Series | Judul YouTube | Jenis VO | Kata | File |
 |---|---|---|---|---|---|---|
-| 01 | 07.00 | Series A – Antrean Nol (Part 1/2) | Mesin Antrean IGD Mencetak Nomor 000 – Part 1 | cerita (Algieba) | 121 | `01-antrean-nol-part1.md` |
-| 02 | 09.00 | Series A – Antrean Nol (Part 2/2, tamat) | Siapa yang Berjalan ke Loket Ujung? – Part 2 | cerita (Algieba) | 129 | `02-antrean-nol-part2.md` |
-| 03 | 11.00 | Series B – Mesin Nomor Empat (Part 1/2) | Kakakku Tiba-Tiba Tanya "Mas Siapa?" – Part 1 | cerita (Algieba) | 130 | `03-mesin-nomor-empat-part1.md` |
-| 04 | 15.00 | Series B – Mesin Nomor Empat (Part 2/2, tamat) | Kenapa Kakakku Bilang "Tadi Kita Bertiga"? – Part 2 | cerita (Algieba) | 121 | `04-mesin-nomor-empat-part2.md` |
-| 05 | 18.00 | Non-series (fakta/misteri suara laut) | Suara dari Pasifik Ini Muncul Mengikuti Musim | fakta (Charon) | 117 | `05-upsweep-suara-pasifik.md` |
+| 01 | 07.00 | Series A – Antrean Nol (Part 1/2) | Mesin Antrean IGD Mencetak Nomor 000 – Part 1 | cerita (Algieba) | 120 | `01-antrean-nol-part1.md` |
+| 02 | 09.00 | Series A – Antrean Nol (Part 2/2, tamat) | Siapa yang Berjalan ke Loket Ujung? – Part 2 | cerita (Algieba) | 130 | `02-antrean-nol-part2.md` |
+| 03 | 11.00 | Series B – Mesin Nomor Empat (Part 1/2) | Kakakku Tiba-Tiba Tanya "Mas Siapa?" – Part 1 | cerita (Algieba) | 128 | `03-mesin-nomor-empat-part1.md` |
+| 04 | 15.00 | Series B – Mesin Nomor Empat (Part 2/2, tamat) | Kenapa Kakakku Bilang "Tadi Kita Bertiga"? – Part 2 | cerita (Algieba) | 127 | `04-mesin-nomor-empat-part2.md` |
+| 05 | 18.00 | Non-series (fakta/misteri suara laut) | Suara dari Pasifik Ini Muncul Mengikuti Musim | fakta (Charon) | 121 | `05-upsweep-suara-pasifik.md` |
 
 ## Pelajaran analisis yang dipakai hari ini
 
 - **Orang terdekat di kalimat pertama** (insight 7 Des poin 1): Series A = Mama mengambil bahayanya; Series B = kakak kandung bertanya "Mas siapa?".
 - **Jangkar konkret + aturan + tenggat yang terlihat di layar** (Pelajaran 6 Des poin 1, pola 100 Orang): tiket antrean IGD + layar nomor 9 → 1; laundry koin + timer 35:00 → 05:00.
 - **Latar modern/perkotaan** (bukan wilayah Kampung Ngeri): IGD rumah sakit kota dan laundry koin ruko.
-- **Semua naskah cerita ≤130 kata (≤60 detik)**, fakta 117 kata (±48 detik).
+- **Semua naskah cerita ≤130 kata (≤60 detik)**, fakta 121 kata (±50 detik).
 - **Video fakta = misteri suara laut** (rekomendasi Andi 7 Des poin 3), kalimat pertama = fakta paling mengejutkan, dan pertanyaan akhir diganti jadi pertanyaan pendapat/kontroversi ("laut atau luar angkasa?") karena "fitur atau kebetulan?" dapat 0 komentar.
 - **Loop**: kalimat terakhir tiap video menyambung ke pembuka (Nomor satu → Nol, nol, nol; "Permisi" → "Mas siapa?"; tiket baru 000; "Bapak?").
 - **Judul part final tanpa spoiler**, berupa pertanyaan.
@@ -36,24 +36,24 @@ Mama membuka mata. Dia melihat tanganku.
 Sebelum aku sempat menolak, tiket itu sudah di genggamannya.
 Layar berbunyi lagi.
 Nomor satu.
-Kamu rebut tiketnya, atau biarkan Mama memegangnya? Follow Brainova, part dua tayang jam sembilan.
+Kamu rebut tiketnya, atau biarkan Mama memegangnya? Follow Brainova, part dua segera tayang.
 
 ### 02-antrean-nol-part2.md — Antrean Nol – Part 2 (Tamat): Loket Ujung
 Nomor nol tidak pernah dipanggil di rumah sakit mana pun. Malam ini, layar IGD menampilkannya.
 "Nomor antrean nol, nol, nol. Silakan ke loket."
-Tiket itu di genggaman Mama. Dia menerimanya dariku dengan ikhlas, tanpa tahu aturannya.
+Tiket itu di genggaman Mama. Dia menerimanya dariku dengan ikhlas.
 Mama berdiri dari kursi roda.
 "Ma, kasih ke aku!" Aku menarik tangannya. Genggamannya tidak bisa dibuka.
 Panggilan kedua.
 Lalu Bu Rukmini berlutut di depan Mama.
 "Bu, sini. Saya saja yang pegang."
-Mama menatapnya lama. Lalu jarinya terbuka.
-"Dua puluh tahun saya jaga IGD ini, Mas," bisik Bu Rukmini. "Suami saya dulu memegang tiket yang sama. Waktu itu saya tidak berani."
+Mama menatapnya lama. Jarinya terbuka.
+"Dua puluh tahun saya di IGD ini," bisik Bu Rukmini. "Suami saya dulu memegang tiket yang sama. Waktu itu saya tidak berani."
 Dia berjalan ke loket ujung yang tadi tidak ada.
 Panggilan ketiga.
 Pagi harinya, demam Mama turun.
 Di meja perawat, tergeletak tiket baru. Nol, nol, nol.
-Kamu ambil tiket itu, atau pura-pura tidak melihat?
+Kamu ambil tiket itu, atau pura-pura tidak melihat? Follow Brainova, untuk cerita menarik lainnya.
 
 ### 03-mesin-nomor-empat-part1.md — Mesin Nomor Empat – Part 1: Mas Siapa, Ya?
 Kakakku menatapku seperti orang asing. "Maaf, Mas siapa, ya?"
@@ -68,7 +68,7 @@ Di balik kaca, jaket itu berputar… dan warnanya pelan-pelan memudar jadi putih
 Mbak Ratih berdiri, mengambil tasnya.
 "Saya pulang dulu, Mas. Permisi."
 Timer: lima menit.
-Kamu kejar kakakmu, atau tunggu mesinnya berhenti? Follow Brainova, part dua tayang jam tiga sore.
+Kamu kejar kakakmu, atau tunggu mesinnya berhenti? Follow Brainova, part dua segera tayang.
 
 ### 04-mesin-nomor-empat-part2.md — Mesin Nomor Empat – Part 2 (Tamat): Kita Bertiga
 Mesin cuci nomor empat sedang menghapus aku dari ingatan kakakku.
@@ -86,18 +86,18 @@ Aku memeluknya. Lega.
 Lalu dia menoleh ke kursi tunggu yang kosong.
 "Bapak mana? Tadi kan kita bertiga."
 Aku menatap kemeja flanel yang ikut kucuci. Bapak?
-Kamu tanya siapa Bapak, atau pura-pura ingat?
+Kamu tanya siapa Bapak, atau pura-pura ingat? Follow Brainova, untuk cerita menarik lainnya.
 
 ### 05-upsweep-suara-pasifik.md — Upsweep: Suara Pasifik yang Datang Mengikuti Musim
-Sejak 1991, ada suara dari Samudra Pasifik yang datang dan pergi mengikuti musim. Dan sampai sekarang, tidak ada yang tahu pasti asalnya.
+Sejak tahun sembilan puluh satu, ada suara dari Samudra Pasifik yang datang dan pergi mengikuti musim. Dan sampai sekarang, tidak ada yang tahu pasti asalnya.
 Namanya Upsweep.
-Suara ini sudah ada saat NOAA, badan kelautan Amerika, mulai merekam jaringan mikrofon bawah laut milik Angkatan Laut pada Agustus 1991.
-Bunyinya seperti dengungan yang terus menanjak, masing-masing beberapa detik, berderet panjang.
+Suara ini sudah ada saat NOAA, badan kelautan Amerika, mulai merekam jaringan mikrofon bawah laut milik Angkatan Laut pada Agustus tahun itu.
+Bunyinya seperti dengungan menanjak beberapa detik, berderet panjang.
 Anehnya, puncaknya dua kali setahun: musim semi dan musim gugur.
-Sumbernya diperkirakan di sekitar 54 derajat lintang selatan, Pasifik yang sangat terpencil, dekat lokasi dugaan aktivitas gunung api.
-Teori terkuat: gunung api bawah laut. Tapi sampai sekarang belum terbukti.
-Dan sejak 1991, suaranya terus melemah.
-Kalau kamu pemegang dananya: selidiki laut kita sendiri, atau kirim roket ke luar angkasa? Follow Brainova.
+Sumbernya diperkirakan di sekitar lima puluh empat derajat lintang selatan, Pasifik terpencil, dekat lokasi dugaan aktivitas gunung api.
+Teori terkuat: gunung api bawah laut. Tapi belum terbukti.
+Dan sejak saat itu, suaranya terus melemah.
+Kalau kamu pemegang dananya: selidiki laut kita sendiri, atau kirim roket ke luar angkasa? Follow Brainova, untuk cerita menarik lainnya.
 
 ## Cek orisinalitas (ringkas)
 

@@ -1,5 +1,5 @@
 # Mesin Nomor Empat – Part 1: Mas Siapa, Ya?
-Channel: Brainova | Format: Cerita series (Series B, 1/2) | Jenis VO: cerita | Tayang: Selasa, 8 Des 2026, 11.00 WIB | Perkiraan durasi: ±59 detik | Jumlah kata: 130
+Channel: Brainova | Format: Cerita series (Series B, 1/2) | Jenis VO: cerita | Tayang: Selasa, 8 Des 2026, 11.00 WIB | Perkiraan durasi: ±59 detik | Jumlah kata: 128
 
 **Premis (1 kalimat):** Di laundry koin 24 jam, mesin cuci nomor empat "mencuci bersih" ingatan pemilik pakaian yang dimasukkan, dan pintunya tidak boleh dibuka sebelum timer habis.
 **Kenapa premis ini bisa viral:** hook pemenang "orang terdekat tidak mengenaliku" (kakak kandung bertanya "Mas siapa?") di kalimat pertama, jangkar yang langsung dikenali anak kos dan warga kota (laundry koin, kaca bulat mesin cuci, timer digital), dan tenggat yang terlihat di layar timer.
@@ -17,7 +17,7 @@ Di balik kaca, jaket itu berputar… dan warnanya pelan-pelan memudar jadi putih
 Mbak Ratih berdiri, mengambil tasnya.
 "Saya pulang dulu, Mas. Permisi."
 Timer: lima menit.
-Kamu kejar kakakmu, atau tunggu mesinnya berhenti? Follow Brainova, part dua tayang jam tiga sore.
+Kamu kejar kakakmu, atau tunggu mesinnya berhenti? Follow Brainova, part dua segera tayang.
 
 ## Arahan suara
 Nada: narator orang pertama (Iqbal, ±22 tahun), bingung lalu panik yang makin naik, getir di "Lalu namaku." Tempo: kalimat pembuka sedang, suara Mbak Ratih sopan dan datar seperti bicara dengan orang asing; cepat di bagian tombol stop dan pintu terkunci; lambat di "warnanya pelan-pelan memudar"; "Timer: lima menit." pelan dan berat. Penekanan: "orang asing", "Mas siapa", "nomor empat", "ingatan", "Jangan dibuka", "nama Bapak", "namaku", "Terkunci", "putih", "Permisi". Jeda: satu detik sebelum "Lalu namaku.", setengah detik setelah "Terkunci.", satu detik sebelum "Timer: lima menit." Bunyi dengung mesin cuci boleh terdengar tipis di latar.
@@ -37,7 +37,7 @@ Nada: narator orang pertama (Iqbal, ±22 tahun), bingung lalu panik yang makin n
 | 10 | 3 dtk | Mbak Ratih berdiri, mengambil tasnya. | Mbak Ratih menyampirkan tas, melangkah ke pintu kaca laundry | — |
 | 11 | 3 dtk | "Saya pulang dulu, Mas. Permisi." | Mbak Ratih mengangguk sopan, pintu laundry berdenting | — |
 | 12 | 3 dtk | Timer: lima menit. | Timer "05:00" | 05:00 |
-| 13 | 7 dtk | Kamu kejar kakakmu… jam tiga sore. | Iqbal di antara pintu laundry dan mesin 4, menoleh dua arah; logo BRAINOVA | KEJAR ATAU TUNGGU? |
+| 13 | 7 dtk | Kamu kejar kakakmu… segera tayang. | Iqbal di antara pintu laundry dan mesin 4, menoleh dua arah; logo BRAINOVA | KEJAR ATAU TUNGGU? |
 
 Catatan visual penting: kemeja flanel hijau tua harus terlihat jelas ikut masuk mesin di scene 3 (dipakai untuk twist Part 2). Kursi tunggu plastik di dekat pintu selalu tampak kosong dari sudut pandang Iqbal.
 
