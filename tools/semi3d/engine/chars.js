@@ -44,6 +44,23 @@ export const CAST = {
   ibuk:  { skin: '#d9ab86', hair: 'kerudung', hairCol: '#8a5a3a', top: 'dress', col: '#b8866a', pads: '#d8b49a', pants: '#b8866a', shoes: '#4a3424' },
   // Paus 52 Hertz (3 Des 2026)
   navy:  { skin: '#e8c4a2', hair: 'short', hairCol: '#3a2a1e', top: 'long', col: '#2a3f6a', pads: '#4a5f8a', pants: '#1e2a44', shoes: '#1a1a22', phones: true },
+  // series "Buku Ronda" (7 Des 2026) — LOCKED for part 1-2
+  arka:  { skin: '#c99064', hair: 'spiky', hairCol: '#1e1816', top: 'jacket', col: '#3e5a3c', inner: '#9a9fa6', pads: '#56744f', pants: '#4a4f5a', shoes: '#2f6fd0', sole: '#1e4fa0', strap: '#6a4a2e', logo: true },
+  bapak: { skin: '#b98258', hair: 'peci', hairCol: '#9a9a9a', top: 'tee', col: '#f2f0ea', pads: '#ffffff', pants: '#5a4a3a', shoes: '#3a2a22', mous: '#cfcfcf', sash: '#8a5a34' },
+  seno:  { skin: '#c48a5c', hair: 'beanie', hairCol: '#3a3a44', top: 'tee', col: '#d23a32', col2: '#ffffff', pads: '#ff8a7a', pants: '#3a3e48', shoes: '#2a2a2a', wide: true },
+  ikut:  { skin: '#8a8a90', hair: 'spiky', hairCol: '#2a2a30', top: 'jacket', col: '#2e4430', inner: '#6a6e74', pads: '#3e5a3c', pants: '#3a3e46', shoes: '#2f5aa0', faceless: true },
+  laila: { skin: '#c99064', hair: 'ponytail', hairCol: '#1e1816', top: 'dress', col: '#f2c84a', pads: '#fff0b8', pants: '#f2c84a', shoes: '#f08aa8', batik: '#ffffff' },
+  // series "Pinjaman Laut" (7 Des 2026) — LOCKED for part 1-2
+  fadil: { skin: '#e2b48c', hair: 'short', hairCol: '#1c1818', top: 'tee', col: '#8cc4e8', pads: '#cfe8f8', pants: '#d8c8a0', shoes: '#f4f4f4', sole: '#b8b8b8', glasses: true },
+  sinta: { skin: '#e8bf9a', hair: 'kerudung', hairCol: '#b4482e', top: 'long', col: '#d8a531', pads: '#ecc45a', pants: '#26262c', shoes: '#3a2a22', strap: '#7a4a28', bangle: true },
+  lukas: { skin: '#8a5a3a', hair: 'short', hairCol: '#e8e8e8', top: 'long', col: '#3a4a6a', pads: '#56668a', pants: '#2e3a54', shoes: '#1e1e22', nametag: 'LUKAS' },
+  nenek: { skin: '#b98a66', hair: 'kerudung', hairCol: '#9a9aa0', top: 'dress', col: '#7a5a3e', pads: '#a8865e', pants: '#7a5a3e', shoes: '#4a3424' },
+  petugas:{ skin: '#c48a5c', hair: 'short', hairCol: '#1a1414', top: 'vest', col: '#f07a1e', inner: '#e8e8ec', pads: '#ffb070', pants: '#2e3440', shoes: '#22222a' },
+  pen1:  { skin: '#e2b48c', hair: 'short', hairCol: '#2a1d18', top: 'hoodie', col: '#5a6a8a', pads: '#8a9ab8', pants: '#3a3e48', shoes: '#f2f2f2' },
+  pen2:  { skin: '#d9ab86', hair: 'kerudung', hairCol: '#4a7a6a', top: 'long', col: '#c8d8d0', pads: '#e8f0ec', pants: '#3a3e48', shoes: '#4a3424' },
+  pen3:  { skin: '#b98258', hair: 'hat', hairCol: '#6a6a72', top: 'jacket', col: '#7a4a3a', inner: '#e8e2d4', pads: '#9a6a5a', pants: '#4a4a52', shoes: '#2a2a2a', mous: '#2a2020' },
+  // The Buzzer (7 Des 2026)
+  pendengar: { skin: '#e2b48c', hair: 'short', hairCol: '#2a1d18', top: 'hoodie', col: '#2f6a6a', pads: '#5a9a9a', pants: '#3a3e48', shoes: '#f2f2f2', phones: true },
   watkins:{ skin: '#f1d2b8', hair: 'short', hairCol: '#d8d8d8', top: 'labcoat', col: '#f6f7f9', inner: '#6a8a5a', pads: '#ffffff', pants: '#4a4a52', shoes: '#2e2e36', glasses: true, mous: '#d0d0d0' },
 };
 
@@ -198,7 +215,15 @@ function face(g, sp, ps, t) {
   }
 }
 
-function torso(g, sp) {
+function torsoX(g, sp) {
+  if (sp.sash) { g.save(); g.beginPath(); g.moveTo(-104, 430); g.lineTo(-40, 418); g.lineTo(110, 640); g.lineTo(40, 652); g.closePath(); fillStroke(g, sp.sash, 5); g.clip();
+    g.strokeStyle = shade(sp.sash, -0.35); g.lineWidth = 7; for (let k = -200; k < 300; k += 34) { g.beginPath(); g.moveTo(-120 + k, 400); g.lineTo(-120 + k + 220, 700); g.stroke(); g.beginPath(); g.moveTo(-160, 420 + k); g.lineTo(160, 420 + k - 60); g.stroke(); } g.restore(); }
+  if (sp.strap) { g.beginPath(); g.moveTo(-92, 432); g.lineTo(-74, 426); g.lineTo(100, 610); g.lineTo(84, 624); g.closePath(); fillStroke(g, sp.strap, 4); }
+  if (sp.logo) { g.beginPath(); g.roundRect(-78, 488, 36, 22, 4); fillStroke(g, '#e8e8ec', 3); g.fillStyle = '#d23a32'; g.fillRect(-72, 494, 24, 10); }
+  if (sp.nametag) { g.beginPath(); g.roundRect(30, 488, 70, 30, 4); fillStroke(g, '#f2f0e8', 3); g.fillStyle = '#2a3a5a'; g.font = 'bold 20px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(sp.nametag, 65, 504); g.textBaseline = 'alphabetic'; }
+}
+function torso(g, sp) { torso0(g, sp); torsoX(g, sp); }
+function torso0(g, sp) {
   const c = sp.col; const bodyG = lg(g, -110, 0, 110, 0, [[0, shade(c, 0.22)], [0.45, c], [1, shade(c, -0.25)]]);
   const bottom = (sp.top === 'coat' || sp.top === 'labcoat') ? 735 : sp.top === 'dress' ? 830 : 650;
   const flare = sp.top === 'dress' ? 150 : (sp.top === 'coat' || sp.top === 'labcoat') ? 112 : 100;
@@ -273,7 +298,7 @@ export function drawChar(g, sp, ps = {}) {
   tube(g, 0, 380, 0, 430, 30, sp.skin);
   ell(g, 0, 255, 152, 150); fillStroke(g, rg(g, 0, 255, 10, 160, [[0, shade(sp.skin, 0.35)], [0.7, sp.skin], [1, shade(sp.skin, -0.12)]], -50, 190), 6);
   if (sp.hair !== 'captain' && sp.hair !== 'hat' && sp.hair !== 'slouch' && sp.hair !== 'kerudung') { for (const s of [-1, 1]) { ell(g, s * 150, 278, 18, 26); fillStroke(g, shade(sp.skin, -0.05), 4); } }
-  face(g, sp, ps, t);
+  if (!sp.faceless) face(g, sp, ps, t); else { ell(g, 0, 300, 120, 80); g.fillStyle = 'rgba(30,30,40,0.18)'; g.fill(); }
   hairFront(g, sp);
   if (sp.phones) { g.strokeStyle = OL; g.lineWidth = 22; g.beginPath(); g.arc(0, 250, 172, Math.PI * 1.08, Math.PI * 1.92); g.stroke(); g.strokeStyle = '#3a3e48'; g.lineWidth = 12; g.stroke();
     for (const k of [-1, 1]) { g.beginPath(); g.roundRect(k * 160 - 28, 215, 56, 100, 22); fillStroke(g, '#2a2e38', 6); } }
@@ -284,6 +309,8 @@ export function drawChar(g, sp, ps = {}) {
   for (const s of [-1, 1]) ball(g, s * 112, 452, 40, sp.pads);
   if (ps.phone) phoneInHand(g, hR[0], hR[1], ps.phoneGlow !== false);
   if (ps.propL) ps.propL(g, hL[0], hL[1]);
+  if (ps.propR) ps.propR(g, hR[0], hR[1]);
+  if (sp.bangle) { ell(g, hL[0], hL[1] - 26, 22, 10); g.lineWidth = 9; g.strokeStyle = '#9a6a3a'; g.stroke(); }
   g.restore();
 }
 export { shade, OL, ell, fillStroke, lg, rg, ball, tube };

@@ -66,6 +66,11 @@ def sfx(name):
     if name == 'shutter': return np.concatenate([sfx('click'), np.zeros(int(0.06 * SR)), sfx('click') * 0.7])
     if name == 'bubble': return ad(*[tone(400 + 300 * k, 0.12, 'sine', 0.002, 0.1) * 0.3 for k in range(2)])
     if name == 'heart': return np.concatenate([sfx('thud') * 0.8, np.zeros(int(0.12 * SR)), sfx('thud') * 0.5])
+    if name == 'cricket': t = np.arange(int(1.2 * SR)) / SR; return np.sin(2 * np.pi * 4300 * t) * (np.sin(2 * np.pi * 28 * t) > 0.3) * (t % 0.4 < 0.22) * 0.12
+    if name == 'kent': t = np.arange(int(0.7 * SR)) / SR; return ad(np.sin(2 * np.pi * 330 * t) * np.exp(-t * 9), np.sin(2 * np.pi * 495 * t) * np.exp(-t * 14) * 0.5, lpf(noise(0.06, 0.001, 0.05), 1500) * 0.6) * 0.9
+    if name == 'horn': t = np.arange(int(1.6 * SR)) / SR; e = np.minimum(1, t * 8) * np.minimum(1, (1.6 - t) * 4); return lpf(ad(np.sign(np.sin(2 * np.pi * 110 * t)) * 0.5, np.sign(np.sin(2 * np.pi * 138.6 * t)) * 0.4), 900) * e * 0.8
+    if name == 'buzzer': t = np.arange(int(0.9 * SR)) / SR; e = np.minimum(1, t * 30) * np.minimum(1, (0.9 - t) * 30); return lpf(np.sign(np.sin(2 * np.pi * 120 * t)) * 0.6 + rng.standard_normal(len(t)) * 0.08, 1400) * e * 0.7
+    if name == 'static': return hpf(noise(1.5, 0.05, 0.3), 1200) * 0.25
     if name == 'type': return np.concatenate([np.concatenate([sfx('click') * 0.5, np.zeros(int(0.09 * SR))]) for _ in range(8)])
     raise KeyError(name)
 
