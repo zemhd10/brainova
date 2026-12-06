@@ -15,6 +15,13 @@ Semua di `engine/cast.js` (`SPEC` + builder) dan pocong di `engine/clay.js`.
 | **Pak Wiryo** | ketua ronda | peci hitam, kumis, kaus putih, sarung kotak merah-kuning di leher, celana hijau |
 | **Bu Ningsih** | pemilik warung | kerudung marun, daster hijau motif bunga kuning |
 | **Bimo** | pemuda kampung | kupluk biru, jaket oranye, celana navy, sepatu putih, pegang HP |
+| **Mbah Gombel** | wewe gombel | nenek jangkung bungkuk, rambut uban mengembang + sanggul miring, kebaya ungu tua, jarik batik cokelat, tangan panjang, satu gigi |
+| **Banas** | banaspati | bola api oranye melayang, lidah api di kepala, tangan api kecil, pipi merah, memancarkan cahaya hangat |
+| **Pepet** | babi ngepet | babi hitam gemuk berkaki empat, moncong merah muda, alis licik, kantong koin di punggung, ekor keriting |
+| **Yaya** | kuyang | kepala melayang bersanggul (bunga merah, tusuk emas), anting emas, ekor cahaya hijau pucat (bukan organ) |
+| **Jeje** | jenglot | mungil, kulit cokelat keriput, rambut hitam sampai tanah, dua taring kecil, kuku panjang |
+
+Hantu tambahan (Mbah Gombel s.d. Jeje) ada di `engine/cast_hantu.js` (`makeHantu(api)`), ditambahkan 6 Des 2026. Lembar karakter: `kampungeri/branding/kampungeri-hantu-baru.jpg`.
 
 Lembar karakter: `kampungeri/branding/kampungeri-pemain.jpg`. Avatar & banner channel juga di folder itu.
 

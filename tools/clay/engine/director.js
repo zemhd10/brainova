@@ -4,6 +4,7 @@
 import { build, card, M, q, lerp, clamp, LIGHTS } from './slib.js';
 import { bigText } from './props2d.js';
 import { makeCast } from './cast.js';
+import { makeHantu } from './cast_hantu.js';
 import { makeProps } from './props_clay.js';
 import { MARKS, OBJECTS, WIDES, SOLIDS, inWall } from './marks.js';
 
@@ -16,12 +17,20 @@ const LIGHT = { night: 'kgNight', dark: 'kgDark', dusk: 'kgDusk', day: 'kgDay' }
 
 // ---------- cast metrics (head centre above the group origin) ----------
 const PEOPLE = ['wiryo', 'ningsih', 'bimo', 'kunti', 'ucil'];
+// hantu tambahan (cast_hantu.js): skala bawaan, hanya pose berdiri/melayang
+export const HANTU = { gombel: 1.12, banas: 1, pepet: 1, yaya: 1, jeje: 1 };
 export function headOf(name, a) {
   const sit = a.pose === 'sit';
   if (name === 'poci') { const s = a.scale ?? (sit ? 0.62 : 0.78); return { y: 1.07 * s, r: 0.27 * s / 0.78 * 0.78 }; }
   if (name === 'gendu') { const s = a.scale ?? 1; return { y: 1.45 * s, r: 0.36 * s }; }
   if (name === 'kunti') return { y: sit ? 0.74 : 1.40, r: 0.22 };
   if (name === 'ucil') return { y: sit ? 0.49 : 0.80, r: 0.18 };
+  if (name in HANTU) { const s = a.scale ?? HANTU[name];
+    if (name === 'gombel') return { y: 1.35 * s, r: 0.26 * s, fwd: 0.25 * s };
+    if (name === 'banas') return { y: 0.76 * s, r: 0.32 * s };
+    if (name === 'pepet') return { y: 0.56 * s, r: 0.24 * s, fwd: 0.36 * s };
+    if (name === 'yaya') return { y: 1.33 * s, r: 0.22 * s };
+    if (name === 'jeje') return { y: 0.56 * s, r: 0.17 * s }; }
   return { y: sit ? 0.68 : 1.13, r: 0.2 };
 }
 const fdir = (ry) => [Math.sin(ry), Math.cos(ry)];
@@ -79,6 +88,7 @@ export function makeDirector(EP, CUE, TOTAL) {
     if (a.enter && f < at(a.enter.until ?? (at(a.enter.start ?? s.f0) + (a.enter.dur ?? 45)))) p = move(a.enter, false);
     if (a.exit && f >= at(a.exit.start ?? s.f1 - (a.exit.dur ?? 45))) { const sp = { ...a.exit, from: a.exit.to }; p = move(sp, true); }
     if (name === 'kunti') y0 += 0.04 * Math.sin(f * 0.12) + (a.pose === 'sit' ? 0 : 0.0);
+    if (name === 'banas' || name === 'yaya') y0 += 0.035 * Math.sin(f * 0.1 + (name === 'yaya' ? 1.7 : 0));   // melayang pelan
     for (const act of a.act || []) {
       if (act.type === 'turn' && f >= at(act.at)) { const k = M.smooth(clamp((f - at(act.at)) / 20));
         let tr = act.to === 'cam' ? null : typeof act.to === 'number' ? act.to : null;
@@ -90,8 +100,8 @@ export function makeDirector(EP, CUE, TOTAL) {
       if (act.type === 'jump' && f >= at(act.at) && f < at(act.at) + 14) y0 += 0.18 * Math.sin((f - at(act.at)) / 14 * PI);
       if (act.type === 'lean' && f >= at(act.at)) lean = Math.max(lean, (act.deg || 20) * PI / 180 * M.smooth(clamp((f - at(act.at)) / (act.dur || 24))));   // sustained forward bow
     }
-    const H = headOf(name, a);
-    return { name, p: [p[0], p[1] + y0, p[2]], ry, sq, tilt, lean, head: [p[0], p[1] + H.y, p[2]], r: H.r, a };
+    const H = headOf(name, a), fw = H.fwd || 0, [hx, hz] = fdir(ry);
+    return { name, p: [p[0], p[1] + y0, p[2]], ry, sq, tilt, lean, head: [p[0] + hx * fw, p[1] + y0 + H.y, p[2] + hz * fw], r: H.r, a };
   }
   const castAt = (s, f) => Object.entries(s.castFull).map(([n, a]) => actorAt(n, a, s, f));
 
@@ -205,7 +215,7 @@ export function makeDirector(EP, CUE, TOTAL) {
 
   // ---------- 3D cast & props ----------
   let R = null;
-  function init(api) { const K = makeCast(api), P = makeProps(api, K); R = { api, K, P, v: new Map(), props: new Map() };
+  function init(api) { const K = makeCast(api), P = makeProps(api, K); R = { api, K, X: makeHantu(api), P, v: new Map(), props: new Map() };
     const fill = new api.THREE.PointLight('#ffe6c8', 1.6, 5, 1.2); api.scene.add(fill); R.fill = fill; }
   function variant(name, a) {
     const hold = a.hold, key = JSON.stringify([name, a.pose, a.expr, a.L, a.R, a.arms, hold, a.look, a.headTurn, a.headTilt, a.scale]);
@@ -219,6 +229,8 @@ export function makeDirector(EP, CUE, TOTAL) {
     if (hold === 'bakwan') { o.R = o.R || 'phone'; o.hold = (B, h) => { P.bakwan(B, h[1][0], h[1][1] + 0.07, h[1][2] + 0.04); }; }
     if (name === 'poci') { g = K.pocong({ expr: o.expr === 'grin' || o.expr === 'smile' || o.expr === 'sleep' ? o.expr : 'grin', look: a.look }); g.userData.s0 = a.scale ?? (a.pose === 'sit' ? 0.62 : 0.78); }
     else if (name === 'gendu') { g = K.gendu(hold === 'rantang' ? { hold: (G) => { const r = P.rantang(); r.position.set(0, 0.5, 0.42); G.add(r); } } : {}); g.userData.s0 = a.scale ?? 1; }
+    else if (name in HANTU) { const e = ['smile', 'grin', 'shock', 'flat', 'sleep'].includes(o.expr) ? o.expr : 'smile';
+      g = R.X[name]({ expr: e, look: a.look, headTurn: a.headTurn, headTilt: a.headTilt, arms: a.arms === 'up' ? 'up' : undefined }); g.userData.s0 = a.scale ?? HANTU[name]; }
     else g = K.person(name, o);
     g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); g.visible = false; api.scene.add(g); R.v.set(key, g); return g;
   }

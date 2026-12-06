@@ -12,6 +12,11 @@ Semua langkah di bawah dijalankan tanpa ditunggui: ambil keputusan paling masuk 
 
 ## Dunia & pemain (jangan didesain ulang)
 - Pemain (`tools/clay/engine/cast.js`): `poci` (pocong, maskot), `kunti`, `gendu` (genderuwo), `ucil` (tuyul), `wiryo` (Pak Wiryo, ketua ronda), `ningsih` (Bu Ningsih, warung), `bimo` (pemuda).
+- Hantu tambahan (`tools/clay/engine/cast_hantu.js`, sejak 6 Des 2026): `gombel` (Mbah Gombel, wewe gombel), `banas` (Banas, banaspati), `pepet` (Pepet, babi ngepet), `yaya` (Yaya, kuyang), `jeje` (Jeje, jenglot).
+  - Hanya pose berdiri/melayang (jangan pakai `pose: 'sit'` atau mark duduk). Ekspresi: smile | grin | shock | flat | sleep. Lengan hanya Mbah Gombel: `arms: 'up'` (mengangkat tangan); selain itu menjuntai. `hold` tidak berlaku.
+  - Untuk `enter`/`exit`: Banas dan Yaya pakai `by: 'float'`, Pepet `walk` atau `run`, Mbah Gombel `walk`, Jeje `walk`/`run`.
+  - Banas dan Yaya memancarkan cahaya sendiri (bagus untuk shot `light: 'dark'` atau `lampOff`). Pepet badannya panjang: pakai `side` supaya kepalanya terlihat, jangan dari belakang.
+  - Sifat (usulan, boleh dikembangkan): Mbah Gombel galak tapi sayang anak, menyuruh anak yang main lewat magrib pulang; Banas pemalu, makin panik makin besar apinya, sering jadi lampu darurat; Pepet sok licik, selalu mengincar uang kas ronda dan selalu gagal; Yaya ramah dan kepo, kepalanya suka keliling kampung malam-malam; Jeje mengaku pusaka sakti, tukang pamer, minta "sesajen" jajanan warung.
 - Lokasi (`world_kampung.js`), titik di `marks.js`:
   - **pos** — pos ronda: duduk `pos.bale1/2/3`, `pos.back1/2` (tokoh kecil di belakang), berdiri di depan bale `pos.front1..4`, `pos.kentongan`, melayang di belakang `pos.behind`.
   - **gang** — `gang.near`, `gang.mid`, `gang.far`, `gang.dark`, `gang.end` (jalur masuk/keluar).

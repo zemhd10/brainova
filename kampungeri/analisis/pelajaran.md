@@ -15,10 +15,10 @@ Aturan baru untuk setiap naskah:
 1. **Frame pertama = ancaman.** Visual scene 1 sudah memperlihatkan hantu, bayangannya, atau benda yang "salah" (cold open). Jangan buka dengan establishing shot kampung yang kosong. Kalimat pertama VO menyebut anomali/pantangannya.
 2. **Ending loop.** Kalimat atau gambar terakhir sebelum CTA menyambung ke kalimat pembuka, supaya penonton otomatis menonton ulang (setiap putar ulang dihitung view).
 3. **Pertanyaan untuk komentar** tepat sebelum CTA baku, terkait pantangan episode itu. Contoh: "Di kampungmu, pantangan malamnya apa?" atau pilihan A/B ("Kamu ambil gorengannya, atau pulang?"). Kalimat terakhir VO tetap persis "Follow Kampung Ngeri, besok ada cerita baru." Hitung pertanyaan ini dalam batas 95–115 kata.
-4. **Gilir pemain hantu.** Jangan pakai hantu yang sama dua episode berturut-turut. Sejauh ini: ep01 ramai-ramai (kentongan), ep02 Gendu, ep03 ramai-ramai (beringin), ep04 Poci, ep05 Gendu, ep06 Ucil. Kunti belum pernah jadi tokoh utama sendirian, jadi prioritaskan untuk episode berikutnya.
+4. **Gilir pemain hantu.** Jangan pakai hantu yang sama dua episode berturut-turut. Sejauh ini: ep01 ramai-ramai (kentongan), ep02 Gendu, ep03 ramai-ramai (beringin), ep04 Poci, ep05 Gendu, ep06 Ucil. Kunti belum pernah jadi tokoh utama sendirian. Urutan prioritas debut: Kunti, lalu hantu baru (Pepet, Mbah Gombel, Banas, Yaya, Jeje), diselingi pemain lama.
 5. **Pantangan dulu, hantu belakangan.** Premis terkuat berbentuk "pantangan kampung yang dilanggar" (jangan pukul kentongan 3x, jangan tidur saat ronda, jangan foto beringin malam). Pantangan harus bisa dipahami dalam 1 kalimat.
 6. **Jangan bersaing dengan Brainova.** Kampung, ronda, warung, dan hantu klasik adalah wilayah Kampung Ngeri; Brainova memakai latar modern/perkotaan.
 
 Catatan untuk pengguna (tidak otomatis):
 - Ep tanggal 3–4 Des tidak tayang. Pastikan draft Buffer Kampung Ngeri dipublikasikan setiap hari.
-- Hantu daerah baru (wewe gombel, kuyang, banaspati) butuh desain tokoh clay baru di engine; belum bisa dipakai sampai tokohnya dibuat.
+- (6 Des) Hantu baru sudah bisa dipakai: Mbah Gombel (wewe gombel), Banas (banaspati), Pepet (babi ngepet), Yaya (kuyang), Jeje (jenglot). Lihat PRODUKSI.md. Perkenalkan satu per satu: tiap hantu baru dapat episode debut sendiri sebagai tokoh utama, dengan pantangan yang terkait folklornya.
