@@ -142,9 +142,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video"); ap.add_argument("words"); ap.add_argument("output")
     ap.add_argument("--font", default="Luckiest Guy")
-    ap.add_argument("--fontsdir", default=os.path.expanduser("~/.fonts"))
+    # Font ikut repo (tools/fonts/) supaya caption Brainova & Kampung Ngeri selalu sama persis.
+    ap.add_argument("--fontsdir", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts"))
     ap.add_argument("--crf", default="18")
+    ap.add_argument("--allow-fallback", action="store_true",
+                    help="izinkan lanjut walau file font tidak ditemukan (JANGAN dipakai untuk produksi)")
     a = ap.parse_args()
+
+    # Wajib: file font harus ada. Tanpa ini libass diam-diam memakai font cadangan yang tipis
+    # (kejadian di Kampung Ngeri ep02–ep07).
+    key = a.font.lower().replace(" ", "")
+    found = os.path.isdir(a.fontsdir) and any(
+        f.lower().replace(" ", "").replace("-", "").startswith(key) and f.lower().endswith((".ttf", ".otf"))
+        for f in os.listdir(a.fontsdir))
+    if not found and not a.allow_fallback:
+        sys.exit(f"ERROR: font '{a.font}' tidak ditemukan di {a.fontsdir}. "
+                 f"Caption harus memakai font gaya Brainova; jangan lanjut dengan font cadangan.")
 
     words = json.load(open(a.words))
     if isinstance(words, dict):
