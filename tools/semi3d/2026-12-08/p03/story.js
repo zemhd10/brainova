@@ -11,7 +11,7 @@ const iqbal = (f, x, z, ps = {}, o = {}) => ch('iqbal', f, x, 0, z, { expr: 'neu
 const ratih = (f, x, z, ps = {}, o = {}) => ch('ratih', f, x, 0, z, { expr: 'neutral', ...ps }, { s: 0.73, seed: 7, ...o });
 const talk = (f, spans) => spans.some(([a, b]) => f > a && f < b);
 // timer 35:00 at f686 -> 05:00 at f1547, minutes only
-const timerAt = (f) => { const m = f < 686 ? 35 : f >= 1547 ? 5 : Math.round(lerp(35, 5, (f - 686) / (1547 - 686))); return String(m).padStart(2, '0') + ':00'; };
+const timerAt = (f) => { const m = f < 745 ? 35 : f >= 1547 ? 5 : Math.round(lerp(35, 5, (f - 686) / (1547 - 686))); return String(m).padStart(2, '0') + ':00'; };
 const Wf = (f, x = {}) => ({ timer: timerAt(f), spin: 1, drumClothes: 1, ...x });
 const shots = [
   // 1 hook: Mbak Ratih looks at me like a stranger, machine 4 spinning behind her
