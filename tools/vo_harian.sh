@@ -4,6 +4,21 @@
 # Pemakaian: bash tools/vo_harian.sh [YYYY-MM-DD]   (default: tanggal tayang besok, WIB)
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# Mode khusus: `bash tools/vo_harian.sh --hanya educatips` -> hanya VO Educatips, tanpa menunggu naskah Brainova.
+vo_educatips() {
+  if ls educatips/naskah/ep[0-9][0-9]-*.md >/dev/null 2>&1; then
+    set +e
+    VO_POLA='^ep\d{2}-' python3 tools/vo_gemini.py educatips/naskah educatips/vo
+    echo "Educatips VO selesai dengan kode $?"
+    echo "$(TZ=Asia/Jakarta date '+%F %H:%M') WIB" >> educatips/vo/status.txt
+    git add educatips/vo 2>/dev/null || true
+    set -e
+  fi
+}
+if [ "${1:-}" = "--hanya" ] && [ "${2:-}" = "educatips" ]; then
+  git pull -q --ff-only origin main || true
+  vo_educatips; exit 0
+fi
 TANGGAL="${1:-$(TZ=Asia/Jakarta date -d tomorrow +%F)}"
 NASKAH="naskah/$TANGGAL"
 OUT="vo/$TANGGAL"
@@ -32,4 +47,6 @@ if ls kampungeri/naskah/ep[0-9][0-9]-*.md >/dev/null 2>&1; then
   git add kampungeri/vo 2>/dev/null || true   # ikut ter-commit bersama vo/[tanggal]/ oleh tugas VO harian
   set -e
 fi
+# ---- Educatips: antrean episode (educatips/naskah/epNN-*.md) -> educatips/vo/epNN-*.wav (suara Sadaltager, EN) ----
+vo_educatips
 exit $HASIL

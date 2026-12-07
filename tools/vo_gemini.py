@@ -30,6 +30,14 @@ PROFIL = {
         "gaya": "pria dewasa, suara hangat dan sedikit berbisik seperti mendongeng horor di pos ronda, "
                 "tegang di bagian seram lalu jenaka di bagian lucu, tempo sedang dan mengalir (jangan lambat)",
     },
+    "educatips": {  # Educatips: channel edukasi berbahasa Inggris (penonton luar negeri)
+        "suara": "Sadaltager",
+        "cadangan": "Iapetus",
+        "gaya": "adult male documentary narrator, calm and curious, warm but authoritative, clear American English, "
+                "slight emphasis on numbers, short pause before each surprising fact",
+        "kps": 2.6,
+        "tempo": "Read in English at a natural Shorts narration pace, about 2.6 words per second; keep pauses short. ",
+    },
     "cerita": {  # cerita & series
         "suara": "Algieba",
         "gaya": "pria dewasa, tenang, lembut, seperti sedang bercerita, sedikit misterius, "
@@ -63,7 +71,7 @@ def bersihkan(teks):
 
 
 def jenis_vo(md):
-    m = re.search(r"Jenis VO:\s*(fakta|cerita|horor)", md, re.I)
+    m = re.search(r"Jenis VO:\s*(fakta|cerita|horor|educatips)", md, re.I)
     if m:
         return m.group(1).lower()
     fmt = re.search(r"Format:\s*([^|\n]+)", md)
@@ -168,21 +176,22 @@ def main():
         prof = PROFIL[jenis]
         arahan = bersihkan(bagian(md, "Arahan suara")).replace("\n", " ")
         gaya = prof["gaya"] + (f". Arahan: {arahan}" if arahan else "")
-        target = min(MAKS_DETIK, max(len(teks.split()) / KATA_PER_DETIK, 20))
+        tempo = prof.get("tempo", TEMPO_INSTRUKSI)
+        target = min(MAKS_DETIK, max(len(teks.split()) / prof.get("kps", KATA_PER_DETIK), 20))
         try:
             try:
-                audio, model = buat_vo(teks, prof["suara"], TEMPO_INSTRUKSI + gaya)
+                audio, model = buat_vo(teks, prof["suara"], tempo + gaya)
             except RuntimeError:
                 if not prof.get("cadangan"):
                     raise
                 print(f"[cadangan] {p.name}: suara {prof['suara']} gagal, pakai {prof['cadangan']}")
                 prof = {**prof, "suara": prof["cadangan"]}
-                audio, model = buat_vo(teks, prof["suara"], TEMPO_INSTRUKSI + gaya)
+                audio, model = buat_vo(teks, prof["suara"], tempo + gaya)
             dur = durasi(audio)
             if dur > target * MAKS_PERCEPAT:        # terlalu lambat: buat ulang sekali, lebih cepat
                 print(f"[ulang] {p.name}: {dur:.0f} dtk, target {target:.0f} dtk")
                 audio2, model2 = buat_vo(teks, prof["suara"],
-                                         "Tempo agak cepat dan padat, tanpa jeda panjang. " + TEMPO_INSTRUKSI + gaya)
+                                         ("Slightly brisk, compact delivery, no long pauses. " if jenis == "educatips" else "Tempo agak cepat dan padat, tanpa jeda panjang. ") + tempo + gaya)
                 if durasi(audio2) < dur:
                     audio, model, dur = audio2, model2, durasi(audio2)
         except RuntimeError as e:
