@@ -59,6 +59,13 @@ export const CAST = {
   pen1:  { skin: '#e2b48c', hair: 'short', hairCol: '#2a1d18', top: 'hoodie', col: '#5a6a8a', pads: '#8a9ab8', pants: '#3a3e48', shoes: '#f2f2f2' },
   pen2:  { skin: '#d9ab86', hair: 'kerudung', hairCol: '#4a7a6a', top: 'long', col: '#c8d8d0', pads: '#e8f0ec', pants: '#3a3e48', shoes: '#4a3424' },
   pen3:  { skin: '#b98258', hair: 'hat', hairCol: '#6a6a72', top: 'jacket', col: '#7a4a3a', inner: '#e8e2d4', pads: '#9a6a5a', pants: '#4a4a52', shoes: '#2a2a2a', mous: '#2a2020' },
+  // series "Antrean Nol" (8 Des 2026) — LOCKED for part 1-2
+  yoga:  { skin: '#e2b48c', hair: 'curly', hairCol: '#1e1816', top: 'hoodie', col: '#4a4e58', pads: '#6a6e78', pants: '#1e1f26', shoes: '#2f86d8', sole: '#1e5aa8' },
+  mamay: { skin: '#e8bf9a', hair: 'bun', hairCol: '#8a8480', top: 'dress', col: '#6b3f8a', pads: '#9a72b8', pants: '#6b3f8a', shoes: '#5a3a2a', batik: '#e8c86a' },
+  rukmini:{ skin: '#d9ab86', hair: 'bun', hairCol: '#2a1d18', top: 'jacket', col: '#24305a', inner: '#f6f7f9', pads: '#3a4878', pants: '#eef0f3', shoes: '#f4f4f4', sole: '#c8c8d0', nametag: 'RUKMINI' },
+  // series "Mesin Nomor Empat" (8 Des 2026) — LOCKED for part 1-2
+  iqbal: { skin: '#e8bf9a', hair: 'short', hairCol: '#1a1414', top: 'tee', col: '#f6f6f2', pads: '#ffffff', pants: '#4a6fa8', shorts: true, shoes: '#22222a', sole: '#555555' },
+  ratih: { skin: '#f3d2b4', hair: 'ponytail', hairCol: '#1a1414', top: 'stripe', col: '#f4f1ea', col2: '#2d5fa8', pads: '#dfe7f5', pants: '#1e1e24', shoes: '#6a4a32', glasses: true, strap: '#7a4a28' },
   // The Buzzer (7 Des 2026)
   pendengar: { skin: '#e2b48c', hair: 'short', hairCol: '#2a1d18', top: 'hoodie', col: '#2f6a6a', pads: '#5a9a9a', pants: '#3a3e48', shoes: '#f2f2f2', phones: true },
   watkins:{ skin: '#f1d2b8', hair: 'short', hairCol: '#d8d8d8', top: 'labcoat', col: '#f6f7f9', inner: '#6a8a5a', pads: '#ffffff', pants: '#4a4a52', shoes: '#2e2e36', glasses: true, mous: '#d0d0d0' },
