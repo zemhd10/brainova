@@ -1,7 +1,7 @@
 # Produksi harian Kampung Ngeri (clay) — panduan agent
 
 Channel YouTube **Kampung Ngeri** — logo/banner bertuliskan "KAMPUNGERI" (biarkan, jangan diubah), tapi di VO, judul, dan deskripsi selalu ditulis dan diucapkan "Kampung Ngeri". (Buffer channelId `6b0c2db68541f09ecbe4654b`, organisasi "My organization" `6b04463c1dab9ea78526528c`).
-Tayang **1 episode per hari**, tiap episode berdiri sendiri. Gaya: animasi **clay** (engine `tools/clay/`), VO Gemini TTS suara **Enceladus**.
+Tayang **1 episode per hari**, tiap episode berdiri sendiri. **Video diproduksi H-1:** episode yang dibuat hari ini tayang BESOK (sejak 7 Des 2026: ep08 dibuat 7 Des untuk tayang 8 Des, ep09 dibuat 8 Des untuk 9 Des, dst.). Gaya: animasi **clay** (engine `tools/clay/`), VO Gemini TTS suara **Enceladus**.
 Semua langkah di bawah dijalankan tanpa ditunggui: ambil keputusan paling masuk akal, catat di laporan, jangan berhenti untuk bertanya.
 
 ## Antrean
@@ -84,8 +84,10 @@ export const EP = { title: 'Kentongan Tiga Kali', shots: [
 - Tanpa guncangan kamera; gerak pelan. Variasikan ukuran shot (wide → cu → two → insert → reaksi). Satu shot per kalimat VO kira-kira.
 - Hook visual di frame 0. Shot terakhir: semua tokoh hadir/menoleh ke kamera saat CTA.
 - Tulisan papan (POS RONDA, WARUNG BU NINGSIH, papan aturan) harus utuh atau tidak terlihat sama sekali.
-- Caption: `caption_brainova.py` (karaoke kuning). Penutup VO baku: "Follow Kampung Ngeri, besok ada cerita baru."
+- Caption: **gaya Brainova persis** — `python3 $R/tools/caption_brainova.py` (v2 anti-kedip, karaoke kuning #FFE81A, font **Luckiest Guy** putih outline hitam tebal, 2–3 kata, KAPITAL, ±78% tinggi layar). Font ikut repo di `tools/fonts/`; skrip berhenti dengan ERROR kalau font tidak ketemu — jangan pakai `--allow-fallback`, jangan ganti font. (ep02–ep07 sempat tampil dengan font cadangan tipis karena font tidak terpasang.)
+- Setelah caption: ambil 3 frame dari video jadi dan 1 frame dari video Brainova terbaru di `videos/`, gabung jadi satu sheet, dan pastikan tampilan caption sama (font tebal, outline tebal, ukuran & posisi sama). Simpan `work/words.json` ke `kampungeri/produksi/epNN/`.
+- Penutup VO baku: "Follow Kampung Ngeri, besok ada cerita baru."
 
 ## Buffer (draft saja)
 YouTube "Kampung Ngeri": `metadata.youtube` = { type: short, title (dari Metadata final), categoryId: "1", madeForKids: false, isAiGenerated: true },
-text = deskripsi. Video lewat link raw GitHub dengan commit SHA. `saveToDraft: true` — jangan publish/jadwalkan.
+text = deskripsi. Video lewat link raw GitHub dengan commit SHA. `saveToDraft: true` — jangan publish/jadwalkan. Draft ini untuk tayang **besok**; pengguna yang mempublikasikannya.

@@ -1,5 +1,5 @@
 # Petak Umpet Waktu Magrib
-Channel: Kampung Ngeri | Format: Cerita (episode lepas, horor-komedi) | Jenis VO: horor | Perkiraan durasi: 56 detik | Jumlah kata: 107
+Channel: Kampung Ngeri | Format: Cerita (episode lepas, horor-komedi) | Jenis VO: horor | Perkiraan durasi: 56 detik | Jumlah kata: 108
 
 ## Naskah VO (utuh)
 Di kampung ini, ada pantangan untuk anak-anak: jangan main petak umpet waktu magrib. Bimo merasa sudah besar. Jadi waktu azan magrib terdengar, dia malah sembunyi di balik beringin, menunggu Ucil selesai berhitung. Satu. Dua. Tiga. Lalu hitungan Ucil berhenti. Yang terdengar justru suara nenek-nenek, tepat di belakang telinganya. "Sudah magrib. Kok belum pulang?" Mbah Gombel. Bimo pasrah menunggu disembunyikan. Ternyata dia malah dituntun pulang, diomeli sepanjang gang. "Tugas sekolahnya sudah dikerjakan belum?" Bagi Mbah Gombel, umur dua puluh tiga itu masih bayi. Sejak malam itu, setiap azan magrib, pintu rumah Bimo diketuk. Absen. Di kampungmu, dulu dilarang main apa waktu magrib? Follow Kampung Ngeri, besok ada cerita baru.
