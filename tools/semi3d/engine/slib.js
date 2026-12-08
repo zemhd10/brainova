@@ -50,7 +50,7 @@ export function ch(name, f, x, y, z, ps = {}, o = {}) {
   if (P.talk) { P.mouth = q(Math.max(0, 0.45 + 0.55 * Math.sin(f * 0.95 + seed) * Math.sin(f * 0.37)), 1); }
   if (P.step !== undefined && P.step !== null) P.step = q(P.step, 2);
   const bobY = (ps.step == null ? id.bob : 0);
-  const key = name + '|' + JSON.stringify([P.expr, P.L, P.R, P.look, P.blink, P.headTilt, P.tilt, P.mouth, P.step, P.phone, P.sweat, P.phoneGlow, P.propL ? P.propL.name : 0, P.propR ? P.propR.name : 0, P.sit]);
+  const key = name + '|' + JSON.stringify([P.expr, P.L, P.R, P.look, P.blink, P.headTilt, P.tilt, P.mouth, P.step, P.phone, P.sweat, P.phoneGlow, P.propL ? P.propL.name : 0, P.propR ? P.propR.name : 0, P.sit, P.back]);
   const sp = o.spec || CAST[name];
   return { key, draw: (g) => drawChar(g, sp, P), x, y: y + bobY * (o.s || 0.75) * 2.25, z, s: o.s || 0.75, flip: o.flip, tint: o.tint, alpha: o.alpha, blobOn: o.blob !== false, ground: y, shadow: o.shadow, fog: o.fog };
 }

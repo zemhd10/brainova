@@ -1,0 +1,4 @@
+p*/*
+!p*/story.js
+!p*/audio.py
+*.log
