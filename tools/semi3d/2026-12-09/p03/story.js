@@ -16,10 +16,10 @@ const st = (key, x, z, s, ph, spores = 0, chew = 0, flip = true) => card('st' + 
 const TAILS = [[0, -0.4, 0.0], [1, 0.7, 0.25], [2, -1.5, 0.5]];
 const tailsAt = (f) => TAILS.map(([i, z, d]) => { const k = M.smooth(ramp(f, 1107 + i * 12, 1185 + i * 10)); const x = lerp(MX + 5.5, MX + 1.0 + d, k); const moving = k > 0.01 && k < 0.99;
   return st(i, x, z, 0.4, moving ? (f / 22) % 1 : 0); });
-const W0 = { rain: 1 };
+const W0 = { rain: 1 }, NEAR = { rain: 1, rainBand: [0.15, 0.85] };
 const shots = [
   // 1 hook: Bima sniffs the rain; the aroma carries little bacteria
-  { f0: 0, lift: 0.14, light: 'hujan', dof: { cinf: 7 }, world: () => ({ ...W0 }),
+  { f0: 0, lift: 0.14, light: 'hujan', dof: { cinf: 7 }, world: () => ({ ...NEAR }),
     cam: [{ u: 0, pos: [1.2, 1.5, 2.6], look: [0, 1.38, -0.6], fov: 36 }, { u: 1, pos: [1.05, 1.5, 2.3], look: [0, 1.38, -0.6], fov: 35 }],
     actors: (lf, f) => [bima(f, { blink: sniff(f, 0, 60) ?? (f < 75 ? undefined : 0), expr: f < 66 ? 'smile' : 'shock', look: [0.3, 0] })],
     hud: (lf, f) => [swirl(f), hudText(f, 'BUKAN\nBAU AIR', 66, 105, 0.74, { size: 130 })] },
@@ -45,12 +45,12 @@ const shots = [
   { f0: 620, light: 'macro', dof: { cinf: 3 }, world: (lf, f) => ({ aroma: 0.3, drop: { y: f < 652 ? 3.3 - 2.8 * Math.pow(ramp(f, 622, 652), 2) : 0, splash: M.easeOut(ramp(f, 652, 700)), bub: M.smooth(ramp(f, 672, 742)) } }),
     cam: [{ u: 0, pos: [MX + 3.0, 1.5, 5.6], look: [MX, 1.0, 1.5], fov: 46 }, { u: 1, pos: [MX + 2.8, 1.6, 5.2], look: [MX, 1.3, 1.5], fov: 45 }] },
   // 7 CU Bima's nose: 100 parts per trillion
-  { f0: 742, lift: 0.2, light: 'hujan', dof: { cinf: 10 }, world: () => ({ rain: 0.7 }),
+  { f0: 742, lift: 0.2, light: 'hujan', dof: { cinf: 10 }, world: () => ({ rain: 0 }),
     cam: [{ u: 0, pos: [0.85, 1.48, 1.3], look: [0, 1.45, -0.6], fov: 30 }, { u: 1, pos: [0.8, 1.48, 1.15], look: [0, 1.46, -0.6], fov: 29 }],
     actors: (lf, f) => [bima(f, { expr: f < 845 ? 'smile' : 'shock', blink: sniff(f, 752, 800), look: [0.2, 0] })],
     hud: (lf, f) => [swirl(f, 0.4, 0.45, 0.42), hudCard(f, 'ratio', (g, dw) => ratio(g, dw), 848, 925, 0, -0.2, 0.55, 1.0)] },
   // 8 "But that smell isn't for us."
-  { f0: 925, light: 'hujan', dof: { cinf: 5 }, world: () => ({ rain: 0.7 }),
+  { f0: 925, light: 'hujan', dof: { cinf: 5 }, world: () => ({ ...NEAR, rain: 0.7 }),
     cam: [{ u: 0, pos: [1.7, 1.5, 3.4], look: [0, 1.15, -0.6], fov: 38 }, { u: 1, pos: [1.55, 1.48, 3.2], look: [0, 1.15, -0.6], fov: 37 }],
     actors: (lf, f) => [bima(f, { expr: 'skeptic', look: [0.4, 0], L: f > 940 ? 'shrug' : 'hang', R: f > 940 ? 'shrug' : 'hang' })],
     hud: (lf, f) => [hudText(f, 'BUKAN\nUNTUK KITA', 955, 1010, 0.74, { size: 120 })] },
@@ -70,7 +70,7 @@ const shots = [
     actors: (lf, f) => [ch('attar', f, KX + 1.3, 0, 2.0, { expr: 'smile', look: [-0.5, 0.2], R: f > 1395 ? 'hold' : 'hang', propR: f > 1395 ? bottleHand : null }, { s: 0.74, seed: 8 })],
     hud: (lf, f) => [hudText(f, 'KANNAUJ, INDIA', 1318, 1395, 0.72, { size: 105, col: '#ffffff' }), hudCard(f, 'btl', (g, dw) => bottle(g, dw), 1400, 1438, 0, 0.42, 0.6, 0.8)] },
   // 12 question: would you wear bacteria perfume?
-  { f0: 1438, lift: 0.12, light: 'hujan', dof: { cinf: 6 }, world: () => ({ rain: 0.8 }),
+  { f0: 1438, lift: 0.12, light: 'hujan', dof: { cinf: 6 }, world: () => ({ ...NEAR, rain: 0.8 }),
     cam: [{ u: 0, pos: [1.1, 1.5, 2.7], look: [0, 1.32, -0.6], fov: 36 }, { u: 1, pos: [1.0, 1.5, 2.45], look: [0, 1.32, -0.6], fov: 35 }],
     actors: (lf, f) => [bima(f, { expr: 'skeptic', look: [0.3, -0.2], R: 'hold', propR: bottleHand })],
     hud: (lf, f) => [hudText(f, 'MAU ATAU\nTIDAK?', 1446, 1535, 0.72, { size: 125 })] },

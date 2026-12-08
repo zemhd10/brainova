@@ -29,8 +29,8 @@ export function buildWorld(api) {
   for (let i = 0; i < 6; i++) add(new THREE.BoxGeometry(5, 4 + R() * 3, 5), toon({ color: '#c8b8a0' }), -15 + i * 6, 2.5, 20, W, { cast: false });
   // rain streaks (instanced, no ink)
   const NR = 700, rainM = new THREE.MeshBasicMaterial({ color: '#eef6ff', transparent: true, opacity: 0.75, depthWrite: false });
-  const rain = new THREE.InstancedMesh(new THREE.BoxGeometry(0.014, 0.4, 0.014), rainM, NR); rain.userData.ndSkip = true; rain.castShadow = false; rain.frustumCulled = false; scene.add(rain);
-  const rp = []; for (let i = 0; i < NR; i++) rp.push([(R() - 0.5) * 11, R() * 8, 0.15 + R() * 1.35, R()]);
+  const rain = new THREE.InstancedMesh(new THREE.BoxGeometry(0.009, 0.4, 0.009), rainM, NR); rain.userData.ndSkip = true; rain.castShadow = false; rain.frustumCulled = false; scene.add(rain);
+  const rp = []; for (let i = 0; i < NR; i++) { const u = R(); rp.push([(R() - 0.5) * 11, R() * 8, 0.15 + u * 1.35, R(), u]); };
   const dm = new THREE.Object3D();
   // ---------- MAKRO TANAH (x=60) ----------
   const mac = new THREE.Group(); mac.position.set(...MAC); W.add(mac);
@@ -50,7 +50,7 @@ export function buildWorld(api) {
   // aroma particles (rising, purple-pink)
   const NA = 60, aroM = new THREE.MeshBasicMaterial({ color: '#d8a8ff', transparent: true, opacity: 0.7, depthWrite: false });
   const aro = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 8, 6), aroM, NA); aro.userData.ndSkip = true; aro.castShadow = false; aro.frustumCulled = false; scene.add(aro);
-  const ap = []; for (let i = 0; i < NA; i++) ap.push([MAC[0] - 2.5 + R() * 5, R(), -3 + R() * 5.5, R()]);
+  const ap = []; for (let i = 0; i < NA; i++) ap.push([MAC[0] - 2.5 + R() * 5, R(), -3 + R() * 3.4, R()]);
   // big raindrop + splash + bubbles
   const waterM = toon({ color: '#9ad8ff', transparent: true, opacity: 0.75 });
   const drop = add(new THREE.SphereGeometry(0.55, 20, 16), waterM, DROP[0], 5, DROP[2], W, { cast: false }); drop.scale.y = 1.15;
@@ -98,7 +98,7 @@ export function buildWorld(api) {
       // rain
       const rn = S.rain ?? 0; rain.visible = rn > 0.01; rainM.opacity = 0.75 * rn;
       if (rain.visible) { const cx = S.rainAt ? S.rainAt[0] : 0, cz = S.rainAt ? S.rainAt[1] : 0;
-        for (let i = 0; i < NR; i++) { const p = rp[i]; let y = (p[1] - t * (7 + p[3] * 2)) % 8; if (y < 0) y += 8; dm.position.set(cx + p[0], y, cz + p[2]); dm.rotation.set(0, 0, 0.05); dm.updateMatrix(); rain.setMatrixAt(i, dm.matrix); }
+        for (let i = 0; i < NR; i++) { const p = rp[i]; let y = (p[1] - t * (7 + p[3] * 2)) % 8; if (y < 0) y += 8; const zz = S.rainBand ? S.rainBand[0] + p[4] * (S.rainBand[1] - S.rainBand[0]) : p[2]; dm.position.set(cx + p[0], y, cz + zz); dm.rotation.set(0, 0, 0.05); dm.updateMatrix(); rain.setMatrixAt(i, dm.matrix); }
         rain.instanceMatrix.needsUpdate = true; }
       // aroma
       const ar = S.aroma ?? 0; aro.visible = ar > 0.01; aroM.opacity = 0.7 * ar;

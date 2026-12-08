@@ -52,7 +52,7 @@ const shots = [
     hud: (lf, f) => [hudCard(f, 'gl' + q(M.smooth(ramp(f, 424, 485)) * 0.7, 1), (g, dw) => glare(g, dw), 424, 0, 0.12, 0.1, 1.1, 0.6, { noPop: true })].map((h) => h && { ...h, alpha: q(M.smooth(ramp(f, 424, 485)) * 0.7, 1) }) },
   // 7 side wide: the black car overtakes and runs the red
   { f0: 485, light: 'kemT', dof: { cinf: 0 }, world: (lf, f) => ({ ...W0, car: carAt(f) }),
-    cam: [{ u: 0, pos: [6.2, 2.4, 25], look: [-0.2, 0.9, 18.5], fov: 46 }, { u: 1, pos: [5.6, 2.7, 8.0], look: [-0.6, 0.9, 0.8], fov: 46 }],
+    cam: [{ u: 0, pos: [4.4, 2.4, 25], look: [-0.4, 0.9, 18.5], fov: 48 }, { u: 1, pos: [4.3, 2.7, 8.0], look: [-0.8, 0.9, 0.8], fov: 48 }],
     actors: (lf, f) => [farel(f, { expr: 'shock', look: [-0.6, 0] }), ozi(f), ...ghosts(f)] },
   // 8 in the middle of the junction its lights die... the car is gone
   { f0: 590, light: 'kemT', dof: { cinf: 0 }, world: (lf, f) => ({ ...W0, car: carAt(f) }),
