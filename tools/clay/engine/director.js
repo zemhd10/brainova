@@ -100,8 +100,11 @@ export function makeDirector(EP, CUE, TOTAL) {
       if (act.type === 'jump' && f >= at(act.at) && f < at(act.at) + 14) y0 += 0.18 * Math.sin((f - at(act.at)) / 14 * PI);
       if (act.type === 'lean' && f >= at(act.at)) lean = Math.max(lean, (act.deg || 20) * PI / 180 * M.smooth(clamp((f - at(act.at)) / (act.dur || 24))));   // sustained forward bow
     }
-    const H = headOf(name, a), fw = H.fwd || 0, [hx, hz] = fdir(ry);
-    return { name, p: [p[0], p[1] + y0, p[2]], ry, sq, tilt, lean, head: [p[0] + hx * fw, p[1] + y0 + H.y, p[2] + hz * fw], r: H.r, a };
+    // grow: { at, to, dur } — skala tokoh berubah halus di tengah shot (mis. api Banas membesar); to = skala akhir
+    let gk = 1; if (a.grow) { const base = a.scale ?? HANTU[name] ?? (name === 'poci' ? 0.78 : 1), g0 = at(a.grow.at ?? s.f0);
+      gk = lerp(1, a.grow.to / base, M.smooth(clamp((f - g0) / (a.grow.dur ?? 20)))); }
+    const H = headOf(name, gk !== 1 ? { ...a, scale: (a.scale ?? HANTU[name] ?? (name === 'poci' ? 0.78 : 1)) * gk } : a), fw = H.fwd || 0, [hx, hz] = fdir(ry);
+    return { name, p: [p[0], p[1] + y0, p[2]], ry, sq, tilt, lean, gk, head: [p[0] + hx * fw, p[1] + y0 + H.y, p[2] + hz * fw], r: H.r, a };
   }
   const castAt = (s, f) => Object.entries(s.castFull).map(([n, a]) => actorAt(n, a, s, f));
 
@@ -218,7 +221,7 @@ export function makeDirector(EP, CUE, TOTAL) {
   function init(api) { const K = makeCast(api), P = makeProps(api, K); R = { api, K, X: makeHantu(api), P, v: new Map(), props: new Map() };
     const fill = new api.THREE.PointLight('#ffe6c8', 1.6, 5, 1.2); api.scene.add(fill); R.fill = fill; }
   function variant(name, a) {
-    const hold = a.hold, key = JSON.stringify([name, a.pose, a.expr, a.L, a.R, a.arms, hold, a.look, a.headTurn, a.headTilt, a.scale]);
+    const hold = a.hold, key = JSON.stringify([name, a.pose, a.expr, a.L, a.R, a.arms, hold, a.look, a.headTurn, a.headTilt, a.scale, a.glow]);
     if (R.v.has(key)) return R.v.get(key);
     const { K, P, api } = R; let g; const o = { pose: a.pose, expr: a.expr || 'smile', L: a.L, R: a.R, arms: a.arms, look: a.look, headTurn: a.headTurn, headTilt: a.headTilt };
     if (hold === 'book') { o.arms = 'book'; o.hold = (B, h) => { const b = P.bookClosed(); b.position.set(0, h[0][1] + 0.03, h[0][2] + 0.02); b.rotation.x = -0.25; B.add(b); }; }
@@ -232,7 +235,9 @@ export function makeDirector(EP, CUE, TOTAL) {
     else if (name in HANTU) { const e = ['smile', 'grin', 'shock', 'flat', 'sleep'].includes(o.expr) ? o.expr : 'smile';
       g = R.X[name]({ expr: e, look: a.look, headTurn: a.headTurn, headTilt: a.headTilt, arms: a.arms === 'up' ? 'up' : undefined }); g.userData.s0 = a.scale ?? HANTU[name]; }
     else g = K.person(name, o);
-    g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); g.visible = false; api.scene.add(g); R.v.set(key, g); return g;
+    g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; }
+      if (m.isLight) { if (a.glow) { m.intensity = a.glow[0]; m.distance = a.glow[1] ?? m.distance; } m.userData.i0 = m.intensity; } });   // glow: [intensitas, jangkauan] cahaya tokoh (Banas/Yaya)
+    g.visible = false; api.scene.add(g); R.v.set(key, g); return g;
   }
   function propObj(p) { const key = JSON.stringify([p.id, p.lines, p.names, p.n, p.title, p.sub, p.post]); if (R.props.has(key)) return R.props.get(key); const { P, api } = R; let g;
     switch (p.type || p.id) {
@@ -247,7 +252,8 @@ export function makeDirector(EP, CUE, TOTAL) {
     const s = shotIdx(f), c = camOf(s, f); R.fill.position.set(c.pos[0], c.pos[1] + 0.35, c.pos[2]);
     for (const A of castAt(s, f)) { if (c.hide === A.name) continue; const g = variant(A.name, A.a);
       g.visible = true; g.position.set(...A.p); g.rotation.set(0, A.ry, 0); g.rotateX(A.lean); g.rotateZ(A.tilt);
-      const s0 = g.userData.s0 || 1; g.scale.set(s0, s0 * A.sq, s0); }
+      const s0 = (g.userData.s0 || 1) * (A.gk || 1); g.scale.set(s0, s0 * A.sq, s0);
+      g.traverse((m) => { if (m.isLight && m.userData.i0 !== undefined) m.intensity = m.userData.i0 * Math.pow(A.gk || 1, 1.5); }); }
     for (const p of s.props || []) { const g = propObj(p); g.visible = true; g.position.set(...pos3(p.at)); g.rotation.set(0, p.ry ?? 0, 0);
       if (p.fall) { const t = M.easeIn(clamp((f - at(p.fall.at)) / 14)); const a2 = pos3(p.fall.from); g.position.set(lerp(a2[0], g.position.x, t), lerp(a2[1], g.position.y, t), lerp(a2[2], g.position.z, t)); g.rotation.x = t * 1.2; } }
   }
