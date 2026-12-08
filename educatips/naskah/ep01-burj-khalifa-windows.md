@@ -1,6 +1,6 @@
 # EP01 — The World's Tallest Building Is Never Fully Clean
 
-Channel: Educatips | Format: Behind the scenes (episode lepas) | Jenis VO: educatips | Perkiraan durasi: ±45 detik | Jumlah kata: 82
+Channel: Educatips | Format: Behind the scenes (episode lepas) | Jenis VO: educatips | Perkiraan durasi: ±45 detik | Jumlah kata: 97
 
 ## Naskah VO (utuh)
 

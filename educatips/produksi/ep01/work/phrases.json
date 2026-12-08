@@ -1,0 +1,171 @@
+{
+ "duration": 35.93,
+ "frames30": 1078,
+ "source": "silence-align (cost 0.68)",
+ "segments": [
+  [
+   0.0,
+   3.55287
+  ],
+  [
+   3.93096,
+   5.68946
+  ],
+  [
+   6.09621,
+   9.43854
+  ],
+  [
+   9.72637,
+   13.0047
+  ],
+  [
+   13.2741,
+   14.8795
+  ],
+  [
+   15.2321,
+   15.9294
+  ],
+  [
+   16.142,
+   18.668
+  ],
+  [
+   18.8206,
+   20.6432
+  ],
+  [
+   21.1066,
+   21.6565
+  ],
+  [
+   21.881,
+   22.8394
+  ],
+  [
+   23.0287,
+   24.3548
+  ],
+  [
+   25.0854,
+   25.773
+  ],
+  [
+   25.9195,
+   27.0857
+  ],
+  [
+   27.4887,
+   28.6264
+  ],
+  [
+   29.0883,
+   30.3088
+  ],
+  [
+   30.6761,
+   31.5502
+  ],
+  [
+   32.0375,
+   33.0039
+  ],
+  [
+   33.6461,
+   35.93
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "This building has 24,348 windows...",
+   "s": 0.0,
+   "e": 3.553
+  },
+  {
+   "text": "and cleaning them never really stops.",
+   "s": 3.931,
+   "e": 5.689
+  },
+  {
+   "text": "The Burj Khalifa rises 828 metres over Dubai.",
+   "s": 6.096,
+   "e": 9.439
+  },
+  {
+   "text": "Its glass covers about 120,000 square metres,",
+   "s": 9.726,
+   "e": 13.005
+  },
+  {
+   "text": "roughly seventeen football pitches.",
+   "s": 13.274,
+   "e": 14.88
+  },
+  {
+   "text": "To wash it,",
+   "s": 15.232,
+   "e": 15.929
+  },
+  {
+   "text": "twelve machines, each weighing 13 tonnes,",
+   "s": 16.142,
+   "e": 18.668
+  },
+  {
+   "text": "glide along tracks built into the tower.",
+   "s": 18.821,
+   "e": 20.643
+  },
+  {
+   "text": "Inside them:",
+   "s": 21.107,
+   "e": 21.657
+  },
+  {
+   "text": "thirty-six workers...",
+   "s": 21.881,
+   "e": 22.839
+  },
+  {
+   "text": "with squeegees and soapy water.",
+   "s": 23.029,
+   "e": 24.355
+  },
+  {
+   "text": "Top to bottom,",
+   "s": 25.085,
+   "e": 25.773
+  },
+  {
+   "text": "it takes them about three months.",
+   "s": 25.919,
+   "e": 27.086
+  },
+  {
+   "text": "And when they finally reach the ground?",
+   "s": 27.489,
+   "e": 28.626
+  },
+  {
+   "text": "They go straight back to the top,",
+   "s": 29.088,
+   "e": 30.309
+  },
+  {
+   "text": "and start all over again.",
+   "s": 30.676,
+   "e": 31.55
+  },
+  {
+   "text": "Four times a year.",
+   "s": 32.038,
+   "e": 33.004
+  },
+  {
+   "text": "Follow Educatips for the facts behind the world.",
+   "s": 33.646,
+   "e": 35.93
+  }
+ ]
+}

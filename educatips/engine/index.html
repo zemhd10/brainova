@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Mont;src:url('/engine/Montserrat.ttf');font-weight:100 900;}
+html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:#000;font-family:Mont,sans-serif;}
+#c{position:absolute;inset:0;width:720px;height:1280px;}
+#ov{position:absolute;inset:0;pointer-events:none;}
+.vign{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(30,18,0,.34) 100%);}
+#logo{position:absolute;top:44px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:9px;color:#fff;font-weight:800;font-size:18px;letter-spacing:.3em;text-shadow:0 2px 8px rgba(0,0,0,.4);}
+#logo img{width:30px;height:30px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35));}
+#num{position:absolute;top:200px;left:0;right:0;text-align:center;opacity:0;}
+#num .v{font-weight:900;font-size:142px;line-height:1;letter-spacing:-.02em;background:linear-gradient(180deg,#fff3c4 0%,#f6cf6a 40%,#d79a26 75%,#b97a14 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #9a6410) drop-shadow(0 6px 0 #7d4f0b) drop-shadow(0 14px 18px rgba(40,20,0,.5));}
+#num .l{margin-top:14px;font-weight:800;font-size:25px;letter-spacing:.2em;color:#ffd46e;text-shadow:0 2px 2px rgba(70,35,0,.95),0 0 12px rgba(70,35,0,.6);}
+#tag{position:absolute;left:0;right:0;text-align:center;opacity:0;}
+#tag span{display:inline-block;background:rgba(14,22,48,.88);color:#fff;font-weight:700;font-size:15px;letter-spacing:.17em;padding:7px 14px;border-radius:7px;box-shadow:0 4px 14px rgba(0,0,0,.25);}
+#cap{position:absolute;top:905px;left:26px;right:26px;text-align:center;font-weight:800;font-size:44px;color:#fff;line-height:1.25;}
+#cap .w{position:relative;z-index:2;display:inline-block;margin:0 -1px;padding:1px 9px;-webkit-text-stroke:6px rgba(25,14,0,.62);paint-order:stroke fill;text-shadow:0 3px 6px rgba(0,0,0,.35);}
+#cap .w.g{color:#ffcf5c;}
+#cap .w.on{color:#1d1407;-webkit-text-stroke:0;text-shadow:none;}
+#cap .box{position:absolute;z-index:1;border-radius:9px;background:linear-gradient(180deg,#ffe08a,#f0b43c);box-shadow:0 3px 0 #a8730f,0 8px 16px rgba(0,0,0,.3);}
+#end{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 42%,#22325E,#0B1124 75%);color:#fff;}
+#end img{width:230px;height:230px;}
+#end .big{font-weight:900;font-size:62px;letter-spacing:.06em;margin-top:18px;}
+#end .big b{color:#F2B233;font-weight:900;}
+#end .sm{font-weight:700;font-size:19px;letter-spacing:.24em;color:#C9D2E8;margin-top:14px;}
+#end .src{position:absolute;bottom:120px;left:60px;right:60px;text-align:center;font-weight:600;font-size:14px;line-height:1.6;color:#8d9ab8;letter-spacing:.04em;}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<canvas id="c"></canvas>
+<div id="ov">
+ <div class="vign"></div>
+ <div id="logo"><img src="/branding/logo-mark.png" alt="">EDUCATIPS</div>
+ <div id="num"><div class="v"></div><div class="l"></div></div>
+ <div id="tag"><span></span></div>
+ <div id="cap"></div>
+ <div id="end"><img src="/branding/logo-mark.png" alt=""><div class="big">EDUCA<b>TIPS</b></div><div class="sm">THE FACTS BEHIND THE WORLD</div><div class="src" id="src"></div></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import * as L from '/engine/lib.js';
+const q = new URLSearchParams(location.search); const proj = q.get('p');
+const words = await (await fetch(`/${proj}/work/words.json`)).json();
+const mod = await import(`/${proj}/episode.js`);
+const EP = mod.default;
+const W = L.makeWords(words);
+const stage = L.createStage(document.getElementById('c'), 720, 1280, EP.sky || 'desert');
+const OV = L.makeOverlay(document.getElementById('ov'), words, EP.keywords || []);
+document.getElementById('src').textContent = EP.sources ? 'SOURCES: ' + EP.sources : '';
+const ctx = { THREE, L, stage, W, OV };
+EP.init(ctx);
+window.EP_DURATION = EP.duration ? EP.duration(ctx) : W.end + 1.6;
+window.EP_CUTS = EP.cuts ? EP.cuts(ctx) : [];
+window.renderFrame = (t) => {
+  OV.reset();
+  EP.frame(t, ctx);
+  OV.caption(t);
+  stage.cam.updateProjectionMatrix();
+  stage.renderer.render(stage.scene, stage.cam);
+  return true;
+};
+window.ready = true;
+</script></body></html>

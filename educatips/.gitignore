@@ -1,0 +1,4 @@
+node_modules/
+produksi/*/frames/
+produksi/*/out/
+produksi/*/work/still_*.jpg
