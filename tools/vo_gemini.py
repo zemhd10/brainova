@@ -176,21 +176,26 @@ def main():
         prof = PROFIL[jenis]
         arahan = bersihkan(bagian(md, "Arahan suara")).replace("\n", " ")
         gaya = prof["gaya"] + (f". Arahan: {arahan}" if arahan else "")
+        teks_tts = teks
+        if jenis == "educatips":   # pelafalan nama channel: "Edu-ka-tips" (caption tetap "Educatips" dari .txt)
+            teks_tts = re.sub(r"\bEducatips\b", "Edu-ka-tips", teks)
+            gaya += (' Pronounce the channel name "Edu-ka-tips" as three clear syllable groups: '
+                     '"EH-doo" + "kah" + "tips" (Edu-ka-tips), never "educate tips".')
         tempo = prof.get("tempo", TEMPO_INSTRUKSI)
         target = min(MAKS_DETIK, max(len(teks.split()) / prof.get("kps", KATA_PER_DETIK), 20))
         try:
             try:
-                audio, model = buat_vo(teks, prof["suara"], tempo + gaya)
+                audio, model = buat_vo(teks_tts, prof["suara"], tempo + gaya)
             except RuntimeError:
                 if not prof.get("cadangan"):
                     raise
                 print(f"[cadangan] {p.name}: suara {prof['suara']} gagal, pakai {prof['cadangan']}")
                 prof = {**prof, "suara": prof["cadangan"]}
-                audio, model = buat_vo(teks, prof["suara"], tempo + gaya)
+                audio, model = buat_vo(teks_tts, prof["suara"], tempo + gaya)
             dur = durasi(audio)
             if dur > target * MAKS_PERCEPAT:        # terlalu lambat: buat ulang sekali, lebih cepat
                 print(f"[ulang] {p.name}: {dur:.0f} dtk, target {target:.0f} dtk")
-                audio2, model2 = buat_vo(teks, prof["suara"],
+                audio2, model2 = buat_vo(teks_tts, prof["suara"],
                                          ("Slightly brisk, compact delivery, no long pauses. " if jenis == "educatips" else "Tempo agak cepat dan padat, tanpa jeda panjang. ") + tempo + gaya)
                 if durasi(audio2) < dur:
                     audio, model, dur = audio2, model2, durasi(audio2)

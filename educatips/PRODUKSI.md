@@ -21,7 +21,7 @@ Header: `Channel: Educatips | Format: … | Jenis VO: educatips | Perkiraan dura
 Bagian wajib: `## Naskah VO (utuh)` (teks bahasa Inggris yang dibacakan persis), `## Arahan suara` (bahasa Inggris), `## Scene` (tabel VO | visual | angka/label), `## Fakta & sumber`, `## Cek orisinalitas`, `## Metadata final`.
 - 85–105 kata (VO ±35–45 dtk). Kalimat pertama = hook dengan angka/kejutan. 4–7 angka besar yang bisa jadi angka emas.
 - Angka ditulis dengan digit dan koma ribuan ("24,348", "828 metres"); angka kecil boleh ditulis kata ("twelve").
-- Kalimat terakhir persis: `Follow Educatips for the facts behind the world.`
+- Kalimat terakhir persis: `Follow Educatips for the facts behind the world.` (tulis "Educatips" biasa; skrip VO otomatis mengirim "Edu-ka-tips" ke TTS supaya pelafalannya benar)
 - Fakta: minimal 2 sumber kredibel per angka; tulis sumbernya. Hitungan sendiri (perbandingan) ditandai "hitungan sendiri".
 - Metadata: Judul ≤60 karakter (bahasa Inggris), Deskripsi 1–2 kalimat + tagline + 3 hashtag, Kategori 27 (Education), Made for kids: tidak, Label AI: aktif, Jam tayang saran 04.30 WIB.
 
