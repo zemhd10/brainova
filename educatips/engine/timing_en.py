@@ -18,12 +18,13 @@ except Exception:  # pip install num2words (optional)
     num2words = None
 
 PROTECT = "⁣"  # invisible separator used in place of the thousands comma during alignment
+DECIMAL = "\u2024"  # one-dot leader used in place of a decimal point ("2.3") so phrases do not split there
 
 _base_syll = timing.syll
 
 
 def spoken(tok):
-    core = re.sub(r"[^\d.]", "", tok.replace(PROTECT, ""))
+    core = re.sub(r"[^\d.]", "", tok.replace(PROTECT, "").replace(DECIMAL, ".").rstrip("."))
     if not core or not re.search(r"\d", core):
         return None
     try:
@@ -49,6 +50,7 @@ def prep(text):
     t = text.replace("\n", " ")
     t = re.sub(r"(\d),(\d{3})", lambda m: m.group(1) + PROTECT + m.group(2), t)
     t = re.sub(r"(\d),(\d{3})", lambda m: m.group(1) + PROTECT + m.group(2), t)
+    t = re.sub(r"(\d)\.(\d)", lambda m: m.group(1) + DECIMAL + m.group(2), t)
     t = t.replace("…", "...")
     t = re.sub(r"\s*[—–]\s*", ", ", t)
     t = re.sub(r"\s+", " ", t).strip()
@@ -72,9 +74,9 @@ def main():
         words, phr, cost = timing.align(script, segs)
         src = f"silence-align (cost {cost:.2f})"
     for w in words:
-        w["w"] = w["w"].replace(PROTECT, ",")
+        w["w"] = w["w"].replace(PROTECT, ",").replace(DECIMAL, ".")
     for p in phr:
-        p["text"] = p["text"].replace(PROTECT, ",")
+        p["text"] = p["text"].replace(PROTECT, ",").replace(DECIMAL, ".")
     json.dump(words, open(os.path.join(out, "words.json"), "w"), indent=1)
     json.dump({"duration": D, "frames30": int(round(D * 30)), "source": src, "segments": segs, "phrases": phr},
               open(os.path.join(out, "phrases.json"), "w"), indent=1)

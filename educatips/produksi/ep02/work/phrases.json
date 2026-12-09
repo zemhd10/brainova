@@ -1,0 +1,151 @@
+{
+ "duration": 38.449708,
+ "frames30": 1153,
+ "source": "silence-align (cost 2.06)",
+ "segments": [
+  [
+   0.0,
+   2.56029
+  ],
+  [
+   3.0535,
+   4.30788
+  ],
+  [
+   4.63812,
+   6.56187
+  ],
+  [
+   7.01625,
+   9.8265
+  ],
+  [
+   10.2403,
+   11.0513
+  ],
+  [
+   11.2807,
+   15.1328
+  ],
+  [
+   15.5552,
+   16.5898
+  ],
+  [
+   16.7399,
+   18.3878
+  ],
+  [
+   18.66,
+   19.7826
+  ],
+  [
+   20.2419,
+   21.9952
+  ],
+  [
+   22.2015,
+   24.6062
+  ],
+  [
+   24.8048,
+   25.9377
+  ],
+  [
+   26.5085,
+   26.9479
+  ],
+  [
+   27.324,
+   28.4696
+  ],
+  [
+   28.599,
+   29.4663
+  ],
+  [
+   29.8619,
+   34.1315
+  ],
+  [
+   34.2575,
+   35.3845
+  ],
+  [
+   36.0115,
+   38.2658
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "2.3 million stone blocks...",
+   "s": 0.0,
+   "e": 2.56
+  },
+  {
+   "text": "and not a single crane.",
+   "s": 3.054,
+   "e": 4.308
+  },
+  {
+   "text": "This is the Great Pyramid of Giza.",
+   "s": 4.638,
+   "e": 6.562
+  },
+  {
+   "text": "When it was finished, it stood 146 metres tall.",
+   "s": 7.016,
+   "e": 9.826
+  },
+  {
+   "text": "Its square base,",
+   "s": 10.24,
+   "e": 11.051
+  },
+  {
+   "text": "230 metres on each side, would cover about seven football pitches.",
+   "s": 11.281,
+   "e": 15.133
+  },
+  {
+   "text": "The average block weighs around two and a half tonnes,",
+   "s": 15.555,
+   "e": 18.388
+  },
+  {
+   "text": "more than a family car.",
+   "s": 18.66,
+   "e": 19.783
+  },
+  {
+   "text": "The builders had roughly twenty years.",
+   "s": 20.242,
+   "e": 21.995
+  },
+  {
+   "text": "That's about 315 blocks set in place every single day.",
+   "s": 22.201,
+   "e": 25.938
+  },
+  {
+   "text": "The crew?",
+   "s": 26.509,
+   "e": 26.948
+  },
+  {
+   "text": "An estimated 20,000 workers.",
+   "s": 27.324,
+   "e": 29.466
+  },
+  {
+   "text": "And it stayed the tallest thing humans had ever built for more than 3,800 years.",
+   "s": 29.862,
+   "e": 35.385
+  },
+  {
+   "text": "Follow Educatips for the facts behind the world.",
+   "s": 36.011,
+   "e": 38.266
+  }
+ ]
+}
