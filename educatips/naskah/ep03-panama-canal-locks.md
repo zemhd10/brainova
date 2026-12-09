@@ -1,14 +1,14 @@
 # EP03 — The Panama Canal Lifts Ships Without a Single Pump
 
-Channel: Educatips | Format: How things work (episode lepas) | Jenis VO: educatips | Perkiraan durasi: ±42 detik | Jumlah kata: 104
+Channel: Educatips | Format: How things work (episode lepas) | Jenis VO: educatips | Perkiraan durasi: ±42 detik | Jumlah kata: 102
 
 ## Naskah VO (utuh)
 
 Every ship that crosses the Panama Canal uses 197 million litres of fresh water… and not one pump.
 Giant locks lift each ship 26 metres, up to a man-made lake.
-Each chamber is about 300 metres long, but only 33 metres wide. The biggest classic ships squeeze in with roughly 60 centimetres on each side.
+Each chamber is 300 metres long, but only 33 metres wide. The biggest classic ships squeeze in with roughly 60 centimetres on each side.
 Then the valves open, and gravity takes over: water falls from the lake into the chamber, and the ship rises with it.
-On the way down, it all drains into the sea.
+Afterwards, it drains into the sea.
 Coast to coast, the shortcut skips nearly 15,000 kilometres around South America.
 Follow Educatips for the facts behind the world.
 
@@ -25,10 +25,10 @@ Skala saran: 1 unit = 10 m (ruang bilik 300 × 33 m = 30 × 3,3 unit), langit `d
 | Every ship that crosses the Panama Canal uses 197 million litres of fresh water… | Close-up air biru mengalir deras keluar dari lubang di lantai bilik (silinder pendek), kamera dolly pelan sepanjang dinding bilik | 197 MILLION — LITRES PER SHIP |
 | …and not one pump. | Kamera mundur ke medium: bilik kosong, tidak ada mesin apa pun di sekitar | tag: ZERO PUMPS |
 | Giant locks lift each ship 26 metres, up to a man-made lake. | Wide samping: tiga bilik bertangga dari laut ke danau di atas bukit, garis ukur emas (`L.B.measure`) tumbuh dari permukaan laut ke permukaan danau | 26 M — LIFT, tag PANAMA CANAL · PANAMA |
-| Each chamber is about 300 metres long, but only 33 metres wide. | Tampak atas miring satu bilik; garis emas panjang di sisi lalu garis emas pendek melintang | 300 M — LONG, tag ONLY 33 M WIDE |
+| Each chamber is 300 metres long, but only 33 metres wide. | Tampak atas miring satu bilik; garis emas panjang di sisi lalu garis emas pendek melintang | 300 M — LONG, tag ONLY 33 M WIDE |
 | The biggest classic ships squeeze in with roughly 60 centimetres on each side. | Close-up rendah dari ujung bilik: kapal balok besar memenuhi bilik, celah tipis bercahaya emas di antara lambung dan dinding | 60 CM — EACH SIDE |
 | Then the valves open, and gravity takes over… the ship rises with it. | Medium: gerbang V di hulu tertutup, permukaan air (balok biru) naik pelan dan kapal ikut naik; kamera naik bersama kapal | tag: GRAVITY DOES THE WORK |
-| On the way down, it all drains into the sea. | Wide di sisi seberang: air bilik turun, aliran biru menuju laut di tepi maket | tag: EVERY SHIP · EVERY TIME |
+| Afterwards, it drains into the sea. | Wide di sisi seberang: air bilik turun, aliran biru menuju laut di tepi maket | tag: EVERY SHIP · EVERY TIME |
 | Coast to coast, the shortcut skips nearly 15,000 kilometres around South America. | Kamera naik tinggi: maket benua sederhana dari balok rendah (Amerika Utara–Selatan, bentuk kasar), jalur emas panjang memutari ujung selatan vs garis pendek memotong genting Panama | 15,000 KM — SAVED |
 | Follow Educatips… | Kartu penutup logo | — |
 
@@ -37,7 +37,7 @@ Skala saran: 1 unit = 10 m (ruang bilik 300 × 33 m = 30 × 3,3 unit), langit `d
 - 197 juta liter (52 juta galon) air tawar per kapal — Britannica ("52 million gallons (197 million litres) with each use", untuk lock lama); Linda Hall Library ("approximately 52 million gallons of fresh water for each ship that transits"); UF Panama Canal Museum fact sheet ("52 million gallons lost to sea per transit"). Catatan: lock Neopanamax baru memakai ±48 juta galon dan mendaur ulang sebagian air (Britannica, UF) — karena itu naskah menyebut "classic ships" di bagian ukuran, dan angka 197 juta adalah angka standar untuk lock asli.
 - Tanpa pompa, aliran gravitasi — Britannica ("operate by gravity flow of water from Gatún, Alajuela, and Miraflores lakes"); Marine Insight ("no pumps are used here"); UF ("Water Flow: By gravity"); Practical Engineering ("requires no external source of power… except for the water itself"). Kapal ditarik lokomotif listrik ("mules") — tidak disebut di naskah, yang dibahas hanya pergerakan air.
 - Naik 26 m (85 kaki) ke Danau Gatun (danau buatan) — Practical Engineering ("26 meters or 85 feet higher"); Marine Insight ("up to 26 meters"); UF dan Linda Hall (permukaan danau 85 kaki di atas laut). Danau buatan terbesar dunia saat dibuka — Linda Hall.
-- Bilik 1.000 × 110 kaki (±300 × 33 m) — Britannica ("1,000 feet (300 metres) long, 110 feet (33 metres) wide"); Linda Hall ("110 feet wide by 1,000 feet long"); UF ("1000' x 110'"). Port Technology menyebut 33,5 m. Marine Insight menulis 320 m (tidak dipakai; ditulis "about 300 metres").
+- Bilik 1.000 × 110 kaki (±300 × 33 m) — Britannica ("1,000 feet (300 metres) long, 110 feet (33 metres) wide"); Linda Hall ("110 feet wide by 1,000 feet long"); UF ("1000' x 110'"). Port Technology menyebut 33,5 m. Marine Insight menulis 320 m (tidak dipakai; ditulis "300 metres", sesuai Britannica).
 - 60 cm tiap sisi = (110 − 106 kaki) ÷ 2 = 2 kaki ≈ 61 cm — hitungan sendiri, dari lebar Panamax 106 kaki / 32,3 m (BTS "width 32.3 meters (106 feet)"; UF "965' x 106'"; Port Technology "32m") dan lebar bilik di atas. Ditulis "roughly".
 - Hemat ±15.000 km — Britannica (rute lewat Tanjung Horn "some 8,000 nautical miles longer" untuk kapal antar pantai timur–barat Amerika; 8.000 mil laut = ±14.800 km, hitungan sendiri); Marine Insight (pantai timur–barat AS "shorten their journey by 15,000 km"). Ditulis "nearly 15,000 kilometres".
 - Tidak dipakai (sumber tidak sepakat / cuma satu sumber): panjang kanal (51 mil UF vs 77 km Marine Insight); berat gerbang (tidak ada sumber); bilik penuh dalam 8 menit (hanya Linda Hall); total 815.000+ kapal sejak 1914 (hanya pancanal.com).
