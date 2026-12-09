@@ -111,7 +111,7 @@ export function buildWorld(api) {
   const doorP = new THREE.Group(); doorP.position.set(-3.8, 0.15, 0.45); Rm.add(doorP);
   add(new THREE.BoxGeometry(0.06, 1.95, 0.9), toon({ map: K.tx(P.planks(6, 1), 1, 1) }), 0, 0.975, -0.45, doorP);
   add(new THREE.SphereGeometry(0.03, 8, 6), toon({ color: '#d8b040' }), 0.05, 0.95, -0.8, doorP);
-  const doorDark = add(new THREE.BoxGeometry(0.02, 1.95, 0.9), toon({ color: '#0d0f1c' }), -3.86, 1.125, 0, Rm, { cast: false });
+  const doorDark = add(new THREE.BoxGeometry(0.02, 1.95, 0.9), toon({ color: '#0d0f1c' }), -3.775, 1.125, 0, Rm, { cast: false });   // in front of the door-frame box, so an open door shows a dark interior
   for (const zz of [-1.9, 1.9]) { add(new THREE.BoxGeometry(0.06, 0.95, 1.1), frame, -3.83, 1.6, zz, Rm, { cast: false }); add(new THREE.BoxGeometry(0.07, 0.8, 0.95), lit, -3.82, 1.6, zz, Rm, { cast: false }); }
   const over = add(new THREE.BoxGeometry(1.9, 0.08, 9.0), toon({ map: K.tx(P.roof(12), 2, 4) }), -3.1, 2.75, 0, Rm); over.rotation.z = -0.18;
   for (const zz of [-3.6, 3.6]) add(new THREE.CylinderGeometry(0.07, 0.07, 2.6, 8), toon({ color: '#f1ede4' }), -2.45, 1.45, zz, Rm);
