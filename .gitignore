@@ -15,3 +15,8 @@ tools/semi3d/20*/p*/script.txt
 tools/semi3d/20*/p*/READY
 tools/semi3d/20*/p*/HOLD
 tools/semi3d/20*/*.log
+
+# educatips render byproducts
+educatips/package.json
+educatips/package-lock.json
+educatips/produksi/*/work/*.jpg
