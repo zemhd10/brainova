@@ -99,6 +99,11 @@ export function makeDirector(EP, CUE, TOTAL) {
       if (act.type === 'tilt' && f >= at(act.at)) tilt = (act.deg || 12) * PI / 180 * M.smooth(clamp((f - at(act.at)) / (act.dur || 30)));
       if (act.type === 'jump' && f >= at(act.at) && f < at(act.at) + 14) y0 += 0.18 * Math.sin((f - at(act.at)) / 14 * PI);
       if (act.type === 'lean' && f >= at(act.at)) lean = Math.max(lean, (act.deg || 20) * PI / 180 * M.smooth(clamp((f - at(act.at)) / (act.dur || 24))));   // sustained forward bow
+      // rub: { at, until, amp, period, tilt } — maju-mundur pelan di sepanjang arah hadap (mis. Pepet menggesekkan badan ke dinding);
+      // puncak gerak maju jatuh di at + period/4. tilt (rad) memiringkan badan ke samping (ke arah dinding), tanda ikut tilt.
+      if (act.type === 'rub' && f >= at(act.at) && f < (act.until !== undefined ? at(act.until) : s.f1)) {
+        const ph = 2 * PI * (f - at(act.at)) / (act.period || 30), d = (act.amp ?? 0.08) * Math.sin(ph), [fx2, fz2] = fdir(ry);
+        p[0] += fx2 * d; p[2] += fz2 * d; tilt += (act.tilt ?? 0.05) * (0.6 + 0.4 * Math.cos(ph)); y0 += 0.012 * Math.abs(Math.sin(ph)); }
     }
     // grow: { at, to, dur } — skala tokoh berubah halus di tengah shot (mis. api Banas membesar); to = skala akhir
     let gk = 1; if (a.grow) { const base = a.scale ?? HANTU[name] ?? (name === 'poci' ? 0.78 : 1), g0 = at(a.grow.at ?? s.f0);
@@ -221,7 +226,7 @@ export function makeDirector(EP, CUE, TOTAL) {
   function init(api) { const K = makeCast(api), P = makeProps(api, K); R = { api, K, X: makeHantu(api), P, v: new Map(), props: new Map() };
     const fill = new api.THREE.PointLight('#ffe6c8', 1.6, 5, 1.2); api.scene.add(fill); R.fill = fill; }
   function variant(name, a) {
-    const hold = a.hold, key = JSON.stringify([name, a.pose, a.expr, a.L, a.R, a.arms, hold, a.look, a.headTurn, a.headTilt, a.scale, a.glow]);
+    const hold = a.hold, key = JSON.stringify([name, a.pose, a.expr, a.L, a.R, a.arms, hold, a.look, a.headTurn, a.headTilt, a.scale, a.glow, a.redEyes]);
     if (R.v.has(key)) return R.v.get(key);
     const { K, P, api } = R; let g; const o = { pose: a.pose, expr: a.expr || 'smile', L: a.L, R: a.R, arms: a.arms, look: a.look, headTurn: a.headTurn, headTilt: a.headTilt };
     if (hold === 'book') { o.arms = 'book'; o.hold = (B, h) => { const b = P.bookClosed(); b.position.set(0, h[0][1] + 0.03, h[0][2] + 0.02); b.rotation.x = -0.25; B.add(b); }; }
@@ -233,7 +238,7 @@ export function makeDirector(EP, CUE, TOTAL) {
     if (name === 'poci') { g = K.pocong({ expr: o.expr === 'grin' || o.expr === 'smile' || o.expr === 'sleep' ? o.expr : 'grin', look: a.look }); g.userData.s0 = a.scale ?? (a.pose === 'sit' ? 0.62 : 0.78); }
     else if (name === 'gendu') { g = K.gendu(hold === 'rantang' ? { hold: (G) => { const r = P.rantang(); r.position.set(0, 0.5, 0.42); G.add(r); } } : {}); g.userData.s0 = a.scale ?? 1; }
     else if (name in HANTU) { const e = ['smile', 'grin', 'shock', 'flat', 'sleep'].includes(o.expr) ? o.expr : 'smile';
-      g = R.X[name]({ expr: e, look: a.look, headTurn: a.headTurn, headTilt: a.headTilt, arms: a.arms === 'up' ? 'up' : undefined }); g.userData.s0 = a.scale ?? HANTU[name]; }
+      g = R.X[name]({ expr: e, look: a.look, headTurn: a.headTurn, headTilt: a.headTilt, arms: a.arms === 'up' ? 'up' : undefined, redEyes: a.redEyes }); g.userData.s0 = a.scale ?? HANTU[name]; }
     else g = K.person(name, o);
     g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; }
       if (m.isLight) { if (a.glow) { m.intensity = a.glow[0]; m.distance = a.glow[1] ?? m.distance; } m.userData.i0 = m.intensity; } });   // glow: [intensitas, jangkauan] cahaya tokoh (Banas/Yaya)

@@ -109,7 +109,10 @@ export function makeHantu(api) {
       const e = mesh(lump(new THREE.ConeGeometry(0.08, 0.16, 14), 0.005), SK2, H, s * 0.15, 0.17, -0.02); e.rotation.z = -s * 0.7; e.rotation.x = 0.5;
       mesh(lump(new THREE.ConeGeometry(0.05, 0.1, 12), 0.003), SNOUT, H, s * 0.152, 0.165, 0.0).rotation.set(0.5, 0, -s * 0.7);
       blush(H, s * 0.15, -0.06, 0.16); }
-    for (const s of [-1, 1]) { if (ex(o) === 'sleep') closedEye(H, s * 0.08, 0.06, 0.2); else eye(H, s * 0.08, 0.065, 0.19, 0.95 * (ex(o) === 'shock' ? 1.18 : 1), o.look || [0.3, 0], '#1a1414');
+    // redEyes: true — opsi per shot (mata merah menyala di malam gelap); desain bawaan tetap pupil hitam
+    const RED = o.redEyes ? new THREE.MeshBasicMaterial({ color: '#ff2a18' }) : null;
+    if (o.redEyes) { const rl = new THREE.PointLight('#ff3a20', 0.18, 0.45, 2); rl.position.set(0, 0.12, 0.42); H.add(rl); }
+    for (const s of [-1, 1]) { if (ex(o) === 'sleep') closedEye(H, s * 0.08, 0.06, 0.2); else eye(H, s * 0.08, 0.065, 0.19, 0.95 * (ex(o) === 'shock' ? 1.18 : 1), o.look || [0.3, 0], o.redEyes ? RED : '#1a1414');
       const b = mesh(cap(0.01, 0.045, 0.001), '#1a1820', H, s * 0.08, 0.13 + (ex(o) === 'shock' ? 0.02 : 0), 0.2); b.rotation.z = Math.PI / 2 + s * (ex(o) === 'shock' ? -0.3 : 0.4); }
     mouth(H, ex(o) === 'smile' ? 'grin' : ex(o), 0.03, -0.14, 0.2, 0.9);
     // kantong koin diikat di punggung

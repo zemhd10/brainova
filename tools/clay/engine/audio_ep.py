@@ -49,7 +49,11 @@ def clank():
 def snore():
     t = np.arange(int(1.1 * SR)) / SR
     return lpf(noise(1.1, 0.25, 0.4), 260) * (0.6 + 0.4 * np.sin(2 * np.pi * 28 * t)) * np.sin(np.pi * t / 1.1) * 1.6
-CUSTOM = {'tok': tok, 'clank': clank, 'snore': snore}
+def scrape():   # "sret": gesekan kasar badan ke dinding (noise pita tengah, naik-turun)
+    d = 0.7; t = np.arange(int(d * SR)) / SR
+    x = hpf(lpf(noise(d, 0.06, 0.3), 2600), 350) * (0.75 + 0.25 * np.sin(2 * np.pi * 38 * t)) * np.sin(np.pi * np.minimum(1, t / d)) ** 0.7
+    return x * 1.4
+CUSTOM = {'tok': tok, 'clank': clank, 'snore': snore, 'scrape': scrape}
 
 m = np.zeros(N); s = np.zeros(N)
 mus = sorted(SND.get('music', []), key=lambda x: T(x['at']))
