@@ -77,6 +77,15 @@ export const CAST = {
   zg4:   { skin: '#c8ccd2', hair: 'beanie', hairCol: '#4a5a6a', top: 'jacket', col: '#5a6474', inner: '#9aa4b0', pads: '#6a7484', pants: '#3a3e48', shoes: '#2a2a30' },
   zg5:   { skin: '#cacfd4', hair: 'ponytail', hairCol: '#2a2a30', top: 'dress', col: '#8a8aa0', pads: '#a8a8bc', pants: '#8a8aa0', shoes: '#3a3a44' },
   kantor:{ skin: '#c8ccd2', hair: 'short', hairCol: '#3a3a40', top: 'long', col: '#e4ecf6', pads: '#f4f8fc', pants: '#2e3440', shoes: '#1e1e24', tie: '#3a4a7a' },
+  // series "Driver Menuju Lokasi Anda" (11 Des 2026) — LOCKED for part 1-2
+  kirana:{ skin: '#f3d2b4', hair: 'long', hairCol: '#16131a', top: 'tee', col: '#d6d9df', pads: '#eceef2', pants: '#1f2c55', pstripe: '#f4f4f8', shoes: '#f6f6f8', sole: '#dcdce2' },
+  driver:{ skin: '#c99064', hair: 'fullface', hairCol: '#1f6a3a', top: 'jacket', col: '#1f5a34', inner: '#2a2e36', pads: '#2a6e44', pants: '#2a2e3a', shoes: '#22222a', refl: '#c4cad2' },
+  drvface:{ skin: '#c99064', hair: 'short', hairCol: '#1a1414', top: 'jacket', col: '#1f5a34', inner: '#2a2e36', pads: '#2a6e44', pants: '#2a2e3a', shoes: '#22222a', refl: '#c4cad2', mous: '#2a2020' },
+  // Suara di Rekaman (11 Des 2026)
+  dafa:  { skin: '#e2b48c', hair: 'short', hairCol: '#1a1414', top: 'tee', col: '#f08a3a', pads: '#ffc890', pants: '#3a4a6a', shoes: '#f2f2f2', sole: '#f08a3a' },
+  teman1:{ skin: '#f3d2b4', hair: 'ponytail', hairCol: '#3a2418', top: 'hoodie', col: '#5aa8d8', pads: '#9ad0f0', pants: '#3a3e48', shoes: '#f2f2f2' },
+  teman2:{ skin: '#c48a5c', hair: 'curly', hairCol: '#1e1816', top: 'tee', col: '#7ac85a', pads: '#c0eea8', pants: '#5a5048', shoes: '#2a2a2a' },
+  tht:   { skin: '#d9ab86', hair: 'kerudung', hairCol: '#3a7a8a', top: 'labcoat', col: '#f6f7f9', inner: '#3a8a9a', pads: '#ffffff', pants: '#3a3e48', shoes: '#2e2e36' },
   drvbaru:{ skin: '#e2b48c', hair: 'curly', hairCol: '#1e1816', top: 'jacket', col: '#34c050', inner: '#f2f2f2', pads: '#62d878', pants: '#3a4a6a', shoes: '#f2f2f2', sole: '#34c050', logo: true },
   // series "Jangan Matikan Komputer Anda" (10 Des 2026) — LOCKED for part 1-2
   gendis:{ skin: '#f3d2b4', hair: 'bun', hairCol: '#2a1d18', top: 'flannel', col: '#2f5a3a', inner: '#f6f6f2', pads: '#3e7050', pants: '#3b5a8a', shoes: '#f4f4f4', sole: '#c8c8d0', glasses: true, lanyard: '#2f6fd0', bag: '#8a8e96' },
@@ -139,6 +148,8 @@ function phoneInHand(g, x, y, glowOn) {
 
 function hairBack(g, sp) {
   const c = sp.hairCol;
+  if (sp.hair === 'long') { g.beginPath(); g.moveTo(-160, 250); g.bezierCurveTo(-170, 60, 170, 60, 160, 250); g.bezierCurveTo(172, 380, 182, 470, 176, 540); g.quadraticCurveTo(150, 575, 110, 570); g.lineTo(-110, 570); g.quadraticCurveTo(-150, 575, -176, 540); g.bezierCurveTo(-182, 470, -172, 380, -160, 250); g.closePath();
+    fillStroke(g, lg(g, 0, 80, 0, 570, [[0, shade(c, 0.12)], [1, shade(c, -0.1)]])); g.strokeStyle = shade(c, 0.22); g.lineWidth = 5; for (const k of [-1, 1]) { g.beginPath(); g.moveTo(k * 150, 320); g.quadraticCurveTo(k * 168, 440, k * 150, 550); g.stroke(); } }
   if (sp.hair === 'bun') { ball(g, 0, 98, 48, c); ell(g, 0, 250, 162, 162); fillStroke(g, c); }
   if (sp.hair === 'pigtail') { ball(g, -158, 250, 42, c); ball(g, 158, 250, 42, c); }
   if (sp.hair === 'curly') { ell(g, 0, 240, 168, 160); fillStroke(g, c); }
@@ -179,6 +190,18 @@ function hairFront(g, sp) {
     g.strokeStyle = shade(c, 0.6); g.lineWidth = 9; g.beginPath(); g.arc(-40, 150, 80, R(205), R(250)); g.stroke();
     g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(-46, 120, 92, 26, 8); g.fill();
     g.strokeStyle = '#1e1f26'; g.lineWidth = 6; g.beginPath(); g.moveTo(-150, 252); g.quadraticCurveTo(-120, 380, 0, 420); g.quadraticCurveTo(120, 380, 150, 252); g.stroke(); g.restore();
+  } else if (sp.hair === 'long') {
+    for (const k of [-1, 1]) { g.beginPath(); g.moveTo(k * 156, 240); g.bezierCurveTo(k * 170, 330, k * 172, 420, k * 160, 480); g.quadraticCurveTo(k * 140, 492, k * 122, 470); g.bezierCurveTo(k * 132, 400, k * 130, 320, k * 120, 250); g.closePath(); g.fillStyle = gr; g.fill(); g.stroke(); }
+    g.beginPath(); g.moveTo(-156, 268); g.bezierCurveTo(-168, 28, 168, 28, 156, 268); g.bezierCurveTo(150, 220, 140, 200, 124, 196);
+    for (let i = 0; i <= 8; i++) { const x = 124 - i * 31, y = 198 + (i % 2 ? 8 : 0); g.lineTo(x, y); } g.bezierCurveTo(-140, 200, -150, 220, -156, 268); g.closePath(); g.fillStyle = gr; g.fill(); g.stroke();
+    g.strokeStyle = shade(c, 0.4); g.lineWidth = 6; g.beginPath(); g.arc(-30, 150, 70, R(200), R(250)); g.stroke();
+  } else if (sp.hair === 'fullface') {
+    g.beginPath(); g.ellipse(0, 238, 180, 186, 0, 0, Math.PI * 2); g.fillStyle = lg(g, -180, 60, 180, 420, [[0, shade(c, 0.35)], [0.5, c], [1, shade(c, -0.35)]]); g.fill(); g.lineWidth = 6; g.strokeStyle = OL; g.stroke();
+    g.beginPath(); g.moveTo(-138, 214); g.quadraticCurveTo(0, 180, 138, 214); g.quadraticCurveTo(150, 290, 120, 336); g.quadraticCurveTo(0, 360, -120, 336); g.quadraticCurveTo(-150, 290, -138, 214); g.closePath();
+    g.fillStyle = lg(g, 0, 190, 0, 350, [[0, '#2a3038'], [0.5, '#0e1116'], [1, '#1c2128']]); g.fill(); g.stroke();
+    g.strokeStyle = 'rgba(200,230,255,0.35)'; g.lineWidth = 10; g.beginPath(); g.moveTo(-100, 228); g.quadraticCurveTo(-40, 212, 10, 218); g.stroke();
+    g.beginPath(); g.moveTo(-90, 380); g.quadraticCurveTo(0, 410, 90, 380); g.lineWidth = 8; g.strokeStyle = shade(c, -0.45); g.stroke();
+    g.strokeStyle = shade(c, 0.55); g.lineWidth = 9; g.beginPath(); g.arc(-40, 140, 90, R(205), R(250)); g.stroke();
   } else if (sp.hair === 'kerudung') {
     const kc = sp.hairCol; g.beginPath(); g.moveTo(-170, 250); g.ellipse(0, 250, 170, 172, 0, Math.PI, Math.PI * 2); g.lineTo(168, 300); g.quadraticCurveTo(178, 470, 0, 500); g.quadraticCurveTo(-178, 470, -168, 300); g.closePath();
     g.moveTo(116, 288); g.ellipse(0, 288, 116, 124, 0, 0, Math.PI * 2, true);
@@ -270,6 +293,7 @@ function torsoX(g, sp) {
     g.beginPath(); g.roundRect(-30, 516, 60, 82, 6); fillStroke(g, sp.lanyard, 4); g.fillStyle = '#ffffff'; g.fillRect(-20, 526, 40, 34); g.fillStyle = '#f3d2b4'; g.beginPath(); g.arc(0, 543, 10, 0, 7); g.fill(); g.fillStyle = '#ffffff'; g.fillRect(-20, 570, 40, 8); g.fillRect(-20, 582, 28, 6); }
   if (sp.ht) { g.beginPath(); g.roundRect(-92, 486, 46, 40, 6); fillStroke(g, '#24305a', 3); g.fillStyle = '#e3b941'; g.beginPath(); g.arc(-69, 506, 11, 0, 7); g.fill();
     g.fillStyle = '#1e1e22'; g.fillRect(-104, 612, 208, 18); g.beginPath(); g.roundRect(66, 590, 36, 62, 6); fillStroke(g, '#1e1e22', 4); g.strokeStyle = OL; g.lineWidth = 6; g.beginPath(); g.moveTo(76, 590); g.lineTo(76, 560); g.stroke(); }
+  if (sp.refl) { g.fillStyle = sp.refl; for (const y of [548, 596]) { g.fillRect(-100, y, 74, 13); g.fillRect(26, y, 74, 13); } }
   if (sp.nametag) { g.beginPath(); g.roundRect(30, 488, 70, 30, 4); fillStroke(g, '#f2f0e8', 3); g.fillStyle = '#2a3a5a'; g.font = 'bold 20px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(sp.nametag, 65, 504); g.textBaseline = 'alphabetic'; }
 }
 function torso(g, sp) { torso0(g, sp); torsoX(g, sp); }
@@ -341,6 +365,7 @@ export function drawChar(g, sp, ps = {}) {
     const fx = hx + Math.sin(a) * (legBottom - hy) + s * 4, fy = legBottom - (1 - Math.cos(a)) * 30;
     if (sp.shorts) { const mx = hx + (fx - hx) * 0.42, my = hy + (fy - hy) * 0.42; tube(g, mx, my, fx, fy, 30, sp.skin); tube(g, hx, hy, mx + s * 6, my, 54, sp.pants); }
     else tube(g, hx, hy, fx, fy, sp.top === 'dress' ? 26 : 46, sp.top === 'dress' ? sp.skin : sp.pants);
+    if (sp.pstripe && !sp.shorts) { g.strokeStyle = sp.pstripe; g.lineWidth = 4; for (const o of [-9, 9]) { g.beginPath(); g.moveTo(hx + o, hy + 10); g.lineTo(fx + o, fy - 6); g.stroke(); } }
     ell(g, fx + s * 10, fy + 20, 46, 24); fillStroke(g, lg(g, 0, fy, 0, fy + 40, [[0, shade(sp.shoes, 0.25)], [1, shade(sp.shoes, -0.2)]]), 5);
     if (sp.sole) { g.fillStyle = sp.sole; g.fillRect(fx + s * 10 - 40, fy + 30, 80, 6); }
   }
@@ -354,7 +379,7 @@ export function drawChar(g, sp, ps = {}) {
   g.save(); g.translate(0, 420); g.rotate(R(ps.headTilt || 0)); g.translate(0, -420);
   tube(g, 0, 380, 0, 430, 30, sp.skin);
   ell(g, 0, 255, 152, 150); fillStroke(g, rg(g, 0, 255, 10, 160, [[0, shade(sp.skin, 0.35)], [0.7, sp.skin], [1, shade(sp.skin, -0.12)]], -50, 190), 6);
-  if (sp.hair !== 'captain' && sp.hair !== 'hat' && sp.hair !== 'slouch' && sp.hair !== 'kerudung') { for (const s of [-1, 1]) { ell(g, s * 150, 278, 18, 26); fillStroke(g, shade(sp.skin, -0.05), 4); } }
+  if (sp.hair !== 'captain' && sp.hair !== 'hat' && sp.hair !== 'slouch' && sp.hair !== 'kerudung' && sp.hair !== 'fullface') { for (const s of [-1, 1]) { ell(g, s * 150, 278, 18, 26); fillStroke(g, shade(sp.skin, -0.05), 4); } }
   if (ps.back) { const hc = sp.hair === 'satpam' ? '#24305a' : sp.hairCol; ell(g, 0, 246, 158, 156);
     fillStroke(g, lg(g, -150, 120, 150, 380, [[0, shade(hc, 0.3)], [0.5, hc], [1, shade(hc, -0.3)]]), 6);
     if (sp.hair === 'helmet') { g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(-60, 150, 120, 30, 10); g.fill(); g.beginPath(); g.moveTo(-158, 300); g.quadraticCurveTo(0, 360, 158, 300); g.lineWidth = 10; g.strokeStyle = '#1e1f26'; g.stroke(); }
