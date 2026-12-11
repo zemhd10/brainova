@@ -168,13 +168,16 @@ export function makeHantu(api) {
       const S = [s * 0.09, 0.38, 0.02], E = [s * 0.15, 0.27, 0.08], Hn = [s * 0.1, 0.2, 0.18]; limb(G, S, E, 0.026, SK); limb(G, E, Hn, 0.024, SK); mesh(sph(0.03, 10, 0.003), SK, G, ...Hn);
       for (let f = -1; f <= 1; f++) { const tip = [Hn[0] + f * 0.018, Hn[1] - 0.02, Hn[2] + 0.08]; limb(G, Hn, tip, 0.006, '#e8e0c8'); } }               // kuku panjang
     // kepala besar (proporsi boneka)
-    const H = new THREE.Group(); H.position.set(0, 0.42, 0.02); H.rotation.z = o.headTilt ?? 0.08; G.add(H);
+    const H = new THREE.Group(); H.position.set(0, 0.42, 0.02); H.rotation.z = o.headTilt ?? 0.08; H.rotation.y = o.headTurn ?? 0; G.add(H);
+    // redEyes: true — opsi per shot (mata merah menyala di malam gelap, sejak ep12); desain bawaan tetap pupil cokelat-emas
+    const RED = o.redEyes ? new THREE.MeshBasicMaterial({ color: '#ff2a18' }) : null;
+    if (o.redEyes) { const rl = new THREE.PointLight('#ff3a20', 0.16, 0.4, 2); rl.position.set(0, 0.15, 0.3); H.add(rl); }
     mesh(sph(0.16, 36, 0.014, 6), SK, H, 0, 0.14, 0, 1, 1, 0.95);
     mesh(sph(0.17, 28, 0.01), HAIR, H, 0, 0.19, -0.04, 1.05, 0.95, 0.95);
     for (const s of [-1, 1]) { const lk = mesh(cap(0.035, 0.34, 0.01, s + 4), HAIR, H, s * 0.13, -0.06, 0.02); lk.rotation.z = s * 0.12;
       for (let k = 0; k < 2; k++) { const w = mesh(cap(0.003, 0.03, 0.001), '#5a3a2c', H, s * 0.1, 0.08 - k * 0.025, 0.13); w.rotation.z = Math.PI / 2 + s * 0.3; } }
     const fz = 0.145, EY = 0.15;
-    for (const s of [-1, 1]) { if (ex(o) === 'sleep') closedEye(H, s * 0.058, EY, fz, 0.9); else eye(H, s * 0.058, EY, fz - 0.01, 1.05 * (ex(o) === 'shock' ? 1.15 : 1), o.look || [0, 0], '#8a5a10');
+    for (const s of [-1, 1]) { if (ex(o) === 'sleep') closedEye(H, s * 0.058, EY, fz, 0.9); else eye(H, s * 0.058, EY, fz - 0.01, 1.05 * (ex(o) === 'shock' ? 1.15 : 1), o.look || [0, 0], o.redEyes ? RED : '#8a5a10');
       const b = mesh(cap(0.008, 0.04, 0.001), '#2a1810', H, s * 0.058, EY + 0.06 + (ex(o) === 'shock' ? 0.02 : 0), fz - 0.01); b.rotation.z = Math.PI / 2 + s * (ex(o) === 'shock' ? -0.3 : 0.35);
       const fg = mesh(lump(new THREE.ConeGeometry(0.012, 0.035, 8), 0.001), '#f6f1e4', H, s * 0.022, EY - 0.1, fz + 0.005); fg.rotation.x = Math.PI; }   // dua taring
     mesh(sph(0.02, 10, 0.002), SK, H, 0, EY - 0.04, fz + 0.01);
