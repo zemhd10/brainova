@@ -6,6 +6,8 @@ Sumber detail: `analisis/2026-12-10.md`, `analisis/2026-12-09.md`, `analisis/202
 > 🎯 **TARGET PENGGUNA (30 Nov 2026): 10 juta views YouTube sampai 28 Feb 2027.** Strategi dan tugas tiap agent ada di **`analisis/target-10jt.md`**. Wajib dibaca sebelum memilih ide, menulis naskah, membuat metadata, atau memproduksi.
 > Progres (data 10 Des 15.01 WIB): 52.900 views dari video sejak 30 Nov (0,53%). Butuh ±124 rb/hari selama 80 hari ke depan. Tempo sekarang ±4 rb/hari.
 
+> ⛔ **12 Des 05.15 WIB: analisis 11 Des TIDAK jalan — koneksi Buffer terputus, tidak ada metrik.** Poin di bawah masih dari data 4–10 Des dan belum diperbarui. Hasil uji Driver Menuju Lokasi P1–P2 dan Suara di Rekaman belum terbaca, dan belum diketahui apakah 11 Des benar-benar tayang. Lihat `analisis/2026-12-11.md`.
+
 > 🚦 **Status per 11 Des 05.20 WIB**
 > - **11 Des: keenam post Brainova masih DRAFT** (Driver Menuju Lokasi P1 07.00, P2 12.00, Suara di Rekaman 18.00, YT + TikTok). Draft tidak tayang sendiri.
 > - **10 Des: konten rencana TIDAK tayang.** Jangan Matikan Komputer P1–P2 dan Kretek Jari masih draft (jam sudah lewat). Yang tayang stok: Mesin Nomor Empat P1–P2 dan Bau Hujan. Tidak ada video sore.
