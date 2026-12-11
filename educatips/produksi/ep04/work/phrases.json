@@ -1,0 +1,179 @@
+{
+ "duration": 40.46,
+ "frames30": 1214,
+ "source": "silence-align (cost 1.32)",
+ "segments": [
+  [
+   0.0,
+   0.7525
+  ],
+  [
+   1.19742,
+   2.919
+  ],
+  [
+   3.422,
+   5.26662
+  ],
+  [
+   5.98442,
+   11.0844
+  ],
+  [
+   11.2776,
+   12.764
+  ],
+  [
+   13.2462,
+   13.7091
+  ],
+  [
+   13.8624,
+   15.0565
+  ],
+  [
+   15.6258,
+   16.4167
+  ],
+  [
+   16.7267,
+   20.6622
+  ],
+  [
+   21.0763,
+   21.5101
+  ],
+  [
+   21.7537,
+   24.0727
+  ],
+  [
+   24.587,
+   25.1855
+  ],
+  [
+   25.3721,
+   26.3932
+  ],
+  [
+   27.0927,
+   29.1022
+  ],
+  [
+   29.4772,
+   31.5773
+  ],
+  [
+   32.159,
+   32.2948
+  ],
+  [
+   32.4351,
+   32.9484
+  ],
+  [
+   33.173,
+   35.5524
+  ],
+  [
+   35.8147,
+   37.4945
+  ],
+  [
+   38.1988,
+   40.46
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "One penny.",
+   "s": 0.0,
+   "e": 0.752
+  },
+  {
+   "text": "0.4 seconds a day.",
+   "s": 1.197,
+   "e": 2.919
+  },
+  {
+   "text": "That's how London keeps Big Ben on time.",
+   "s": 3.422,
+   "e": 5.267
+  },
+  {
+   "text": "Behind four dials, each 7 metres wide, hangs a pendulum 4.4 metres long,",
+   "s": 5.984,
+   "e": 11.084
+  },
+  {
+   "text": "weighing 310 kilograms.",
+   "s": 11.278,
+   "e": 12.764
+  },
+  {
+   "text": "Each beat lasts two seconds.",
+   "s": 13.246,
+   "e": 15.056
+  },
+  {
+   "text": "To fine-tune it,",
+   "s": 15.626,
+   "e": 16.417
+  },
+  {
+   "text": "the clockmakers use a small stack of old pennies resting on the pendulum.",
+   "s": 16.727,
+   "e": 20.662
+  },
+  {
+   "text": "Add one,",
+   "s": 21.076,
+   "e": 21.51
+  },
+  {
+   "text": "and the clock gains 0.4 seconds a day.",
+   "s": 21.754,
+   "e": 24.073
+  },
+  {
+   "text": "Remove one,",
+   "s": 24.587,
+   "e": 25.186
+  },
+  {
+   "text": "and it loses the same.",
+   "s": 25.372,
+   "e": 26.393
+  },
+  {
+   "text": "Leave one extra coin there for a year,",
+   "s": 27.093,
+   "e": 29.102
+  },
+  {
+   "text": "and the clock runs more than two minutes fast.",
+   "s": 29.477,
+   "e": 31.577
+  },
+  {
+   "text": "And \"Big Ben\"?",
+   "s": 32.159,
+   "e": 32.948
+  },
+  {
+   "text": "That's really the 13.7-tonne bell,",
+   "s": 33.173,
+   "e": 35.552
+  },
+  {
+   "text": "334 steps up.",
+   "s": 35.815,
+   "e": 37.495
+  },
+  {
+   "text": "Follow Educatips for the facts behind the world.",
+   "s": 38.199,
+   "e": 40.46
+  }
+ ]
+}
