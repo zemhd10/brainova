@@ -49,7 +49,7 @@ Dicek 13 Des 2026 dengan WebSearch (ID & EN): "genderuwo tukang parkir cerita ho
 ## Metadata final
 
 ### YouTube Shorts
-Judul: Jangan Bersiul Malam-Malam, Nanti Dijawab (42 karakter)
+Judul: Jangan Bersiul Malam-Malam, Nanti Dijawab (41 karakter)
 Deskripsi:
 Bimo lupa pantangannya dan bersiul di gang malam-malam. Dari arah beringin, ada yang membalas: priiit.
 Follow Kampung Ngeri, besok ada cerita baru.
