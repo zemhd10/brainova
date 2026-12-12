@@ -1,0 +1,148 @@
+{
+ "duration": 39.242292,
+ "frames30": 1177,
+ "source": "silence-align (cost 1.23)",
+ "segments": [
+  [
+   0.0,
+   3.64492
+  ],
+  [
+   4.00625,
+   4.19108
+  ],
+  [
+   4.38779,
+   5.28421
+  ],
+  [
+   5.85679,
+   7.40979
+  ],
+  [
+   7.72046,
+   11.9078
+  ],
+  [
+   12.3803,
+   14.6294
+  ],
+  [
+   15.0726,
+   17.348
+  ],
+  [
+   17.8447,
+   19.823
+  ],
+  [
+   20.3873,
+   22.6592
+  ],
+  [
+   22.8855,
+   24.1624
+  ],
+  [
+   24.7956,
+   25.8192
+  ],
+  [
+   26.2707,
+   29.9274
+  ],
+  [
+   30.0624,
+   32.3801
+  ],
+  [
+   32.9779,
+   34.5669
+  ],
+  [
+   34.9784,
+   36.3024
+  ],
+  [
+   36.8535,
+   39.242292
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Nearly 2,000 years ago, this arena already had numbered gates...",
+   "s": 0.0,
+   "e": 3.645
+  },
+  {
+   "text": "and tickets to match.",
+   "s": 4.006,
+   "e": 5.284
+  },
+  {
+   "text": "This is the Colosseum in Rome:",
+   "s": 5.857,
+   "e": 7.41
+  },
+  {
+   "text": "189 metres long, built for about 50,000 spectators.",
+   "s": 7.72,
+   "e": 11.908
+  },
+  {
+   "text": "Around the outside ran 80 entrance arches.",
+   "s": 12.38,
+   "e": 14.629
+  },
+  {
+   "text": "Of those, 76 were numbered for the public.",
+   "s": 15.073,
+   "e": 17.348
+  },
+  {
+   "text": "Your ticket told you which arch to use.",
+   "s": 17.845,
+   "e": 19.823
+  },
+  {
+   "text": "Inside, more numbers guided you to your section,",
+   "s": 20.387,
+   "e": 22.659
+  },
+  {
+   "text": "assigned by social class.",
+   "s": 22.886,
+   "e": 24.162
+  },
+  {
+   "text": "Holding the whole thing together?",
+   "s": 24.796,
+   "e": 25.819
+  },
+  {
+   "text": "About 100,000 cubic metres of travertine stone...",
+   "s": 26.271,
+   "e": 29.927
+  },
+  {
+   "text": "and 300 tonnes of iron clamps.",
+   "s": 30.062,
+   "e": 32.38
+  },
+  {
+   "text": "Look above the northern arches today:",
+   "s": 32.978,
+   "e": 34.567
+  },
+  {
+   "text": "some of those numbers are still there.",
+   "s": 34.978,
+   "e": 36.302
+  },
+  {
+   "text": "Follow Educatips for the facts behind the world.",
+   "s": 36.853,
+   "e": 39.242
+  }
+ ]
+}
