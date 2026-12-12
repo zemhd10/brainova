@@ -69,8 +69,8 @@ const shots = [
   // 11 "Ibu masuk, menatapnya. 'Kamu kenapa, Rum? Kamu baik-baik saja?'"
   { f0: 1122, flash: false, light: 'rs', dof: { cinf: 3 },
     world: ecg(78), cam: [{ u: 0, pos: [X + 0.55, 1.5, 2.3], look: [X + 0.55, 1.0, 0.0], fov: 56 }, { u: 1, pos: [X + 0.55, 1.48, 2.15], look: [X + 0.55, 1.0, 0.0], fov: 54 }],
-    actors: (lf, f) => { const w = walk(f, 1122, 0.8, 0.5), d = Math.min(1.4, w.dist); const moving = w.dist < 1.4;
-      return [arum(f, { expr: 'scared', look: [0.6, 0.1], R: 'phone', propR: phoneHandL }), ibu(f, X + 2.35 - d, -0.05, { expr: 'worry', talk: f >= 1175 && f < 1232, step: moving ? w.phase : null, look: [-0.6, 0.1] })]; } },
+    actors: (lf, f) => { const w = walk(f, 1122, 0.8, 0.5), d = Math.min(0.8, w.dist); const moving = w.dist < 0.8;
+      return [arum(f, { expr: 'scared', look: [0.6, 0.1], R: 'phone', propR: phoneHandL }), ibu(f, X + 1.75 - d, -0.05, { expr: 'worry', talk: f >= 1175 && f < 1232, step: moving ? w.phase : null, look: [-0.6, 0.1] })]; } },
   // 12 "Arum ingin bilang iya. Mulutnya menolak." hand over her own mouth
   { f0: 1255, light: 'rsT', dof: { cinf: 6 }, world: ecg(78), cam: ACU,
     actors: (lf, f) => [arum(f, { expr: f < 1313 ? 'smile' : 'shock', R: f < 1313 ? 'phone' : 'mouth', propR: f < 1313 ? phoneHandL : null, look: [0.4, 0.1] })],
