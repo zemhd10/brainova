@@ -1,66 +1,63 @@
 # Insight Brainova — pelajaran yang masih berlaku
 
-Diperbarui: 11 Des 2026 (data 4–10 Des 2026; metrik Buffer terakhir YouTube 10 Des 15.01 WIB, TikTok 11 Des 03.22 WIB). Terbaru di atas. Dibaca agent riset setiap pagi.
-Sumber detail: `analisis/2026-12-10.md`, `analisis/2026-12-09.md`, `analisis/2026-12-08.md`, `analisis/2026-12-07.md`, `analisis/2026-12-06.md`, `analisis/2026-12-05.md`, `analisis/2026-12-02.md`, `analisis/2026-12-01.md`, `analisis/2026-11-30.md`, `analisis/2026-11-29.md`.
+Diperbarui: 13 Des 2026 ±05.15 WIB (data 6–12 Des 2026; metrik Buffer terakhir YouTube 12 Des 19.21 WIB, TikTok 13 Des 01.24 WIB). Terbaru di atas. Dibaca agent riset setiap pagi.
+Sumber detail: `analisis/2026-12-12.md` (terbaru), `analisis/2026-12-10.md`, `analisis/2026-12-09.md`, `analisis/2026-12-08.md`, `analisis/2026-12-07.md`, `analisis/2026-12-06.md`, `analisis/2026-12-05.md`, `analisis/2026-12-02.md`, `analisis/2026-12-01.md`, `analisis/2026-11-30.md`, `analisis/2026-11-29.md`.
 
 > 🎯 **TARGET PENGGUNA (30 Nov 2026): 10 juta views YouTube sampai 28 Feb 2027.** Strategi dan tugas tiap agent ada di **`analisis/target-10jt.md`**. Wajib dibaca sebelum memilih ide, menulis naskah, membuat metadata, atau memproduksi.
-> Progres (data 10 Des 15.01 WIB): 52.900 views dari video sejak 30 Nov (0,53%). Butuh ±124 rb/hari selama 80 hari ke depan. Tempo sekarang ±4 rb/hari.
+> Progres (data 12 Des 19.21 WIB): 58.248 views dari video sejak 30 Nov (0,58%). Butuh ±127 rb/hari selama 78 hari ke depan. Tempo rata-rata ±4,5 rb/hari, 2 hari terakhir hanya ±2,5 rb/hari.
 
-> ⛔ **12 Des 05.15 WIB: analisis 11 Des TIDAK jalan — koneksi Buffer terputus, tidak ada metrik.** Poin di bawah masih dari data 4–10 Des dan belum diperbarui. Hasil uji Driver Menuju Lokasi P1–P2 dan Suara di Rekaman belum terbaca, dan belum diketahui apakah 11 Des benar-benar tayang. Lihat `analisis/2026-12-11.md`.
+> 🚦 **Status per 13 Des 05.15 WIB**
+> - **Hari ini bentrok:** Hapus Objek P1 (07.00) dan P2 (09.30 YT / 09.50 TT) **terjadwal**; Saldo Bohong P1 (07.00), P2 (12.00) dan Cukur (18.00) masih **draft**. Pilih satu series, P2 di 12.00, dan pastikan fakta 18.00 terjadwal.
+> - **Kretek Jari YouTube GAGAL** (12 Des): "daily posting limit for this channel has been reached". Upload ulang (langsung di aplikasi kalau perlu).
+> - **Stok belum tayang:** Kretek Jari (YT), Suara di Rekaman (YT+TT, draft sejak 11 Des), Darahmu Tidak Pernah Biru (YT+TT, draft sejak 12 Des), Saldo Bohong P1–P2, Cukur.
+> - **Anomali:** Upsweep di YouTube 191 views di umur ±3 hari (TikTok normal). Cek status video di YouTube Studio.
 
-> 🚦 **Status per 11 Des 05.20 WIB**
-> - **11 Des: keenam post Brainova masih DRAFT** (Driver Menuju Lokasi P1 07.00, P2 12.00, Suara di Rekaman 18.00, YT + TikTok). Draft tidak tayang sendiri.
-> - **10 Des: konten rencana TIDAK tayang.** Jangan Matikan Komputer P1–P2 dan Kretek Jari masih draft (jam sudah lewat). Yang tayang stok: Mesin Nomor Empat P1–P2 dan Bau Hujan. Tidak ada video sore.
-> - **Stok siap tayang:** Jangan Matikan Komputer P1–P2 dan Kretek Jari (`videos/2026-12-10/`). Antrean Nol P2 TikTok (gagal 3×) dilepas saja. Radio Buzzer tidak perlu dipaksa (poin 3).
-> - **Anomali:** Upsweep di YouTube hanya 65 views di umur ±20 jam. Cek status video di YouTube Studio.
-
-1. **[11 Des, mengoreksi poin 1 (10 Des)] "Aturan + hitung mundur" BUKAN formula YouTube: 2 dari 2 uji berhenti di baseline. Tapi angka yang terlihat di layar membantu retensi TikTok.**
-   - Antrean Nol 0,85×/0,82× (umur ±49–55 j), Lampu Merah Kemuning 0,93×/0,92× (±26–31 j). Lampu Merah start tercepat (1.207 dalam 5 jam) lalu hanya +4%.
-   - Di TikTok, Lampu Merah terbaik minggu ini: 210 dan 186 views, retensi 37% dan **59%** (tertinggi sejak 29 Nov).
-   - Uji 3: Jangan Matikan Komputer (belum tayang, stok) dan Driver Menuju Lokasi (11 Des). Kalau keduanya juga ≤1,0×, berhenti menjadikan pola ini arah utama.
-   - Jangan produksi premis aturan + hitung mundur baru sebelum uji 3 terbaca. Siapkan 1 series dengan pola lain sebagai pembanding.
-   - Hit lama (100 Orang 24,2 rb, Panggilan S1 22,8 rb) tetap bukti bahwa pola ini *bisa* meledak, tapi belum terulang sejak 29 Nov.
-2. **[11 Des, diperbarui dari poin 4] Part 2 disebar sendiri-sendiri. Judul YouTube Part 2 berdiri sendiri; kalimat pertama VO dan caption TikTok Part 2 dibuka dengan "Lanjutan [premis 1 kalimat]".**
-   - YouTube: Part 2 ≥ Part 1 di 6 dari 9 series, 2 seimbang (Antrean Nol, Lampu Merah), 1 turun (Jaring). Pinjaman Laut P2 1.923 vs P1 1.370.
-   - TikTok: Lampu Merah P2 dengan pembuka ringkasan premis retensi 59%. Part 2 lain 22–26% (Patok, Magnet, Buku Ronda, Pinjaman Laut, Mesin Nomor Empat). *Baru 1 kasus*; Driver P2 (11 Des) jadi kasus ke-2.
+1. **[13 Des, BARU] Slot fakta terbaik = mitos tubuh yang dibantah + uji/eksperimen nyata. Inilah satu-satunya sumber pencilan 2 minggu terakhir.**
+   - Jari Keriput ("bukan karena air, tapi saraf" + eksperimen kelereng) YT 4.059 (3,1×). Kretek Jari ("bikin radang sendi?" + dokter menguji 50 tahun) TT 326 (2,14×), retensi 50%.
+   - Fakta "asal-usul" tanpa mitos dibantah (Bau Hujan) hanya 0,87× YT / 0,68× TT. *Sampel 2 vs 1.*
+   - Kalimat pertama = mitos yang dibantah; kalimat kedua = siapa yang mengujinya dan bagaimana. ≤50 dtk.
+   - Slot fakta 18.00 kosong 10–12 Des: tayangkan stok dulu (Kretek Jari YT, Darah Biru, Cukur) sebelum menulis fakta baru.
+2. **[13 Des, mengoreksi poin 1 (11 Des)] Pola "aturan + hitung mundur/angka progres di layar" DIHENTIKAN sebagai arah utama series.**
+   - YouTube 3 dari 3 uji di baseline atau di bawahnya: Antrean Nol 0,91×/0,87×, Lampu Merah 1,00×/1,02×, Jangan Matikan Komputer 0,87×/**0,47×**. Driver Menuju Lokasi (uji 4) pembacaan awal juga baseline (P1 1.307 di umur 10 jam).
+   - Koreksi: "angka di layar membantu retensi TikTok" tidak terulang. Jangan Matikan Komputer 30%/18%, Driver 30%/30%. Lampu Merah P2 58% tetap satu-satunya kasus.
+   - Stok series pola pembanding (Hapus Objek, Saldo Bohong) belum terbaca. Tunggu hasilnya sebelum riset premis series baru.
+3. **[13 Des, BARU — dugaan] Part 2 yang tayang <3 jam setelah Part 1 paling lemah di YouTube. Jaga jeda P1 → P2 ±5 jam (07.00 → 12.00).**
+   - Jangan Matikan Komputer jeda 1 j 51 m: P2 = 0,54× P1 (608 vs 1.125). Mesin Nomor Empat jeda 2 j 27 m: 0,90×. Series dengan jeda 3,5–5 jam: P2 0,96–1,40× P1.
+   - *Baru 2 kasus.* Driver (jeda 2 j 36 m) dan Hapus Objek (dijadwalkan 2,5 jam) jadi kasus berikutnya.
+4. **[11 Des, diperbarui 13 Des] Part 2 disebar sendiri-sendiri. Judul YouTube Part 2 berdiri sendiri; kalimat pertama VO dan caption TikTok Part 2 dibuka dengan "Lanjutan [premis 1 kalimat]".**
+   - TikTok: 2 dari 2 Part 2 dengan "Lanjutan" lebih tinggi retensinya dari semua Part 2 tanpa "Lanjutan" (Lampu Merah P2 58%, Driver P2 30% vs 18–25%). Efeknya tidak sebesar dugaan awal.
    - Judul, deskripsi, dan caption part final jangan membongkar twist; tulis sebagai pertanyaan.
-3. **[11 Des, diperkuat] Slot fakta: "sains tubuh/kehidupan sehari-hari" yang membantah anggapan umum di kalimat pertama, ≤50 dtk. Misteri sinyal/suara tidak perlu ditayangkan lagi.**
-   - Jari Keriput ("bukan karena air, tapi saraf", 46 dtk) satu-satunya video 7 hari terakhir yang lewat 2× median: 4.057 (2,98×).
-   - Sinyal/suara 5 kasus lemah: Sinyal Wow 1,06×, Paus 52 Hertz 0,79×, Radio Buzzer TT 0,96×, Upsweep YT 65 views (0,05×) dan retensi TT 19% (terendah).
-   - Uji sains tubuh: Bau Hujan (10 Des; TT 95 views di umur ±15 jam, YT belum terbaca), Suara di Rekaman (11 Des), Kretek Jari (stok, belum tayang).
-4. **[11 Des, diperbarui dari poin 3] Setiap slot harus tayang, dan konten yang direncanakan harus tayang sesuai rencana.**
-   - 10 Des semua slot terisi (3 YT, 3 TT), tapi dengan stok, sehingga uji yang direncanakan (Jangan Matikan Komputer, Kretek Jari) tidak terjadi. Tidak ada video sore.
-   - Draft Buffer tidak tayang sendiri (10 dan 11 Des keenam post masih draft), dan Buffer hanya menampung 10 post terjadwal sekaligus. Ubah draft jadi terjadwal sebelum slot pertama.
-   - Video yang gagal 2× lewat Buffer sebaiknya diupload langsung di aplikasi.
-   - Sebelum mempublikasikan draft lama, cek apakah videonya sudah tayang (Paus 52 Hertz duplikat hanya 21 views).
-5. **[8 Des, diperkuat 11 Des] Baseline YouTube ±1,36 rb per video, apa pun format, jam, dan judulnya. Hanya video pencilan yang bisa mengejar target.**
-   - 4–9 Des: median 1.360, 14 dari 16 video di 0,79–1,41×. Series 1.360 (n=12) vs fakta 1.256 (n=4).
-   - Jam tayang tidak berpengaruh: pagi 1.377 (n=6), siang 1.349 (n=7); sore hanya 3 video.
+5. **[13 Des, diperbarui dari poin 4] Setiap slot harus tayang, sesuai rencana, maksimal 3 upload YouTube per hari.**
+   - 11 dan 12 Des hanya 2 video YouTube/hari; konten bergeser 1 hari (Jangan Matikan Komputer tayang 11 Des, Driver 12 Des).
+   - Upload ke-3 YouTube 12 Des ditolak: "daily posting limit for this channel has been reached". Penyebab belum jelas (dugaan: upload lain ke akun Google yang sama ikut terhitung).
+   - Draft Buffer tidak tayang sendiri, dan Buffer hanya menampung 10 post terjadwal sekaligus. Ubah draft jadi terjadwal sebelum slot pertama, dan jangan menjadwalkan dua series di hari yang sama.
+   - Video yang gagal 2× lewat Buffer sebaiknya diupload langsung di aplikasi. Sebelum mempublikasikan draft lama, cek apakah videonya sudah tayang (Paus 52 Hertz duplikat hanya 23 views).
+6. **[8 Des, diperkuat 13 Des] Baseline YouTube ±1,3 rb per video, apa pun format, jam, dan judulnya. Hanya video pencilan yang bisa mengejar target.**
+   - 6–11 Des: median 1.300 (n=15), 13 dari 15 video di 0,8–1,2×. Series 1.302 (n=12), fakta 1.132 (n=3, tanpa Upsweep).
+   - Jam tayang tidak berpengaruh: pagi 1.309 (n=6), siang 1.239 (n=8).
    - Pilih premis yang punya peluang ≥20 rb, bukan premis "aman".
-6. **[9 Des, diperkuat 11 Des] Premis "dilupakan/tidak dikenali" berhenti di ±1,0×. Jangan dipakai untuk series baru.**
-   - 4 dari 4: Magnet 1,03×, Buku Ronda P1 0,95×, Pinjaman Laut P1 1,01×, Mesin Nomor Empat (10 Des, TT 0,89×/0,82×, YT masih pembacaan awal).
+7. **[9 Des, diperkuat 11 Des] Premis "dilupakan/tidak dikenali" berhenti di ±1,0×. Jangan dipakai untuk series baru.**
+   - 4 dari 4: Magnet 1,03×, Buku Ronda P1 0,95×, Pinjaman Laut P1 1,01×, Mesin Nomor Empat P1 1,01× / P2 0,91× (final).
    - Dugaan: hit Mama (Panggilan S1 P2 12,6 rb, Bayanganku P2 5,7 rb) bekerja karena ancamannya terus naik, bukan karena tokohnya tidak dikenali.
-7. **[11 Des, diperbarui dari poin 8] Kecepatan jam pertama YouTube menipu. Nilai series YouTube di ±26–48 jam, fakta di ±72 jam, TikTok di ≥30 jam.**
-   - Lampu Merah P1 1.207 (5 j) → 1.261 (31 j), +4%. Antrean Nol P1 788 (5 j) → 1.157, +47%. Magnet P1 849 (2,5 j) dan Pinjaman Laut P1 796 (2 j) berhenti di ±1,4 rb. Hasil akhir semuanya di baseline.
-   - Series YouTube bisa naik di hari ke-2 (Pinjaman Laut P2 +35%), lalu datar. Fakta kuat tumbuh 2–4 hari (Jari Keriput +90% di hari ke-2). Video >2 hari naik 0–3% per hari.
-   - Koreksi: TikTok masih tumbuh banyak sampai ±30 jam (Upsweep 55 → 135, Lampu Merah P2 150 → 186 antara umur 10 dan 33 jam). Setelah ±40 jam baru datar.
-8. **[6 Des, diperbarui 11 Des] Part 1 series macet. Belum ada series LANJUTKAN (≥10 rb dalam 24 jam) sejak Panggilan S1 (29 Nov).**
-   - Part 1 terbaca: Jaring 1.653, Magnet 1.394, Patok 1.384, Pinjaman Laut 1.370, Buku Ronda 1.297, Lampu Merah 1.261, Antrean Nol 1.157, S2 1.143.
-9. **[3 Des] Jangan buat Season 2 kecuali series berstatus LANJUTKAN.** Panggilan S2 P1 hanya 1.143, 5% dari S1 (22,8 rb). Premis tidak boleh diulang (lihat `target-10jt.md`).
-10. **[1 Des] Cek orisinalitas wajib sebelum naskah ditulis, dan nama tokoh harus baru di tiap series.**
+8. **[11 Des, diperkuat 13 Des] Kecepatan jam pertama YouTube menipu. Nilai series YouTube di ±26–48 jam, fakta di ±72 jam, TikTok di ≥30 jam.**
+   - Start 840–851 dalam 2,5–7 jam (Mesin P1/P2, Bau Hujan) berakhir di 1,1–1,3 rb, sama dengan start 1.207 dalam 5 jam (Lampu Merah P1 → 1.303).
+   - Video >2 hari naik 0–6% per 2 hari. TikTok masih tumbuh sampai ±30 jam, setelah ±40 jam datar.
+9. **[6 Des, diperbarui 13 Des] Part 1 series macet. Belum ada series LANJUTKAN (≥10 rb dalam 24 jam) sejak Panggilan S1 (29 Nov).**
+   - Part 1 terbaca: Jaring 1.654, Magnet 1.396, Patok 1.386, Pinjaman Laut 1.374, Mesin 1.315, Driver 1.307 (awal), Lampu Merah 1.303, Buku Ronda 1.300, Antrean Nol 1.183, S2 1.144, Jangan Matikan Komputer 1.125.
+10. **[3 Des] Jangan buat Season 2 kecuali series berstatus LANJUTKAN.** Panggilan S2 P1 hanya 1.144, 5% dari S1 (22,8 rb). Premis tidak boleh diulang (lihat `target-10jt.md`).
+11. **[1 Des] Cek orisinalitas wajib sebelum naskah ditulis, dan nama tokoh harus baru di tiap series.**
     - Hindari trope creepypasta umum (doppelganger, pesan dari diri sendiri, panggilan misterius versi umum, lantai yang tidak ada).
     - Cari dulu dengan WebSearch (ID + EN), lalu catat di "## Cek orisinalitas".
-11. **[28 Nov, diperbarui 11 Des] YouTube adalah mesin utama. TikTok hampir selalu ±125–210 views** (median 159, 4–9 Des). Satu-satunya pengecualian sejak 29 Nov: Magnet P1 (548). Nilai konten dari YouTube.
-12. **[27–28 Nov, diperbarui 11 Des] Retensi TikTok ditentukan hook dan premis, bukan durasi. Retensi ≥50% ciri video yang meledak, tapi bukan jaminan.**
-    - Retensi tertinggi sejak 29 Nov: Lampu Merah P2 59% (186 views), Magnet P1 47% (548), Lampu Merah P1 37% (65,6 dtk). Terendah: Upsweep 19% (48,4 dtk).
-    - Median 4–9 Des: ≤60 dtk 28% (n=9) vs >60 dtk 24% (n=7). Selisih kecil.
-    - Tetap tulis naskah cerita ≤60 dtk (±110–130 kata, aturan pengguna).
-13. **[30 Nov, diperbarui 11 Des] Pertanyaan di akhir video hampir tidak menghasilkan komentar YouTube.**
-    - 1 komentar di 24 video sejak 2 Des (Lampu Merah P1).
-    - Yang pernah berhasil: pertanyaan soal hak yang kontroversial (Meteorit: "hak siapa?", 7 komentar).
-    - Di TikTok, pertanyaan emosional "Sendirian atau diabaikan?" (Paus 52 Hertz) memberi 3 komentar; lainnya 0–2. *Sampel kecil.*
-14. **[Catatan data, diperbarui 11 Des]**
-    - Buffer memperbarui metrik sekali sehari: YouTube ±13.00–15.00 WIB (10 Des 15.01), TikTok dini hari (11 Des 03.22). Laporan ±05.15 WIB melihat YouTube kemarin di umur beberapa jam saja (yang terbaca layak adalah H-2), TikTok kemarin di umur ±15–19 jam.
+12. **[28 Nov, diperbarui 13 Des] YouTube adalah mesin utama. TikTok hampir selalu ±100–220 views** (median 152, 6–11 Des). Pengecualian sejak 29 Nov: Magnet P1 (548) dan Kretek Jari (326). Nilai konten dari YouTube, tapi TikTok berguna sebagai sinyal awal premis fakta.
+13. **[27–28 Nov, diperbarui 13 Des] Retensi TikTok ditentukan hook dan premis, bukan durasi.**
+    - Kretek Jari 48 dtk → 50%; Upsweep 48 dtk → 19%. Durasi sama, hasil jauh beda.
+    - Median 6–12 Des: ≤60 dtk 27% (n=12) vs >60 dtk 25% (n=7).
+    - Tetap tulis naskah cerita ≤60 dtk (±110–130 kata, aturan pengguna) dan fakta ≤50 dtk.
+14. **[30 Nov, diperbarui 13 Des] Pertanyaan di akhir video hampir tidak menghasilkan komentar YouTube.**
+    - 3 komentar YouTube dalam 7 hari (Lampu Merah P1, Driver P1, Driver P2 — Driver memakai pertanyaan pilihan "Kamu bakal ikuti siapa?").
+    - Yang pernah berhasil: pertanyaan soal hak yang kontroversial (Meteorit: "hak siapa?", 7 komentar). *Sampel kecil.*
+15. **[Catatan data, diperbarui 13 Des]**
+    - Buffer memperbarui metrik sekali sehari: YouTube sore/malam (12 Des 19.21), TikTok dini hari (13 Des 01.24). Laporan ±05.15 WIB melihat YouTube kemarin di umur beberapa jam saja (bacaan layak = H-1), TikTok kemarin di umur ±14–16 jam.
     - Video yang umurnya <24 jam selalu dianggap pembacaan awal.
-    - `shares` TikTok selalu 0, dan `reach` 0 di semua post sejak 8 Des. Anggap tidak tersedia.
-    - Upload YouTube langsung (tanpa Buffer) tidak membawa judul/durasi; 10 Des dua video YT (10.23 dan 12.34) hanya bisa dicocokkan dari jam TikTok. Catat judul final, link Shorts, dan jam tayang aktual di `naskah/[tanggal]/`.
+    - `shares` TikTok hampir selalu 0, dan `reach` 0 di semua post sejak 11 Des. Anggap tidak tersedia.
+    - Upload YouTube langsung (tanpa Buffer) tidak membawa judul/durasi; cocokkan dari jam TikTok. Catat judul final, link Shorts, dan jam tayang aktual di `naskah/[tanggal]/`.
