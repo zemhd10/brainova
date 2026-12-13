@@ -8,7 +8,7 @@ Reads <project>/web/cues.js (frame cues) and <project>/sound.json:
 }
 music styles: mystery, fact, sea (sfxlib loops), drone (tense hum), none (silence).
 sfx: any sfxlib name (whoosh thud step sting pop ting laugh click off creak knock wind shutter splash ring heart ...)
-     plus tok (kentongan), clank (metal), snore, hop (soft thud), steps (n steps), lampsoff (n clicks spread to "until"), doorcreak.
+     plus tok (kentongan), clank (metal), snore, scrape, peluit (priiit), siul (fiuuu), hop (soft thud), steps (n steps), lampsoff (n clicks spread to "until"), doorcreak.
 Writes <project>/music.wav and <project>/sfx.wav; then mix with tools/semi3d/engine/mix.py voice.wav music.wav sfx.wav.
 """
 import sys, os, re, json
@@ -53,7 +53,16 @@ def scrape():   # "sret": gesekan kasar badan ke dinding (noise pita tengah, nai
     d = 0.7; t = np.arange(int(d * SR)) / SR
     x = hpf(lpf(noise(d, 0.06, 0.3), 2600), 350) * (0.75 + 0.25 * np.sin(2 * np.pi * 38 * t)) * np.sin(np.pi * np.minimum(1, t / d)) ** 0.7
     return x * 1.4
-CUSTOM = {'tok': tok, 'clank': clank, 'snore': snore, 'scrape': scrape}
+def peluit():   # "priiit": peluit tukang parkir (nada tinggi bergetar cepat, ujung dipotong)
+    d = 0.55; t = np.arange(int(d * SR)) / SR
+    f = 2900 + 140 * np.sin(2 * np.pi * 32 * t); ph = 2 * np.cumsum(f) * np.pi / SR
+    env = np.minimum(1, t / 0.02) * np.minimum(1, (d - t) / 0.03)
+    return (np.sin(ph) * 0.6 + np.sin(2 * ph) * 0.12 + hpf(noise(d, 0.0, 0.05), 3000) * 0.3) * env * 0.7
+def siul():     # "fiuuu~": siulan manusia, nada naik-turun pelan
+    d = 0.9; t = np.arange(int(d * SR)) / SR
+    f = 1250 + 380 * np.sin(np.pi * t / d) + 25 * np.sin(2 * np.pi * 6 * t); ph = 2 * np.cumsum(f) * np.pi / SR
+    return np.sin(ph) * np.sin(np.pi * t / d) ** 0.6 * 0.5
+CUSTOM = {'tok': tok, 'clank': clank, 'snore': snore, 'scrape': scrape, 'peluit': peluit, 'siul': siul}
 
 m = np.zeros(N); s = np.zeros(N)
 mus = sorted(SND.get('music', []), key=lambda x: T(x['at']))
