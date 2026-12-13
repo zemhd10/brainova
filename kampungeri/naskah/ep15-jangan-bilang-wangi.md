@@ -48,7 +48,7 @@ Dicek 14 Des 2026 dengan WebSearch (ID & EN): "kuntilanak bau melati jual parfum
 ## Metadata final
 
 ### YouTube Shorts
-Judul: Kalau Cium Bau Melati Malam-Malam, Jangan Bilang Wangi (55 karakter)
+Judul: Kalau Cium Bau Melati Malam-Malam, Jangan Bilang Wangi (54 karakter)
 Deskripsi:
 Bimo mencium bau melati di gang yang gelap, lalu tanpa sadar memujinya. Yang terakhir melakukan itu, tidak pernah bisa lepas lagi.
 Follow Kampung Ngeri, besok ada cerita baru.
