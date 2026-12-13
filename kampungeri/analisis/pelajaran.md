@@ -2,6 +2,19 @@
 
 Dibaca oleh tugas "Kampungeri – naskah harian" (jam 05.47) dan ikut menentukan isi naskah. Terbaru di atas.
 
+## 14 Des 2026 — permintaan pengguna: lebih seram, twist tetap lucu
+
+Pengguna (setelah ep14 "Jangan Bersiul Malam-Malam"): cerita dibuat **lebih seram**, tapi plot twist-nya tetap **lucu**. Kelemahan ep14: Gendu sudah terlihat jelas dan langsung lucu di ±40% (begitu "Terus, Mas" muncul), sehingga bagian seramnya pendek.
+
+Aturan untuk setiap naskah mulai ep15:
+1. **Dua pertiga pertama benar-benar horor, tanpa lelucon.** Tidak ada kata, pop, atau ekspresi yang lucu sebelum twist. Nada narator serius dan berbisik.
+2. **Pantangan punya taruhan yang menakutkan.** Sebutkan akibat yang beredar di kampung dalam 1 kalimat pendek, misalnya "Yang terakhir melanggarnya, tidak pernah pulang." atau "Besoknya, sandalnya ditemukan di bawah beringin." Akibat ini nanti dibelokkan oleh twist.
+3. **Teror naik tiga tahap**, masing-masing lebih dekat: bunyi dari jauh → tanda fisik (bayangan, bau, lampu padam, pintu bergerak) → sosok tepat di belakang/di depan korban. Pakai detail indra yang konkret (bunyi, bau, dingin, gelap).
+4. **Sembunyikan wujud hantu selama mungkin.** Sebelum twist, cukup siluet, mata menyala, tangan, atau bayangan di `light: 'dark'`. Wajah lucu hantu baru terlihat saat twist.
+5. **Twist di ±2/3 berupa pembalikan yang lucu**, tetap sesuai folklor hantunya, dan menjawab akibat seram di aturan 2 (contoh pola: "tidak pernah pulang" ternyata karena keasyikan diajak main kartu oleh hantunya).
+6. **Penutup kembali seram** (ending loop ke pembuka), lalu pertanyaan komentar dan CTA baku.
+7. Di "## Arahan suara": bagian horor dibaca lambat, berat, dengan jeda panjang. Di "## Scene": pakai `light: 'dark'`, musik `drone`, dan SFX tegang (heart, sting, wind) sampai twist; musik ceria (`fact`) baru setelah twist.
+
 ## 6 Des 2026 — disetujui pengguna
 
 Data Buffer (ep01–ep05): ep01 "Kentongan Tiga Kali" 14,4 rb; ep02–ep04 4,7–5,5 rb; ep05 masih baru. Per video ±3× Brainova, walau cuma 1 video/hari. Like ±0,6–1,1%, **komentar hampir nol**.
