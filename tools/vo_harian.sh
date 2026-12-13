@@ -50,6 +50,7 @@ for TANGGAL in $TANGGAL_LIST; do
   set -e
   [ $KODE -ne 0 ] && HASIL=$KODE
   echo "$(TZ=Asia/Jakarta date '+%F %H:%M') WIB" >> "$OUT/status.txt"
+  git add "$OUT" 2>/dev/null || true
 done
 [ $ADA -eq 1 ] || { echo "Tidak ada naskah Brainova untuk: $TANGGAL_LIST"; HASIL=1; }
 
@@ -65,4 +66,15 @@ if ls kampungeri/naskah/ep[0-9][0-9]-*.md >/dev/null 2>&1; then
 fi
 # ---- Educatips: antrean episode (educatips/naskah/epNN-*.md) -> educatips/vo/epNN-*.wav (suara Sadaltager, EN) ----
 vo_educatips
+
+# Commit + push sendiri semua VO yang dibuat (semua tanggal), supaya tidak bergantung pada
+# instruksi tugas terjadwal yang hanya menyebut satu folder vo/[tanggal]/.
+set +e
+if ! git diff --cached --quiet; then
+  git -c user.name="${GIT_AUTHOR_NAME:-Brainova VO}" -c user.email="${GIT_AUTHOR_EMAIL:-noreply@anthropic.com}" \
+    commit -qm "VO harian $(TZ=Asia/Jakarta date +%F): $TANGGAL_LIST" \
+    && { git push -q origin HEAD:main || { git pull -q --rebase origin main && git push -q origin HEAD:main; }; } \
+    && echo "VO ter-commit dan ter-push ke main."
+fi
+set -e
 exit $HASIL
