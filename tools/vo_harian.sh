@@ -19,23 +19,39 @@ if [ "${1:-}" = "--hanya" ] && [ "${2:-}" = "educatips" ]; then
   git pull -q --ff-only origin main || true
   vo_educatips; exit 0
 fi
-TANGGAL="${1:-$(TZ=Asia/Jakarta date -d tomorrow +%F)}"
-NASKAH="naskah/$TANGGAL"
-OUT="vo/$TANGGAL"
+# Sejak 14 Des 2026 Brainova diproduksi H-2: naskah hari ini untuk tayang LUSA.
+# Tanpa argumen, VO dibuat untuk LUSA (wajib) dan juga BESOK kalau naskahnya ada tapi VO-nya belum
+# (masa transisi / susulan). vo_gemini.py melewati .wav yang sudah ada.
+if [ -n "${1:-}" ]; then
+  TANGGAL_LIST="$1"; TUNGGU="$1"
+else
+  BESOK="$(TZ=Asia/Jakarta date -d tomorrow +%F)"
+  LUSA="$(TZ=Asia/Jakarta date -d '2 days' +%F)"
+  TANGGAL_LIST="$BESOK $LUSA"; TUNGGU="$LUSA"
+fi
 
 # tunggu naskah sampai 60 menit (tugas naskah jam 05.40 mungkin belum push)
 for i in $(seq 1 12); do
   git pull -q --ff-only origin main || true
-  if ls "$NASKAH"/[0-9][0-9]-*.md >/dev/null 2>&1; then break; fi
-  echo "Naskah $NASKAH belum ada, cek lagi 5 menit lagi ($i/12)"; sleep 300
+  if ls "naskah/$TUNGGU"/[0-9][0-9]-*.md >/dev/null 2>&1; then break; fi
+  echo "Naskah naskah/$TUNGGU belum ada, cek lagi 5 menit lagi ($i/12)"; sleep 300
 done
-ls "$NASKAH"/[0-9][0-9]-*.md >/dev/null 2>&1 || { echo "Naskah $NASKAH tidak ditemukan."; exit 1; }
 
-set +e
-python3 tools/vo_gemini.py "$NASKAH" "$OUT"
-HASIL=$?
-set -e
-echo "$(TZ=Asia/Jakarta date '+%F %H:%M') WIB" >> "$OUT/status.txt"
+HASIL=0; ADA=0
+for TANGGAL in $TANGGAL_LIST; do
+  NASKAH="naskah/$TANGGAL"; OUT="vo/$TANGGAL"
+  if ! ls "$NASKAH"/[0-9][0-9]-*.md >/dev/null 2>&1; then
+    echo "Naskah $NASKAH tidak ditemukan, dilewati."; continue
+  fi
+  ADA=1
+  set +e
+  python3 tools/vo_gemini.py "$NASKAH" "$OUT"
+  KODE=$?
+  set -e
+  [ $KODE -ne 0 ] && HASIL=$KODE
+  echo "$(TZ=Asia/Jakarta date '+%F %H:%M') WIB" >> "$OUT/status.txt"
+done
+[ $ADA -eq 1 ] || { echo "Tidak ada naskah Brainova untuk: $TANGGAL_LIST"; HASIL=1; }
 
 # ---- Kampungeri: antrean episode (kampungeri/naskah/epNN-*.md) -> kampungeri/vo/epNN-*.wav ----
 # Hanya naskah yang belum punya VO yang dibuat; kegagalan Kampungeri tidak menggagalkan VO Brainova.
