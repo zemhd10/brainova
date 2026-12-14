@@ -117,6 +117,15 @@ export const CAST = {
            strings: '#efe2c4', qlogo: '#efe2c4', pack: '#2bb3a3', cargo: true, mole: true, thickBrow: true },
   pendengar: { skin: '#e2b48c', hair: 'short', hairCol: '#2a1d18', top: 'hoodie', col: '#2f6a6a', pads: '#5a9a9a', pants: '#3a3e48', shoes: '#f2f2f2', phones: true },
   watkins:{ skin: '#f1d2b8', hair: 'short', hairCol: '#d8d8d8', top: 'labcoat', col: '#f6f7f9', inner: '#6a8a5a', pads: '#ffffff', pants: '#4a4a52', shoes: '#2e2e36', glasses: true, mous: '#d0d0d0' },
+  // uji Semmelweis (15 Des 2026): figur generik Wina 1846, bukan wajah asli tokoh sejarah
+  semmel:{ skin: '#f3d6bd', hair: 'short', hairCol: '#6a4a2e', top: 'coat', col: '#2a2a34', pads: '#44445a', pants: '#26262e', shoes: '#1a1a1e', mous: '#6a4a2e' },
+  dok19a:{ skin: '#f1d2b8', hair: 'short', hairCol: '#9a9aa2', top: 'coat', col: '#3a3026', pads: '#5a4a3a', pants: '#2a2420', shoes: '#1a1a1e', beard: '#9a9aa2' },
+  dok19b:{ skin: '#f7e0cc', hair: 'short', hairCol: '#2a1e18', top: 'coat', col: '#2e3440', pads: '#4a5262', pants: '#22262e', shoes: '#1a1a1e', mous: '#2a1e18' },
+  dok19c:{ skin: '#ecc8a8', hair: 'short', hairCol: '#5a4030', top: 'coat', col: '#4a3a44', pads: '#6a5a64', pants: '#2a2228', shoes: '#1a1a1e', glasses: true },
+  kollet:{ skin: '#f1d2b8', hair: 'short', hairCol: '#4a3a2e', top: 'coat', col: '#3e3a32', pads: '#5e5a52', pants: '#2a2622', shoes: '#1a1a1e', beard: '#4a3a2e' },
+  ibu19: { skin: '#f6dcc6', hair: 'bun', hairCol: '#5a3a26', top: 'dress', col: '#6a7a9a', pads: '#e8ecf4', pants: '#6a7a9a', shoes: '#3a2a2a' },
+  ibu19b:{ skin: '#f1d2b8', hair: 'bun', hairCol: '#3a2a1e', top: 'dress', col: '#8a5a4a', pads: '#f2e4dc', pants: '#8a5a4a', shoes: '#3a2a2a' },
+  bidan19:{ skin: '#f3d6bd', hair: 'bun', hairCol: '#6a4a32', top: 'dress', col: '#5a6a5a', pads: '#eef2ea', pants: '#5a6a5a', shoes: '#3a2a2a', apron: '#f6f4ee' },
 };
 
 // arm poses: [upper, fore] degrees from straight-down, + = outward
