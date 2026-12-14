@@ -1,68 +1,62 @@
 # Insight Brainova — pelajaran yang masih berlaku
 
-Diperbarui: 14 Des 2026 ±05.35 WIB (data 7–13 Des 2026; metrik Buffer terakhir YouTube 13 Des 21.39 WIB, TikTok 14 Des 00.25 WIB). Terbaru di atas. Dibaca agent riset setiap pagi.
-Sumber detail: `analisis/2026-12-13.md` (terbaru), `analisis/2026-12-12.md`, `analisis/2026-12-10.md`, `analisis/2026-12-09.md`, `analisis/2026-12-08.md`, `analisis/2026-12-07.md`, `analisis/2026-12-06.md`, `analisis/2026-12-05.md`, `analisis/2026-12-02.md`, `analisis/2026-12-01.md`, `analisis/2026-11-30.md`, `analisis/2026-11-29.md`.
+Diperbarui: 15 Des 2026 ±05.30 WIB (data 8–14 Des 2026; metrik Buffer terakhir YouTube 15 Des 00.07 WIB, TikTok 14 Des 23.29 WIB). Terbaru di atas. Dibaca agent riset setiap pagi.
+Sumber detail: `analisis/2026-12-14.md` (terbaru), `analisis/2026-12-13.md`, `analisis/2026-12-12.md`, `analisis/2026-12-10.md`, `analisis/2026-12-09.md`, `analisis/2026-12-08.md`, `analisis/2026-12-07.md`, `analisis/2026-12-06.md`, `analisis/2026-12-05.md`, `analisis/2026-12-02.md`, `analisis/2026-12-01.md`, `analisis/2026-11-30.md`, `analisis/2026-11-29.md`.
 
 > 🎯 **TARGET PENGGUNA (30 Nov 2026): 10 juta views YouTube sampai 28 Feb 2027.** Strategi dan tugas tiap agent ada di **`analisis/target-10jt.md`**. Wajib dibaca sebelum memilih ide, menulis naskah, membuat metadata, atau memproduksi.
-> Progres (data 13 Des 21.39 WIB): 61.425 views dari 39 video sejak 30 Nov (0,61%). Butuh ±129 rb/hari selama 77 hari ke depan. Tempo rata-rata ±4,4 rb/hari.
+> Progres (data 15 Des 00.07 WIB): **63.874 views dari 41 video sejak 30 Nov (0,64%)**. Tempo ±4,3 rb/hari; butuh ±131 rb/hari selama 76 hari. **Checkpoint 31 Des (≥1,5 jt; <1 jt = evaluasi target bersama pengguna) hampir pasti terlewat**: proyeksi ±0,13 jt.
+> ⚠️ `target-10jt.md` belum mencerminkan konsep baru (masih menulis "series mesin utama"). Untuk konten Brainova mulai 15 Des, ikuti konsep Arka di bawah.
 
-> 🚦 **Status per 14 Des 05.35 WIB**
-> - **Hari ini (14 Des) belum ada post terjadwal di Buffer**, dan video Alarm Larangan/Gula belum diproduksi.
-> - **Stok siap tayang (draft di Buffer):** Saldo Bohong P1–P2 (YT+TT), Cukur Tidak Bikin Tebal (YT+TT), Darahmu Tidak Pernah Biru (YT+TT), Suara Sendiri di Rekaman (YT+TT). **Kretek Jari YouTube** masih error (limit harian, 12 Des).
-> - Usul hari ini: Saldo Bohong P1 07.00 → P2 12.00, Kretek Jari (YT) / Cukur 18.00. Paket Alarm Larangan + Gula jadi stok.
-> - **Anomali:** Hapus Objek P1 YouTube hilang dari Buffer; upload langsung 13 Des 10.58 WIB (`b2Dc9end5_o`) hanya 10 views. Upsweep YouTube 217 views (TikTok normal). Cek keduanya di YouTube Studio.
+> 🚦 **Status per 15 Des 05.15 WIB**
+> - **Konsep baru Brainova mulai tayang 15 Des: fakta & misteri nyata dipandu Arka (`tokoh/arka.md`), 2 video/hari (08.00 dan 12.00), tanpa series.** Disetujui pengguna 14 Des.
+> - **Video 15 Des (Gelitik 08.00, Gunung Padang 12.00) dan 16 Des (Bulan Makin Jauh, Hujan Daging) masih DRAFT di Buffer, belum terjadwal.**
+> - Stok fakta yang sudah jadi (tanpa Arka): Kretek Jari (YouTube error "daily posting limit", gagal lagi 14 Des 17.43), Cukur Tidak Bikin Tebal, Darahmu Tidak Pernah Biru, Suara Sendiri di Rekaman. Semua YT+TT di Buffer.
 
-1. **[14 Des, BARU] Dua sinyal series terbaru sama-sama memakai jangkar aplikasi/HP sehari-hari dengan judul "situasi biasa yang janggal", tanpa angka.**
-   - Driver Menuju Lokasi P1 "Ojol Ini Datang ke Unitku, Padahal Aku Tidak Pesan": YouTube **2.734 (2,31×)**, Part 1 pertama yang lewat 2× sejak Panggilan S1 (29 Nov).
-   - Hapus Objek "Apa Pun yang Kuhapus dari Foto, Hilang Beneran" (HP bekas): TikTok P1 **285 (1,90×), retensi 46%**, P2 **349 (2,33×)**. Series pertama yang kedua part-nya lewat 1,5× median TikTok. YouTube P2 1,00× di umur 12 jam; P1 YouTube tidak jelas.
-   - *Masing-masing baru 1 kasus.* Saldo Bohong (dompet digital) dan Alarm Larangan (alarm HP) jadi uji berikutnya.
-2. **[14 Des, mengoreksi poin 8 lama (11 Des)] Nilai series YouTube di ±36–48 jam, bukan di hari yang sama. Angka <24 jam bisa meleset ke dua arah.**
-   - Driver P1 1.307 di jam ke-10 (tampak baseline) → 2.734 di jam ke-36 (+109%). Jangan Matikan Komputer P2 608 → 893 (+47%) di rentang yang sama.
-   - Sebaliknya, start 840–851 dalam beberapa jam (Mesin, Bau Hujan) tetap berakhir di 1,1–1,3 rb.
-   - Video ≥2,5 hari praktis berhenti naik. TikTok tumbuh sampai ±30 jam, setelah ±40 jam datar.
-3. **[13 Des, diperkuat 14 Des] Jeda Part 1 → Part 2 minimal ±5 jam (07.00 → 12.00).**
-   - Jeda <3 jam: P2 selalu di bawah P1, 3 dari 3 (Driver **0,39×**, Jangan Matikan Komputer 0,77×, Mesin 0,89×).
-   - Jeda ≥3,5 jam: 4 dari 4 di 0,96–1,40× (Antrean, Lampu Merah, Buku Ronda, Pinjaman Laut).
-   - Pengecualian TikTok: Hapus Objek P2 (jeda 2 j 50 m) lebih tinggi dari P1. Aturan ini untuk YouTube; di TikTok tetap pakai jeda yang sama supaya jadwal sederhana.
-4. **[13 Des, diperbarui 14 Des] Slot fakta terbaik = mitos tubuh dibantah + uji/eksperimen nyata.**
-   - Jari Keriput YT 4.059 (3,1×); Kretek Jari TT 328 (2,19×), retensi 50%. Fakta "asal-usul" (Bau Hujan) hanya 0,96× YT / 0,69× TT. *Sampel 2 vs 1.*
-   - Kalimat pertama = mitos yang dibantah; kalimat kedua = siapa yang mengujinya dan bagaimana. ≤50 dtk.
-   - **Slot fakta 18.00 kosong 4 hari (10–13 Des).** Tayangkan stok dulu (Kretek Jari YT, Cukur, Darah Biru) sebelum menulis fakta baru.
-5. **[13 Des, diperbarui 14 Des] Setiap slot harus tayang, maksimal 3 upload YouTube per hari.**
-   - 11–12 Des hanya 2 video YouTube/hari, 13 Des hanya 1 yang pasti tayang. Saldo Bohong dan Cukur tetap draft; 14 Des tidak ada yang terjadwal pukul 05.30.
-   - Upload ke-3 YouTube 12 Des ditolak: "daily posting limit for this channel has been reached" (penyebab belum jelas).
-   - Draft Buffer tidak tayang sendiri, dan Buffer hanya menampung 10 post terjadwal. Ubah draft jadi terjadwal sebelum slot pertama; satu series per hari.
-   - Video yang gagal 2× lewat Buffer diupload langsung di aplikasi. Sebelum mempublikasikan draft lama, cek apakah videonya sudah tayang (Paus 52 Hertz duplikat hanya 23 views). Catat judul + link Shorts upload langsung di `naskah/[tanggal]/`.
-6. **[13 Des, diperbarui 14 Des] Pola "aturan + hitung mundur/angka progres di layar" bukan arah utama series.**
-   - YouTube: 3 dari 4 uji di baseline atau di bawahnya (Antrean Nol 1,00×/0,96×, Lampu Merah 1,10×/1,12×, Jangan Matikan Komputer 0,98×/0,75×). Driver P1 (2,31×) satu-satunya pengecualian, kemungkinan karena jangkar ojol (poin 1), bukan karena hitung mundurnya.
-   - "Angka di layar membantu retensi TikTok" tidak terulang (Lampu Merah P2 58% satu-satunya kasus).
-7. **[11 Des, diperbarui 13 Des] Part 2 disebar sendiri-sendiri. Judul YouTube Part 2 berdiri sendiri; kalimat pertama VO dan caption TikTok Part 2 dibuka "Lanjutan [premis 1 kalimat]".**
-   - Hapus Objek P2 TikTok ("Lanjutan HP bekas…") 2,33× median, tapi retensinya 26% (turun dari P1 46%).
-   - Judul, deskripsi, dan caption part final jangan membongkar twist; tulis sebagai pertanyaan.
-8. **[8 Des, diperbarui 14 Des] Baseline YouTube ±1,2–1,3 rb per video, apa pun format dan jamnya. Hanya video pencilan yang bisa mengejar target.**
-   - 7–12 Des: median 1.184 (n=13), 11 dari 13 di 0,75–1,16×. Pencilan: Driver P1 2,31×, Pinjaman Laut P2 1,63×.
-   - Jam tayang belum terbukti berpengaruh (pagi 1.312 vs siang 1.141, selisih karena Driver P1).
-   - Pilih premis yang punya peluang ≥20 rb, bukan premis "aman".
-9. **[9 Des, diperkuat 11 Des] Premis "dilupakan/tidak dikenali" berhenti di ±1,0×. Jangan dipakai untuk series baru.**
-   - 4 dari 4: Magnet, Buku Ronda P1, Pinjaman Laut P1, Mesin Nomor Empat P1/P2.
-   - Dugaan: hit Mama (Panggilan S1 P2 12,6 rb, Bayanganku P2 5,7 rb) bekerja karena ancamannya terus naik.
-10. **[6 Des, diperbarui 14 Des] Belum ada series LANJUTKAN (≥10 rb dalam 24 jam) sejak Panggilan S1 (29 Nov). Jangan buat Season 2 kecuali series berstatus LANJUTKAN.**
-    - Part 1 terbaca: **Driver 2.734**, Jaring 1.654, Magnet 1.396, Patok 1.386, Pinjaman Laut 1.374, Mesin 1.321, Lampu Merah 1.303, Buku Ronda 1.300, Antrean Nol 1.184, JMK 1.165, S2 1.144.
-    - Panggilan S2 P1 hanya 1.144, 5% dari S1. Premis tidak boleh diulang (lihat `target-10jt.md`).
-11. **[1 Des] Cek orisinalitas wajib sebelum naskah ditulis, dan nama tokoh harus baru di tiap series.**
-    - Hindari trope creepypasta umum (doppelganger, pesan dari diri sendiri, panggilan misterius versi umum, lantai yang tidak ada).
-    - Cari dulu dengan WebSearch (ID + EN), lalu catat di "## Cek orisinalitas".
-12. **[28 Nov, diperbarui 14 Des] YouTube adalah mesin utama. TikTok hampir selalu ±100–220 views** (median 150, 7–12 Des).
-    - Pengecualian: Magnet P1 (548), Kretek Jari (328), Hapus Objek P1/P2 (285/349).
-    - Sinyal YouTube dan TikTok tidak selalu sejalan (Driver: YT 2,31×, TT 0,86×). Nilai konten dari YouTube; TikTok berguna sebagai sinyal awal premis.
-13. **[27–28 Nov, diperbarui 14 Des] Retensi TikTok ditentukan hook dan premis, bukan durasi.**
-    - Retensi tertinggi (Lampu Merah P2 58%, Kretek 50%, Hapus Objek P1 46%) berdurasi 48–59 dtk, sama seperti yang terendah (Upsweep 19%, JMK P2 18%).
-    - Median 7–13 Des: ≤60 dtk 27% (n=12) vs >60 dtk 30% (n=5).
-    - Tetap tulis naskah cerita ≤60 dtk (±110–130 kata, aturan pengguna) dan fakta ≤50 dtk.
-14. **[30 Nov, diperbarui 13 Des] Pertanyaan di akhir video hampir tidak menghasilkan komentar YouTube.**
-    - 3 komentar YouTube dalam 7 hari (Lampu Merah P1, Driver P1, Driver P2). Di TikTok Hapus Objek P1 dapat 3 komentar.
-    - Yang pernah berhasil: pertanyaan soal hak yang kontroversial (Meteorit: "hak siapa?", 7 komentar). *Sampel kecil.*
-15. **[Catatan data, diperbarui 14 Des]**
-    - Buffer memperbarui metrik sekali sehari: YouTube malam (13 Des 21.39), TikTok lewat tengah malam (14 Des 00.25). Laporan ±05.30 WIB melihat YouTube kemarin di umur ±11–14 jam (bacaan layak = H-1 di ±36 jam), TikTok kemarin di umur ±14–17 jam.
-    - `shares` TikTok hampir selalu 0, dan `reach` 0 di semua post sejak 12 Des. Anggap tidak tersedia.
+1. **[15 Des, BARU] Patokan menilai konsep Arka: median YouTube 1.183 views (n=12, 8–13 Des, dibaca di ≥36 jam) dan TikTok 153.** Andi menilai setelah 7 hari (22 Des).
+   - Uji 2 jenis pembuka dengan sengaja, dan tulis jenisnya di paket harian: (a) ajakan mencoba langsung ("Coba gelitik ketiakmu sendiri sekarang"), (b) klaim viral yang diuji ("Katanya… Aku cek.").
+2. **[15 Des, menggabungkan poin 4 lama] Pilar fakta terkuat = mitos/klaim tentang tubuh penonton yang dibantah + uji/eksperimen nyata. Fakta fenomena jauh/asal-usul lemah. Jadikan pilar tubuh minimal 1 dari 2 video per hari.**
+   - Kuat: Jari Keriput YT 4.059 (3,1×); Kretek Jari TT 331 (2,16×), retensi 50%.
+   - Lemah: Bau Hujan YT 0,97× / TT 0,69×, retensi 23%; Upsweep TT retensi 19%; Radio TT retensi 21%. *Sampel kecil (2 vs 3), arah konsisten sejak akhir Nov.*
+   - Kalau topiknya fenomena jauh (bulan, laut, sejarah), ikat ke pengalaman penonton di kalimat pertama ("Bulan yang kamu lihat nanti malam…").
+   - Kalimat pertama = mitos/klaim; kalimat kedua = siapa yang mengujinya dan bagaimana. ≤50 dtk.
+3. **[15 Des, BARU] Pakai stok fakta yang sudah jadi sebelum menulis baru.** Untuk 17 Des dan seterusnya cukup 1 video Arka baru per hari; slot kedua diisi stok (Kretek Jari dulu, belum pernah tayang di YouTube) sampai habis. Pengguna yang memutuskan apakah video stok tanpa Arka tetap tayang.
+4. **[15 Des, menggantikan poin 5 lama] Maksimal 2 upload YouTube lewat Buffer per hari. Setiap slot harus benar-benar terjadwal, dan video jangan pernah diupload ulang.**
+   - Upload ke-3 di hari yang sama ditolak "daily posting limit" 2 dari 2 kali (12 dan 14 Des). Konsep 2 video/hari aman.
+   - Upload ulang/duplikat berakhir hampir nol, 2 dari 2: Paus 52 Hertz duplikat 24 views; `b2Dc9end5_o` (dugaan Hapus Objek P1) 16 views di 37 jam.
+   - Draft Buffer tidak tayang sendiri: ubah jadi terjadwal sebelum slot pertama. Slot fakta kosong 5 hari (10–14 Des).
+   - Catat judul + link Shorts setiap upload langsung di `naskah/[tanggal]/`.
+5. **[15 Des, BARU] TikTok naik di 4 post terakhir: Hapus Objek P1/P2 dan Saldo Bohong P1/P2, semuanya 1,7–2,6× median.** Sebelumnya hanya 1 dari 12 post (8–12 Des) yang lewat 1,5×.
+   - Penyebabnya belum jelas: premis "kemampuan ajaib yang menagih bayaran" (jangkar HP/aplikasi), atau distribusi akun yang naik.
+   - Video Arka 15–16 Des jadi pembeda: TikTok ≥230 views → akun yang naik; ±150 → premisnya.
+   - Di YouTube premis yang sama tetap baseline (Hapus Objek P2 1,01×; Saldo Bohong P1 1,07× di umur 16 jam).
+6. **[8 Des, diperbarui 15 Des] Baseline YouTube ±1,2 rb per video, apa pun format, premis, dan jamnya. Hanya video pencilan yang bisa mengejar target.**
+   - 8–13 Des: median 1.183 (n=12), 11 dari 12 di 0,77–1,12×. Satu-satunya pencilan: Driver P1 2.782 (2,35×).
+   - Jam tayang belum terbukti berpengaruh (pagi 1.250 vs siang 1.140, n=6 vs 6).
+   - Pilih topik yang punya peluang ≥20 rb (dekat dengan penonton, bisa dicoba/dicek), bukan topik "aman".
+7. **[14 Des, diperbarui 15 Des] Nilai video YouTube di ±36–48 jam, bukan di hari yang sama. Angka <24 jam bisa meleset ke dua arah.**
+   - Driver P1: 1.307 di jam ke-10 → 2.734 di jam ke-36 → 2.782 di jam ke-63 (datar).
+   - Video ≥2,5 hari praktis berhenti naik. TikTok tumbuh sampai ±30–40 jam, lalu datar.
+8. **[14 Des, berlaku untuk fakta] Judul = situasi biasa yang janggal atau klaim yang diuji, tanpa angka berlebihan, dan tidak membongkar jawaban.**
+   - Contoh judul yang menang: "Ojol Ini Datang ke Unitku, Padahal Aku Tidak Pesan" (YT 2,35×), "Apa Pun yang Kuhapus dari Foto, Hilang Beneran" (TT 1,90×).
+   - Judul dan caption ditulis sebagai pertanyaan, bukan jawaban.
+9. **[27–28 Nov, diperbarui 15 Des] Retensi TikTok ditentukan topik dan hook, bukan durasi.**
+   - 8–14 Des: ≤55 dtk median 27,5% (n=8) vs >55 dtk 30% (n=8). Yang tertinggi (Lampu Merah P2 59%, Kretek 50%, Hapus Objek P1 46%) berdurasi 48–59 dtk, sama seperti yang terendah (JMK P2 18%, Upsweep 19%, Saldo Bohong P2 19%).
+   - Tetap tulis fakta ≤50–55 dtk (±100–120 kata).
+10. **[28 Nov, diperbarui 15 Des] YouTube adalah mesin utama (target hanya menghitung YouTube). TikTok biasanya ±100–220 views** (median 153, 8–13 Des), kecuali 4 post terakhir (poin 5).
+    - Sinyal YouTube dan TikTok sering tidak sejalan (Hapus Objek: TT 2,56× vs YT 1,01×; Driver: YT 2,35× vs TT 0,85×). Nilai konten dari YouTube; pakai TikTok sebagai sinyal awal.
+11. **[1 Des, disesuaikan 15 Des] Cek orisinalitas wajib sebelum naskah ditulis.**
+    - Topik tidak boleh sudah ada di `naskah/`. Jangan pakai topik suara bawah laut/hidrofon/NOAA lagi.
+    - Fakta wajib bersumber (cantumkan di deskripsi YouTube); cari dulu dengan WebSearch (ID + EN) dan catat di "## Cek orisinalitas".
+12. **[30 Nov, diperbarui 15 Des] Pertanyaan di akhir video hampir tidak menghasilkan komentar YouTube.**
+    - 4 komentar YouTube dalam 7 hari (Lampu Merah P1, Driver P1, Driver P2, Saldo Bohong P2); total 7 komentar dari 41 video sejak 30 Nov.
+    - Yang pernah berhasil: pertanyaan soal hak yang kontroversial (Meteorit: "hak siapa?", 7 komentar). *Sampel kecil.* Pertanyaan A/B tetap boleh, tapi divariasikan.
+13. **[Arsip series, ringkasan poin lama 1, 3, 6, 7, 9, 10; hanya berlaku kalau series dibuka lagi]**
+    - Belum ada series LANJUTKAN (≥10 rb dalam 24 jam) sejak Panggilan S1 (29 Nov). Part 1 terbaik sejak itu: Driver 2.782.
+    - Jeda Part 1 → Part 2 minimal ±5 jam: jeda <3 jam membuat P2 < P1 (3 dari 3); jeda ≥3,5 jam 0,96–1,40× (4 dari 4).
+    - Retensi TikTok P2 turun dari P1 di 5 dari 7 series (median 33% → 23%).
+    - Premis "dilupakan/tidak dikenali" dan "aturan + hitung mundur" berhenti di ±1,0×. Jangkar HP/aplikasi + "kemampuan yang menagih bayaran" menang di TikTok, tapi tidak di YouTube.
+    - Part 2: judul berdiri sendiri, VO/caption dibuka "Lanjutan [premis 1 kalimat]". Nama tokoh baru di tiap series.
+14. **[Catatan data, diperbarui 15 Des]**
+    - Buffer memperbarui metrik sekali sehari, sekitar tengah malam WIB (15 Des: YouTube 00.07, TikTok 14 Des 23.29). Laporan ±05.30 WIB melihat video kemarin di umur ±11–16 jam; bacaan YouTube yang layak = H-1 di ±36–40 jam.
+    - `shares` TikTok selalu 0, dan `reach` 0 di semua post sejak 13 Des. Anggap tidak tersedia.
     - Upload YouTube langsung (tanpa Buffer) tidak membawa judul/durasi; cocokkan dari jam TikTok atau catatan di `naskah/[tanggal]/`.
