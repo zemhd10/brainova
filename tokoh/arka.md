@@ -31,3 +31,10 @@ Dibuat 14 Des 2026 oleh pipeline naskah harian, sesuai konsep Brainova yang dise
 - Arka adalah tokoh fiksi; lokasi, benda, dan kejadian yang ia selidiki adalah nyata dan bersumber.
 - Jangan pakai wajah orang nyata atau logo merek. Tokoh sejarah/peneliti digambar sebagai siluet atau figur generik.
 - Latar kampung, pos ronda, dan hantu klasik tidak dipakai (wilayah Kampung Ngeri).
+
+## Implementasi (aset terkunci, dipakai ulang di setiap video)
+Dibuat 14 Des 2026 oleh Putra untuk video Arka pertama (tayang 15–16 Des 2026). Video berikutnya WAJIB memakai aset ini apa adanya:
+- **Desain tubuh:** `tools/semi3d/engine/chars.js` → `CAST.arkabv` (gaya semi-3D sama dengan Tio/Nara). Tipe rambut `wavy` (poni miring ke sisi kanan Arka = kiri penonton, jambul `tuft` berdiri otomatis saat `expr: 'shock'`), `thickBrow`, `mole` (tahi lalat di bawah mata kiri Arka = sisi kanan penonton), hoodie oranye terakota + tali krem (`strings`), logo tanda tanya bergaya otak krem di dada kiri (`qlogo`), ransel toska satu tali di bahu kanan + gantungan kaca pembesar (`pack`), celana kargo abu gelap (`cargo`), sneakers putih sol toska. Tangan = sarung tangan putih bulat seperti semua tokoh engine. (Catatan: `CAST.arka` adalah tokoh lain dari series "Buku Ronda", jangan dipakai.)
+- **Properti & pose:** `tools/semi3d/engine/arka.js` → `arka(f, x, z, ps, o)` (skala 0.74 ≈ 1,66 m), `POSE.penasaran / kaget / menjelaskan` (+ `datar`, `tertawa`, `mencatat`), prop `notebookHand`, `notebookOpen`, `notebookChest`, `pencilHand`, `torchHand(sudut, cahaya)`.
+- **Ekspresi tambahan:** `curious` (alis kanan terangkat, mulut "hmm") dan `bored` (datar) di `chars.js`.
+- **Dunia bersama:** `tools/semi3d/engine/world_arka.js` — MARKAS ARKA (ruang penyelidik, papan gabus + benang merah) di origin, plus zona lab, Gunung Padang, atap gedung malam, pantai malam, desa 1876 (zona aktif lewat `state.zone`).
