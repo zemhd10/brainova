@@ -19,6 +19,28 @@ if [ "${1:-}" = "--hanya" ] && [ "${2:-}" = "educatips" ]; then
   git pull -q --ff-only origin main || true
   vo_educatips; exit 0
 fi
+# Antrean uji coba Brainova (uji/naskah/NN-*.md -> uji/vo/), di luar jadwal tayang.
+# Diproses di AWAL setiap run dan langsung di-push sendiri, jadi "Run now" tidak perlu menunggu naskah lusa.
+vo_uji() {
+  git pull -q --ff-only origin main || true
+  if ls uji/naskah/[0-9][0-9]-*.md >/dev/null 2>&1; then
+    set +e
+    python3 tools/vo_gemini.py uji/naskah uji/vo
+    echo "Uji VO selesai dengan kode $?"
+    git add uji/vo 2>/dev/null
+    if ! git diff --cached --quiet; then
+      git -c user.name="${GIT_AUTHOR_NAME:-Brainova VO}" -c user.email="${GIT_AUTHOR_EMAIL:-noreply@anthropic.com}" \
+        commit -qm "VO uji $(TZ=Asia/Jakarta date '+%F %H:%M')" \
+        && { git push -q origin HEAD:main || { git pull -q --rebase origin main && git push -q origin HEAD:main; }; } \
+        && echo "VO uji ter-push ke main."
+    fi
+    set -e
+  fi
+}
+if [ "${1:-}" = "--hanya" ] && [ "${2:-}" = "uji" ]; then
+  vo_uji; exit 0
+fi
+vo_uji
 # Sejak 14 Des 2026 Brainova diproduksi H-2: naskah hari ini untuk tayang LUSA.
 # Tanpa argumen, VO dibuat untuk LUSA (wajib) dan juga BESOK kalau naskahnya ada tapi VO-nya belum
 # (masa transisi / susulan). vo_gemini.py melewati .wav yang sudah ada.
