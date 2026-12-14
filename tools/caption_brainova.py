@@ -36,9 +36,14 @@ def ends_clause(word):
     return bool(re.search(r"[,;:][\"'”’)]*\*?$", word.strip()))
 
 
-def chunk(words, max_words=3, max_chars=16, gap=0.35):
+def chunk(words, max_words=3, max_chars=16, gap=0.35, max_line=20):
     out, cur = [], []
     for i, w in enumerate(words):
+        # batas keras lebar layar: kata panjang ("MENGUCAPKANNYA") pindah ke baris baru
+        # sebelum baris melewati ±20 huruf (lebih dari itu terpotong tepi kiri-kanan 1080 px)
+        if cur and len(" ".join(clean(x["w"])[0] for x in cur + [w])) > max_line:
+            out.append(cur)
+            cur = []
         cur.append(w)
         nxt = words[i + 1] if i + 1 < len(words) else None
         text_len = len(" ".join(clean(x["w"])[0] for x in cur))
