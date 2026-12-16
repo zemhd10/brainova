@@ -226,9 +226,9 @@ export function makeDirector(EP, CUE, TOTAL) {
   function init(api) { const K = makeCast(api), P = makeProps(api, K); R = { api, K, X: makeHantu(api), P, v: new Map(), props: new Map() };
     const fill = new api.THREE.PointLight('#ffe6c8', 1.6, 5, 1.2); api.scene.add(fill); R.fill = fill; }
   function variant(name, a) {
-    const hold = a.hold, key = JSON.stringify([name, a.pose, a.expr, a.L, a.R, a.arms, hold, a.look, a.headTurn, a.headTilt, a.scale, a.glow, a.redEyes]);
+    const hold = a.hold, key = JSON.stringify([name, a.pose, a.expr, a.L, a.R, a.arms, hold, a.look, a.headTurn, a.headTilt, a.scale, a.glow, a.redEyes, a.glowEyes, a.shade]);
     if (R.v.has(key)) return R.v.get(key);
-    const { K, P, api } = R; let g; const o = { pose: a.pose, expr: a.expr || 'smile', L: a.L, R: a.R, arms: a.arms, look: a.look, headTurn: a.headTurn, headTilt: a.headTilt };
+    const { K, P, api } = R; let g; const o = { pose: a.pose, expr: a.expr || 'smile', L: a.L, R: a.R, arms: a.arms, look: a.look, headTurn: a.headTurn, headTilt: a.headTilt, glowEyes: a.glowEyes };
     if (hold === 'book') { o.arms = 'book'; o.hold = (B, h) => { const b = P.bookClosed(); b.position.set(0, h[0][1] + 0.03, h[0][2] + 0.02); b.rotation.x = -0.25; B.add(b); }; }
     if (hold === 'gorengan') { o.L = o.R = 'carry'; o.hold = (B, h) => { const b = P.gorengan(); b.position.set(0, h[0][1] + 0.04, h[0][2] + 0.02); B.add(b); }; }
     if (hold === 'stick') { o.R = 'hit'; o.hold = (B, h) => { const st = P.stick(); st.position.set(...h[1]); st.rotation.x = 1.1; B.add(st); }; }
@@ -240,6 +240,9 @@ export function makeDirector(EP, CUE, TOTAL) {
     else if (name in HANTU) { const e = ['smile', 'grin', 'shock', 'flat', 'sleep'].includes(o.expr) ? o.expr : 'smile';
       g = R.X[name]({ expr: e, look: a.look, headTurn: a.headTurn, headTilt: a.headTilt, arms: a.arms === 'up' ? 'up' : undefined, redEyes: a.redEyes }); g.userData.s0 = a.scale ?? HANTU[name]; }
     else g = K.person(name, o);
+    // shade: true — tokoh jadi siluet gelap (bayangan); bagian yang menyala (MeshBasicMaterial, mis. glowEyes) tetap menyala
+    if (a.shade) { const dark = new api.THREE.MeshStandardMaterial({ color: a.shade === true ? '#07070c' : a.shade, roughness: 1, metalness: 0 });
+      g.traverse((m) => { if (m.isMesh && !(m.material && m.material.isMeshBasicMaterial)) m.material = dark; }); }
     g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; }
       if (m.isLight) { if (a.glow) { m.intensity = a.glow[0]; m.distance = a.glow[1] ?? m.distance; } m.userData.i0 = m.intensity; } });   // glow: [intensitas, jangkauan] cahaya tokoh (Banas/Yaya)
     g.visible = false; api.scene.add(g); R.v.set(key, g); return g;
@@ -248,6 +251,8 @@ export function makeDirector(EP, CUE, TOTAL) {
     switch (p.type || p.id) {
       case 'rantang': g = P.rantang(); break; case 'rantang_open': g = new api.THREE.Group(); [['#d8392b', -0.15], ['#e6a229', 0], ['#2f7d5a', 0.15]].forEach(([c, z]) => { const r = P.rantang([c]); r.position.set(0, 0, z * 1.6); r.children.slice(-2).forEach((m) => (m.visible = false)); g.add(r); }); break;
       case 'gorengan': g = P.gorengan(p.n ?? 6); break; case 'bakwan': g = P.bakwan(); break; case 'book': g = P.bookClosed(); break; case 'book_open': g = P.bookOpen((p.names || []).map((t) => (typeof t === 'string' ? { t } : t)), p.title, p.sub); break;
+      case 'coin': { const T = api.THREE; g = new T.Group(); const c = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 0.014, 28), new T.MeshStandardMaterial({ color: '#e8b830', metalness: 0.55, roughness: 0.32, emissive: '#6a4400', emissiveIntensity: 0.6 }));
+        c.position.y = 0.008; g.add(c); break; }   // koin 500 tergeletak di tanah (sejak ep17)
       case 'phone': g = P.phone(); break; case 'stick': g = P.stick(); break; case 'sign': g = P.sign(p.lines || ['...'], p.post); break;
       default: g = new api.THREE.Group(); }
     g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); g.visible = false; api.scene.add(g); R.props.set(key, g); return g; }

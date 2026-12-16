@@ -36,9 +36,12 @@ export function makeCast(api) {
       for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { const st = mesh(cap(0.035, 0.36, 0.006, k + s), sp.hatCol, H, s * (0.13 + k * 0.035), 0.08 - k * 0.04, 0.12 - k * 0.05); st.rotation.z = s * 0.06; } }
     // face
     const EY = 0.2;
+    // glowEyes: true | '#warna' — opsi per shot (pupil menyala di gelap, sejak ep17); desain bawaan tetap pupil gelap
+    const GLOW = o.glowEyes ? new THREE.MeshBasicMaterial({ color: o.glowEyes === true ? '#f2ff86' : o.glowEyes }) : null;
+    if (GLOW) { const gl = new THREE.PointLight(GLOW.color.getStyle(), 0.16, 0.45, 2); gl.position.set(0, EY, 0.32); H.add(gl); }
     for (const s of [-1, 1]) {
       if (sp.ring) mesh(sph(0.05, 14, 0), sp.ring, H, s * 0.07, EY - 0.005, fz - 0.025, 1.1, 1, 0.3);
-      if (ex === 'sleep') closedEye(H, s * 0.07, EY, fz + 0.005); else eye(H, s * 0.07, EY, fz - 0.01, (sp.kid ? 1.2 : 1.05) * (shock ? 1.18 : 1), o.look || [0, 0], sp.kid ? '#1a1a14' : '#3a2214');
+      if (ex === 'sleep') closedEye(H, s * 0.07, EY, fz + 0.005); else eye(H, s * 0.07, EY, fz - 0.01, (sp.kid ? 1.2 : 1.05) * (shock ? 1.18 : 1), o.look || [0, 0], GLOW || (sp.kid ? '#1a1a14' : '#3a2214'));
       const b = mesh(cap(0.01, 0.05, 0.001), sp.brow, H, s * 0.07, EY + 0.068 + (sp.kid ? 0.01 : 0) + (shock ? 0.025 : 0), fz - 0.012); b.rotation.z = Math.PI / 2 + s * (shock ? -0.3 : (o.brow ?? sp.browTilt ?? -0.1));
       blush(H, s * 0.12, EY - 0.07, fz - 0.04);
       if (sp.mustache) { const mu = mesh(cap(0.022, 0.05, 0.002, 5), '#2a201c', H, s * 0.04, EY - 0.085, fz + 0.012); mu.rotation.z = Math.PI / 2 - s * 0.35; }
