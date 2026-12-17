@@ -48,7 +48,7 @@ Loop: bola logam yang terus berayun.
 ## Metadata
 
 ### YouTube Shorts
-Judul: Baterai Remote-mu Tahan Berapa Lama? Yang Ini Sejak 1840 (57 karakter)
+Judul: Baterai Remote-mu Tahan Berapa Lama? Yang Ini Sejak 1840 (56 karakter)
 Deskripsi:
 Di Universitas Oxford ada bel yang terus berdenting dengan baterai yang sama sejak 1840. Guinness menyebutnya baterai paling awet di dunia, tapi isi baterainya masih misteri.
 Menurutmu kapan bel ini berhenti? Tulis di komentar.

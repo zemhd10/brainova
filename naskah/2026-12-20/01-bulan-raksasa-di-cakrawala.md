@@ -44,7 +44,7 @@ Loop: bulan raksasa di cakrawala = frame pertama.
 ## Metadata
 
 ### YouTube Shorts
-Judul: Bulan Terbit Kelihatan Raksasa? Coba Foto, Ukurannya Sama (58 karakter)
+Judul: Bulan Terbit Kelihatan Raksasa? Coba Foto, Ukurannya Sama (57 karakter)
 Deskripsi:
 Bulan yang baru terbit terasa jauh lebih besar. Arka mengujinya dengan dua foto, dan hasilnya bikin kaget: ukurannya sama, malah sedikit lebih kecil.
 Coba sendiri malam ini pakai gulungan kertas.
