@@ -8,7 +8,7 @@ Reads <project>/web/cues.js (frame cues) and <project>/sound.json:
 }
 music styles: mystery, fact, sea (sfxlib loops), drone (tense hum), none (silence).
 sfx: any sfxlib name (whoosh thud step sting pop ting laugh click off creak knock wind shutter splash ring heart ...)
-     plus kerikil (tik di genteng), napas (napas berat), tok (kentongan), clank (metal), snore, scrape, peluit (priiit), siul (fiuuu), hop (soft thud), steps (n steps), lampsoff (n clicks spread to "until"), doorcreak.
+     plus kerikil (tik di genteng), napas (napas berat), tok (kentongan), clank (metal), snore, scrape, peluit (priiit), siul (fiuuu), isak (isak tangis jauh), hop (soft thud), steps (n steps), lampsoff (n clicks spread to "until"), doorcreak.
 Writes <project>/music.wav and <project>/sfx.wav; then mix with tools/semi3d/engine/mix.py voice.wav music.wav sfx.wav.
 """
 import sys, os, re, json
@@ -72,7 +72,18 @@ def napas():    # napas berat makhluk besar: tarik (naik) lalu hembus (turun), p
     d = 1.6; t = np.arange(int(d * SR)) / SR
     env = np.where(t < 0.7, np.sin(np.pi * t / 1.4) ** 2, np.sin(np.pi * (t - 0.7) / 1.8 + np.pi / 2) ** 2 * 1.1)
     return hpf(lpf(noise(d, 0.05, 0.2), 1100), 120) * env * 1.6
-CUSTOM = {'kerikil': kerikil, 'napas': napas, 'tok': tok, 'clank': clank, 'snore': snore, 'scrape': scrape, 'peluit': peluit, 'siul': siul}
+def isak():     # isak tangis perempuan dari kejauhan: 3 sedu pendek lalu rintih bergetar, pita vokal, teredam
+    d = 1.9; t = np.arange(int(d * SR)) / SR; x = np.zeros_like(t)
+    for k, t0 in enumerate([0.0, 0.28, 0.52]):
+        n = int(0.16 * SR); i0 = int(t0 * SR); tt = np.arange(n) / SR
+        ph = 2 * np.pi * np.cumsum(520 - 120 * tt / 0.16) / SR
+        b = (np.sin(ph) * 0.5 + np.sin(2 * ph) * 0.25 + np.sin(3 * ph) * 0.12) * np.sin(np.pi * tt / 0.16) ** 1.5
+        x[i0:i0 + n] += (b + hpf(lpf(noise(0.16, 0.005, 0.05), 2200), 600)[:n] * 0.35) * (1 - 0.15 * k)
+    i0 = int(0.85 * SR); n = len(t) - i0; tt = np.arange(n) / SR; D = n / SR
+    ph = 2 * np.pi * np.cumsum(460 + 50 * np.sin(np.pi * tt / D) + 18 * np.sin(2 * np.pi * 5.5 * tt)) / SR
+    x[i0:] += (np.sin(ph) * 0.5 + np.sin(2 * ph) * 0.22 + np.sin(3 * ph) * 0.1) * np.sin(np.pi * tt / D) ** 0.8 * 0.8 + hpf(lpf(noise(D, 0.05, 0.3), 1800), 500)[:n] * 0.15
+    return lpf(x, 1600) * 0.6
+CUSTOM = {'kerikil': kerikil, 'napas': napas, 'tok': tok, 'clank': clank, 'snore': snore, 'scrape': scrape, 'peluit': peluit, 'siul': siul, 'isak': isak}
 
 m = np.zeros(N); s = np.zeros(N)
 mus = sorted(SND.get('music', []), key=lambda x: T(x['at']))
