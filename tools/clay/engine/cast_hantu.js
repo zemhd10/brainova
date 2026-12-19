@@ -128,14 +128,17 @@ export function makeHantu(api) {
   // ── Yaya (kuyang) ───────────────────────────────────────────────────────────────────────────
   function yaya(o = {}) {
     const G = new THREE.Group(); const SK = '#f0dccb', HAIR = '#1a1418';
-    const wisp = toonOf({ color: '#c8f5d6', emissive: '#7fe0a8', emissiveIntensity: 0.55, transparent: true, opacity: 0.82, roughness: 0.5 });
+    // redGlow: true — opsi per shot (cahaya merah samar sebelum wujudnya terungkap, sejak ep20); desain bawaan tetap ekor hijau pucat.
+    // Ekor & butiran memakai MeshBasicMaterial supaya tetap menyala bila dipadu shade: true (kepala jadi siluet).
+    const wisp = o.redGlow ? new THREE.MeshBasicMaterial({ color: '#ff3a2a', transparent: true, opacity: 0.85 })
+      : toonOf({ color: '#c8f5d6', emissive: '#7fe0a8', emissiveIntensity: 0.55, transparent: true, opacity: 0.82, roughness: 0.5 });
     const H = new THREE.Group(); H.position.y = o.low ? 0.75 : 1.15; G.add(H);
     // ekor cahaya: kerucut lembut berpilin ke bawah
     const prof = [[0.001, -0.62], [0.03, -0.5], [0.07, -0.32], [0.1, -0.14], [0.11, 0.0], [0.001, 0.02]].map(([r, y]) => new THREE.Vector2(r, y));
     const wg = new THREE.LatheGeometry(new THREE.SplineCurve(prof).getPoints(30), 32);
     { const p = wg.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setX(i, p.getX(i) + 0.08 * Math.sin(y * 7)); } }
     lump(wg, 0.008, 6, 3); mesh(wg, wisp, H, 0, -0.04, 0);
-    for (let i = 0; i < 6; i++) mesh(sph(0.022, 10, 0), toonOf({ color: '#e8fff0', emissive: '#a8f0c4', emissiveIntensity: 0.8 }), H, 0.16 * Math.sin(i * 2.4), -0.2 - i * 0.08, 0.1 * Math.cos(i * 2.4));
+    for (let i = 0; i < 6; i++) mesh(sph(0.022, 10, 0), o.redGlow ? new THREE.MeshBasicMaterial({ color: '#ff7a5a' }) : toonOf({ color: '#e8fff0', emissive: '#a8f0c4', emissiveIntensity: 0.8 }), H, 0.16 * Math.sin(i * 2.4), -0.2 - i * 0.08, 0.1 * Math.cos(i * 2.4));
     // kepala, rambut, sanggul
     mesh(sph(0.21, 40, 0.005, 6), SK, H, 0, 0.18, 0, 1, 0.98, 0.95);
     mesh(sph(0.22, 32, 0.006), HAIR, H, 0, 0.23, -0.05, 1.04, 0.98, 0.98);
@@ -151,7 +154,7 @@ export function makeHantu(api) {
     for (const s of [-1, 1]) { blush(H, s * 0.12, EY - 0.07, fz - 0.04); const la = mesh(cap(0.006, 0.025, 0.001), HAIR, H, s * 0.11, EY + 0.04, fz - 0.005); la.rotation.z = Math.PI / 2 + s * 0.7; }
     mesh(sph(0.026, 12, 0.002), SK, H, 0, EY - 0.045, fz + 0.016);
     mouth(H, ex(o), 0, EY - 0.12, fz, 1, '#c75a6a');
-    const L = new THREE.PointLight('#9ff0c0', o.light ?? 0.9, 2.2, 1.6); L.position.set(0, -0.3, 0.25); H.add(L);
+    const L = new THREE.PointLight(o.redGlow ? '#ff3a28' : '#9ff0c0', o.light ?? 0.9, 2.2, 1.6); L.position.set(0, -0.3, 0.25); H.add(L);
     G.userData.head = H; return G;
   }
 

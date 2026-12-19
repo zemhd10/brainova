@@ -226,9 +226,9 @@ export function makeDirector(EP, CUE, TOTAL) {
   function init(api) { const K = makeCast(api), P = makeProps(api, K); R = { api, K, X: makeHantu(api), P, v: new Map(), props: new Map() };
     const fill = new api.THREE.PointLight('#ffe6c8', 1.6, 5, 1.2); api.scene.add(fill); R.fill = fill; }
   function variant(name, a) {
-    const hold = a.hold, key = JSON.stringify([name, a.pose, a.expr, a.L, a.R, a.arms, hold, a.look, a.headTurn, a.headTilt, a.scale, a.glow, a.redEyes, a.glowEyes, a.shade]);
+    const hold = a.hold, key = JSON.stringify([name, a.pose, a.expr, a.L, a.R, a.arms, hold, a.look, a.headTurn, a.headTilt, a.headUp, a.scale, a.glow, a.redEyes, a.redGlow, a.glowEyes, a.shade]);
     if (R.v.has(key)) return R.v.get(key);
-    const { K, P, api } = R; let g; const o = { pose: a.pose, expr: a.expr || 'smile', L: a.L, R: a.R, arms: a.arms, look: a.look, headTurn: a.headTurn, headTilt: a.headTilt, glowEyes: a.glowEyes };
+    const { K, P, api } = R; let g; const o = { pose: a.pose, expr: a.expr || 'smile', L: a.L, R: a.R, arms: a.arms, look: a.look, headTurn: a.headTurn, headTilt: a.headTilt, headUp: a.headUp, glowEyes: a.glowEyes };
     if (hold === 'book') { o.arms = 'book'; o.hold = (B, h) => { const b = P.bookClosed(); b.position.set(0, h[0][1] + 0.03, h[0][2] + 0.02); b.rotation.x = -0.25; B.add(b); }; }
     if (hold === 'gorengan') { o.L = o.R = 'carry'; o.hold = (B, h) => { const b = P.gorengan(); b.position.set(0, h[0][1] + 0.04, h[0][2] + 0.02); B.add(b); }; }
     if (hold === 'stick') { o.R = 'hit'; o.hold = (B, h) => { const st = P.stick(); st.position.set(...h[1]); st.rotation.x = 1.1; B.add(st); }; }
@@ -238,7 +238,7 @@ export function makeDirector(EP, CUE, TOTAL) {
     if (name === 'poci') { g = K.pocong({ expr: o.expr === 'grin' || o.expr === 'smile' || o.expr === 'sleep' ? o.expr : 'grin', look: a.look }); g.userData.s0 = a.scale ?? (a.pose === 'sit' ? 0.62 : 0.78); }
     else if (name === 'gendu') { g = K.gendu(hold === 'rantang' ? { hold: (G) => { const r = P.rantang(); r.position.set(0, 0.5, 0.42); G.add(r); } } : {}); g.userData.s0 = a.scale ?? 1; }
     else if (name in HANTU) { const e = ['smile', 'grin', 'shock', 'flat', 'sleep'].includes(o.expr) ? o.expr : 'smile';
-      g = R.X[name]({ expr: e, look: a.look, headTurn: a.headTurn, headTilt: a.headTilt, arms: a.arms === 'up' ? 'up' : undefined, redEyes: a.redEyes }); g.userData.s0 = a.scale ?? HANTU[name]; }
+      g = R.X[name]({ expr: e, look: a.look, headTurn: a.headTurn, headTilt: a.headTilt, arms: a.arms === 'up' ? 'up' : undefined, redEyes: a.redEyes, redGlow: a.redGlow }); g.userData.s0 = a.scale ?? HANTU[name]; }
     else g = K.person(name, o);
     // shade: true — tokoh jadi siluet gelap (bayangan); bagian yang menyala (MeshBasicMaterial, mis. glowEyes) tetap menyala
     if (a.shade) { const dark = new api.THREE.MeshStandardMaterial({ color: a.shade === true ? '#07070c' : a.shade, roughness: 1, metalness: 0 });

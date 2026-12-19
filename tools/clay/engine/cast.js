@@ -99,7 +99,7 @@ export function makeCast(api) {
     });
     if (o.hold) o.hold(B, hands);
     limb(B, [0, 0.42, 0], [0, 0.5, 0], 0.06, SK);
-    const H = new THREE.Group(); H.position.set(0, 0.5, 0); H.rotation.z = o.headTilt ?? 0; H.rotation.y = o.headTurn ?? 0; B.add(H); head(H, sp, o);
+    const H = new THREE.Group(); H.position.set(0, 0.5, 0); H.rotation.z = o.headTilt ?? 0; H.rotation.y = o.headTurn ?? 0; H.rotation.x = -(o.headUp ?? 0); B.add(H); head(H, sp, o);   // headUp (rad): mendongak (sejak ep20)
     if (sp.kid) { H.scale.setScalar(1.3); H.position.y = 0.46; G.scale.setScalar(0.7); }
     if (sp.tall) G.scale.setScalar(sp.tall);
     return G;
