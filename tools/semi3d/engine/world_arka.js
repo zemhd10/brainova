@@ -172,6 +172,7 @@ export function buildWorld(api) {
     for (const n of zones) { const on = n === z; Z[n].g.visible = on; for (const [l, i] of Z[n].lights) { l.visible = on; l.intensity = on ? i : 0; } }
     if (z === 'lab') { lev.rotation.x = -0.6 + 1.2 * (S.lever ?? 0); const r = S.rob ?? 0; rb.rotation.y = 0.2 + 0.55 * r; }
     if (z === 'bukit') { const k = S.mist ?? 0.6; mists.forEach((m, i) => { m.material.opacity = k * 0.8; m.position.x = [-10, 15, 0][i] + Math.sin(f * 0.004 + i) * 3; }); }
+    moonMat.color.set(S.moonCol || '#ffffff'); // moonCol (20 Des 2026): tint bulan, default putih
     if (z === 'atap') { const mx = S.moonX ?? 0, my = S.moonY ?? 30, ms = S.moonS ?? 34; moon.position.set(mx, my, -120); moon.scale.set(ms, ms, 1); }
     if (z === 'pantai') { const t = S.tide ?? 2.2; sea.position.z = -100 + t; foam.position.z = t - 0.05; foam.position.x = Math.sin(f * 0.05) * 0.4; wet.position.z = t + 1.2; }
     if (z === 'desa') { const u = S.umb; umb.visible = !!(u && u.on); if (u && u.on) { umb.position.set(u.x, u.y ?? 0.95, u.z); umb.scale.setScalar(u.s ?? 1); }
