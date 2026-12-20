@@ -8,7 +8,7 @@ Reads <project>/web/cues.js (frame cues) and <project>/sound.json:
 }
 music styles: mystery, fact, sea (sfxlib loops), drone (tense hum), none (silence).
 sfx: any sfxlib name (whoosh thud step sting pop ting laugh click off creak knock wind shutter splash ring heart ...)
-     plus kerikil (tik di genteng), napas (napas berat), tok (kentongan), clank (metal), snore, scrape, peluit (priiit), siul (fiuuu), isak (isak tangis jauh), tetes (plik tetesan), krek (leher berbunyi), hop (soft thud), steps (n steps), lampsoff (n clicks spread to "until"), doorcreak.
+     plus kretek (api berderak), kerikil (tik di genteng), napas (napas berat), tok (kentongan), clank (metal), snore, scrape, peluit (priiit), siul (fiuuu), isak (isak tangis jauh), tetes (plik tetesan), krek (leher berbunyi), hop (soft thud), steps (n steps), lampsoff (n clicks spread to "until"), doorcreak.
 Writes <project>/music.wav and <project>/sfx.wav; then mix with tools/semi3d/engine/mix.py voice.wav music.wav sfx.wav.
 """
 import sys, os, re, json
@@ -94,7 +94,13 @@ def krek():     # "krek": leher berbunyi (2 retakan pendek kering), sejak ep20
     for t0, a in [(0.0, 1.0), (0.11, 0.7)]:
         i0 = int(t0 * SR); n = int(0.05 * SR); x[i0:i0 + n] += hpf(noise(0.05, 0.0005, 0.03), 900)[:n] * a
     return lpf(x, 3500) * 0.9
-CUSTOM = {'kerikil': kerikil, 'napas': napas, 'tok': tok, 'clank': clank, 'snore': snore, 'scrape': scrape, 'peluit': peluit, 'siul': siul, 'isak': isak, 'tetes': tetes, 'krek': krek}
+def kretek():   # "kretek-kretek": api berderak (letupan kecil acak + desis api rendah), sejak ep21
+    d = 1.8; t = np.arange(int(d * SR)) / SR; r = np.random.default_rng(21)
+    x = lpf(noise(d, 0.2, 0.4), 900) * 0.25 * np.sin(np.pi * t / d) ** 0.5
+    for t0 in np.sort(r.random(26) * (d - 0.05)):
+        n = int(0.012 * SR); i0 = int(t0 * SR); x[i0:i0 + n] += hpf(noise(0.012, 0.0005, 0.004), 1200)[:n] * (0.5 + r.random() * 0.8)
+    return x * 0.8
+CUSTOM = {'kretek': kretek, 'kerikil': kerikil, 'napas': napas, 'tok': tok, 'clank': clank, 'snore': snore, 'scrape': scrape, 'peluit': peluit, 'siul': siul, 'isak': isak, 'tetes': tetes, 'krek': krek}
 
 m = np.zeros(N); s = np.zeros(N)
 mus = sorted(SND.get('music', []), key=lambda x: T(x['at']))

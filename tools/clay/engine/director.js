@@ -3,7 +3,7 @@
 // tested against the map's solids/walls and line of sight (marks.js) before it is used.
 import { build, card, M, q, lerp, clamp, LIGHTS } from './slib.js';
 import { bigText } from './props2d.js';
-import { makeCast } from './cast.js';
+import { makeCast, SPEC } from './cast.js';
 import { makeHantu } from './cast_hantu.js';
 import { makeProps } from './props_clay.js';
 import { MARKS, OBJECTS, WIDES, SOLIDS, inWall } from './marks.js';
@@ -226,7 +226,7 @@ export function makeDirector(EP, CUE, TOTAL) {
   function init(api) { const K = makeCast(api), P = makeProps(api, K); R = { api, K, X: makeHantu(api), P, v: new Map(), props: new Map() };
     const fill = new api.THREE.PointLight('#ffe6c8', 1.6, 5, 1.2); api.scene.add(fill); R.fill = fill; }
   function variant(name, a) {
-    const hold = a.hold, key = JSON.stringify([name, a.pose, a.expr, a.L, a.R, a.arms, hold, a.look, a.headTurn, a.headTilt, a.headUp, a.scale, a.glow, a.redEyes, a.redGlow, a.glowEyes, a.shade]);
+    const hold = a.hold, key = JSON.stringify([name, a.pose, a.expr, a.L, a.R, a.arms, hold, a.look, a.headTurn, a.headTilt, a.headUp, a.scale, a.glow, a.redEyes, a.redGlow, a.glowEyes, a.shade, a.tan]);
     if (R.v.has(key)) return R.v.get(key);
     const { K, P, api } = R; let g; const o = { pose: a.pose, expr: a.expr || 'smile', L: a.L, R: a.R, arms: a.arms, look: a.look, headTurn: a.headTurn, headTilt: a.headTilt, headUp: a.headUp, glowEyes: a.glowEyes };
     if (hold === 'book') { o.arms = 'book'; o.hold = (B, h) => { const b = P.bookClosed(); b.position.set(0, h[0][1] + 0.03, h[0][2] + 0.02); b.rotation.x = -0.25; B.add(b); }; }
@@ -243,6 +243,11 @@ export function makeDirector(EP, CUE, TOTAL) {
     // shade: true — tokoh jadi siluet gelap (bayangan); bagian yang menyala (MeshBasicMaterial, mis. glowEyes) tetap menyala
     if (a.shade) { const dark = new api.THREE.MeshStandardMaterial({ color: a.shade === true ? '#07070c' : a.shade, roughness: 1, metalness: 0 });
       g.traverse((m) => { if (m.isMesh && !(m.material && m.material.isMeshBasicMaterial)) m.material = dark; }); }
+    // tan: '#warna' — kulit tokoh manusia jadi gosong/kecokelatan (opsi per shot, sejak ep21); baju & desain bawaan tidak berubah
+    if (a.tan && SPEC[name]) { const sk = new api.THREE.Color(SPEC[name].skin), cache = new Map();
+      g.traverse((m) => { if (!m.isMesh || !m.material || !m.material.color || m.material.map) return; const c = m.material.color;
+        if (Math.abs(c.r - sk.r) + Math.abs(c.g - sk.g) + Math.abs(c.b - sk.b) > 0.04) return;
+        if (!cache.has(m.material)) { const mm = m.material.clone(); mm.color = new api.THREE.Color(a.tan); cache.set(m.material, mm); } m.material = cache.get(m.material); }); }
     g.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; }
       if (m.isLight) { if (a.glow) { m.intensity = a.glow[0]; m.distance = a.glow[1] ?? m.distance; } m.userData.i0 = m.intensity; } });   // glow: [intensitas, jangkauan] cahaya tokoh (Banas/Yaya)
     g.visible = false; api.scene.add(g); R.v.set(key, g); return g;

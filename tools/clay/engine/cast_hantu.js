@@ -92,7 +92,10 @@ export function makeHantu(api) {
     if (ex(o) === 'smile' || ex(o) === 'grin') { const m = mesh(new THREE.SphereGeometry(0.075, 24, 12, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5), toonOf({ color: '#6a1206', side: THREE.DoubleSide }), F, 0, -0.07, 0.02, 1.25, 0.9, 0.5);
       mesh(sph(0.032, 12, 0), '#f05a3a', F, 0, -0.12, 0.045, 1.4, 0.45, 0.4); }
     else mouth(F, ex(o), 0, -0.1, 0.03, 1.3);
-    const L = new THREE.PointLight('#ff9a3a', o.light ?? 1.6, 3.2, 1.6); L.position.set(0, 0.4, 0.35); B.add(L);
+    const L = new THREE.PointLight(o.redGlow ? '#ff3a1e' : '#ff9a3a', o.light ?? 1.6, 3.2, 1.6); L.position.set(0, 0.4, 0.35); B.add(L);
+    // redGlow: true — opsi per shot (sejak ep21): sebelum wujudnya terungkap Banas hanya gumpalan cahaya merah tanpa wajah; desain bawaan tidak berubah.
+    if (o.redGlow) { F.visible = false; const red = toonOf({ color: '#8a1206', emissive: '#e0200a', emissiveIntensity: 0.85, roughness: 0.7 }), red2 = toonOf({ color: '#b02a0a', emissive: '#ff4a14', emissiveIntensity: 0.9, roughness: 0.7 });
+      B.traverse((m) => { if (m.isMesh) m.material = m.material === fire2 ? red2 : red; }); }
     G.userData.flame = B; return G;
   }
 
