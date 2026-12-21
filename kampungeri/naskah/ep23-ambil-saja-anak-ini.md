@@ -11,21 +11,21 @@ Nada: pencerita horor yang serius, berat, dan setengah berbisik dari kalimat per
 | # | Durasi | VO | Visual | Teks layar |
 |---|--------|----|--------|------------|
 | 1 | 4 dtk | Waktu magrib, jangan pernah membentak, "Ambil saja anak ini!" | Cold open, lokasi **beringin**, senja gelap (`light: 'dark'`): pohon beringin besar, dari balik batangnya (`beringin.under`) sepasang tangan panjang terangkat pelan (Mbah Gombel `arms: 'up'`, wajah dan badan gelap, hanya siluet tangan); kamera `creep`. Musik `drone`, SFX `wind`. | JANGAN MEMBENTAK |
-| 2 | 5 dtk | Anak terakhir yang dibentak begitu, disembunyikan tiga hari di atas beringin. | **pos**, gelap: insert papan tulisan (`board_rule`): "MAGRIB DILARANG BILANG 'AMBIL SAJA ANAK INI'"; kamera `push` pelan; SFX `sting` kecil. | 3 HARI DI ATAS BERINGIN |
+| 2 | 4 dtk | Anak terakhir yang dibentak begitu, disembunyikan tiga hari di atas beringin. | **pos**, gelap: insert papan tulisan (`board_rule`): "MAGRIB DILARANG BILANG 'AMBIL SAJA ANAK INI'"; kamera `push` pelan; SFX `sting` kecil. | 3 HARI DI ATAS BERINGIN |
 | 3 | 3 dtk | Sore itu, Bimo ngutang gorengan lagi. | **warung**, senja (`light: 'night'` hangat): Bimo di `warung.buyer` memegang gorengan, Bu Ningsih di `warung.counter` (`flat`). Insert gorengan di meja. | NGUTANG LAGI |
 | 4 | 2 dtk | Bu Ningsih kesal. | CU Bu Ningsih menyipitkan mata (`flat`), tangan di pinggang. | |
 | 5 | 3 dtk | "Ambil saja anak ini!" | Shot `two` di **warung**: Bu Ningsih membentak ke arah Bimo, lengan menunjuk ke gang (`shock` marah); pop "AMBIL SAJA!" bergetar. Lampu warung berkedip sekali. | "AMBIL SAJA ANAK INI!" |
 | 6 | 3 dtk | Azan magrib terdengar. | Wide **gang** senja, langit memerah lalu gelap; SFX azan jauh dan pelan; kamera diam. | MAGRIB |
 | 7 | 3 dtk | Bimo hilang. | **warung**, gelap (`light: 'dark'`): `warung.buyer` kosong, gorengan setengah digigit tertinggal di meja; kamera `push` pelan. SFX `sting`. | BIMO HILANG |
 | 8 | 3 dtk | Malamnya, Bu Ningsih mencarinya. | **gang**, malam gelap: Bu Ningsih berjalan dari `gang.near` ke `gang.mid` memegang HP menyala sebagai senter (`flat` cemas). | |
-| 9 | 4 dtk | Dari arah beringin, terdengar senandung nenek-nenek. | Shot dari `gang.mid` ke `gang.end` yang gelap, arah lapangan; Bu Ningsih berhenti, kepala sedikit menoleh. Pop not balok kecil yang pudar melayang dari arah beringin. SFX senandung lirih, `heart` mulai. | SENANDUNG… |
+| 9 | 3 dtk | Dari arah beringin, terdengar senandung nenek-nenek. | Shot dari `gang.mid` ke `gang.end` yang gelap, arah lapangan; Bu Ningsih berhenti, kepala sedikit menoleh. Pop not balok kecil yang pudar melayang dari arah beringin. SFX senandung lirih, `heart` mulai. | SENANDUNG… |
 | 10 | 2 dtk | Bau kembang menyengat. | CU Bu Ningsih mengernyit, menutup hidung dengan punggung tangan (`shock` kecil); kabut tipis merayap. SFX `wind` pelan. | BAU KEMBANG |
-| 11 | 4 dtk | Dari balik beringin, dua tangan panjang terangkat. | **beringin**, gelap: shot dari `beringin.approach`, Bu Ningsih di depan; jauh di balik batang (`beringin.under`) dua tangan panjang terangkat pelan (Mbah Gombel `arms: 'up'`, siluet); kamera `creep`. SFX daun berdesir. | DUA TANGAN |
+| 11 | 3 dtk | Dari balik beringin, dua tangan panjang terangkat. | **beringin**, gelap: shot dari `beringin.approach`, Bu Ningsih di depan; jauh di balik batang (`beringin.under`) dua tangan panjang terangkat pelan (Mbah Gombel `arms: 'up'`, siluet); kamera `creep`. SFX daun berdesir. | DUA TANGAN |
 | 12 | 3 dtk | Lalu, napas dingin menyentuh tengkuknya. | Shot dari depan Bu Ningsih di `beringin.front`: tepat di belakang bahunya, siluet nenek tinggi berambut panjang (Mbah Gombel, wajah gelap); ECU tengkuk, pop uap napas dingin. SFX `heart` makin cepat, desah napas. | DI TENGKUKNYA |
 | 13 | 2 dtk | Bu Ningsih menoleh. | Shot `over` dari depan, Bu Ningsih menoleh pelan ke belakang; layar nyaris hitam. Musik berhenti (hening). | |
 | 14 | 3 dtk | Mbah Gombel. Bimo di sampingnya. | TWIST: lampu kembali (`light: 'night'`), Mbah Gombel berdiri jelas di `beringin.left` dengan wajah kesal (`flat`), Bimo berdiri di sebelahnya di `beringin.front` nyengir (`grin`). Musik berganti ceria (`fact`). Pop "😒". | MBAH GOMBEL |
-| 15 | 6 dtk | "Saya kembalikan. Baru sejam, dia sudah ngutang sama Poci, Kunti, bahkan Ucil." | Shot `two`: Mbah Gombel mengangkat kedua tangan putus asa (`arms: 'up'`, `shock`), Bimo garuk kepala (`grin`). Pop tiga kartu kecil berurutan di atas Bimo: wajah Poci, Kunti, Ucil masing-masing dengan cap "BON". Pop "SEJAM!". | NGUTANG KE HANTU |
-| 16 | 4 dtk | Sejak itu, di beringin ada papan: Bimo dilarang naik. | **beringin**, siang (`day`): insert papan tulisan (`board_rule`) di depan pohon (`tree`): "BIMO DILARANG NAIK"; kamera `push`; Mbah Gombel berdiri di samping papan, mengangguk tegas (`flat`). | BIMO DILARANG NAIK |
+| 15 | 5 dtk | "Saya kembalikan. Baru sejam, dia sudah ngutang sama Poci, Kunti, bahkan Ucil." | Shot `two`: Mbah Gombel mengangkat kedua tangan putus asa (`arms: 'up'`, `shock`), Bimo garuk kepala (`grin`). Pop tiga kartu kecil berurutan di atas Bimo: wajah Poci, Kunti, Ucil masing-masing dengan cap "BON". Pop "SEJAM!". | NGUTANG KE HANTU |
+| 16 | 3 dtk | Sejak itu, di beringin ada papan: Bimo dilarang naik. | **beringin**, siang (`day`): insert papan tulisan (`board_rule`) di depan pohon (`tree`): "BIMO DILARANG NAIK"; kamera `push`; Mbah Gombel berdiri di samping papan, mengangguk tegas (`flat`). | BIMO DILARANG NAIK |
 | 17 | 3 dtk | Magrib ini, senandung itu terdengar lagi. | Kembali ke komposisi cold open (loop): **beringin**, gelap (`light: 'dark'`), musik `drone`; dua tangan panjang terangkat pelan dari balik batang. SFX senandung lirih. | TERDENGAR LAGI |
 | 18 | 3 dtk | Di kampungmu, anak nakal ditakut-takuti pakai hantu apa? | **warung**, malam: Bu Ningsih di `warung.counter` menoleh ke kamera (`flat`), Bimo di `warung.buyer` memegang gorengan, menoleh ke arah beringin dengan gugup (`shock`). | HANTU APA DI KAMPUNGMU? |
 | 19 | 3 dtk | Follow Kampung Ngeri, besok ada cerita baru. | Wide **gang**, malam: Bimo di `gang.mid` melambai ke kamera (`smile`), Mbah Gombel berdiri di `gang.far` melambai dengan tangan terangkat (`arms: 'up'`, `smile`). | |
@@ -53,7 +53,7 @@ Sumber yang dilihat saat cek: [Wewe Gombel (Wikipedia)](https://en.wikipedia.org
 ## Metadata final
 
 ### YouTube Shorts
-Judul: Jangan Bilang "Ambil Saja Anak Ini" Waktu Magrib (49 karakter)
+Judul: Jangan Bilang "Ambil Saja Anak Ini" Waktu Magrib (48 karakter)
 Deskripsi:
 Bu Ningsih kesal dan membentak Bimo tepat saat azan magrib. Konon, anak yang dibentak begitu disembunyikan tiga hari di atas beringin.
 Follow Kampung Ngeri, besok ada cerita baru.
