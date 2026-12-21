@@ -105,6 +105,10 @@ export function makeDirector(EP, CUE, TOTAL) {
         const ph = 2 * PI * (f - at(act.at)) / (act.period || 30), d = (act.amp ?? 0.08) * Math.sin(ph), [fx2, fz2] = fdir(ry);
         p[0] += fx2 * d; p[2] += fz2 * d; tilt += (act.tilt ?? 0.05) * (0.6 + 0.4 * Math.cos(ph)); y0 += 0.012 * Math.abs(Math.sin(ph)); }
     }
+      // sway: { at, until, deg, amp, period } — bergoyang kiri-kanan di tempat (kain Poci, badan menggeliat gatal), sejak ep22
+    for (const act of a.act || []) if (act.type === 'sway' && f >= at(act.at) && f < (act.until !== undefined ? at(act.until) : s.f1)) {
+      const g0 = f - at(act.at), ph = 2 * PI * g0 / (act.period || 40), k = M.smooth(clamp(g0 / 12)) * Math.sin(ph); tilt += (act.deg ?? 5) * PI / 180 * k;
+      const [sx, sz] = fdir(ry + PI / 2); p[0] -= sx * (act.amp ?? 0) * k; p[2] -= sz * (act.amp ?? 0) * k; }
     // grow: { at, to, dur } — skala tokoh berubah halus di tengah shot (mis. api Banas membesar); to = skala akhir
     let gk = 1; if (a.grow) { const base = a.scale ?? HANTU[name] ?? (name === 'poci' ? 0.78 : 1), g0 = at(a.grow.at ?? s.f0);
       gk = lerp(1, a.grow.to / base, M.smooth(clamp((f - g0) / (a.grow.dur ?? 20)))); }
@@ -214,6 +218,10 @@ export function makeDirector(EP, CUE, TOTAL) {
       if (fx.type === 'pop') { const f0 = at(fx.at), dur = fx.dur ?? 14; if (f >= f0 && f < f0 + dur) out.push(pop('p' + s.i + i, fx.text, fx.color || '#ffe81a', fx.size || 240, M.back(clamp((f - f0) / 4)), [near[0] + (fx.dx ?? 0), near[1] + (fx.dy ?? 0.35), near[2] + (fx.dz ?? 0)], fx.scale ?? 0.2)); }
       if (fx.type === 'zzz') { const ph = q((f / 40) % 1, 2), h = by[fx.on].head;
         out.push(card('z' + ph, (g, dw) => { for (let k = 0; k < 3; k++) { const t = (ph + k / 3) % 1; g.save(); g.globalAlpha = Math.sin(t * PI); g.translate(dw * (0.3 + t * 0.4), 850 - t * 650); bigText(g, 0, 'Z', '#ffffff', 120 + 90 * t); g.restore(); } }, h[0], h[1] + 0.12, h[2] + 0.1, 0.24, { asp: 1, fog: false })); }
+      // mist: { at: [x,y,z], w, alpha, n, spread, drift } — kabut tipis merayap di dekat tanah (gumpalan lembut transparan), sejak ep22
+      if (fx.type === 'mist') { const c0 = pos3(fx.at), n = fx.n ?? 5; for (let k = 0; k < n; k++) { const u = (k + 0.5) / n - 0.5, dr = (fx.drift ?? 0.004) * (f - s.f0);
+        out.push({ ...card('mist', (g, dw) => { for (let j = 0; j < 5; j++) { const x = dw * (0.22 + 0.14 * j), y = 500 + 90 * Math.sin(j * 2.1), r = 330 + 60 * Math.cos(j * 1.7), gr = g.createRadialGradient(x, y, 0, x, y, r); [[0, .22], [.25, .18], [.5, .09], [.75, .025], [1, 0]].forEach(([q0, a0]) => gr.addColorStop(q0, `rgba(205,215,240,${a0})`)); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); } },
+          c0[0] + u * (fx.spread ?? 3) + dr * (k % 2 ? 1 : -0.7), c0[1] + 0.05 * Math.sin(k * 2.3 + f * 0.03), c0[2] + 0.25 * Math.sin(k * 4.1), fx.w ?? 0.7, { asp: 2, order: 1 }), alphaTest: 0, alpha: (fx.alpha ?? 0.6) * (0.75 + 0.25 * Math.sin(f * 0.05 + k * 1.9)) }); } }
       if (fx.type === 'steam') { const P = propPos(fx.on); for (let k = 0; k < 3; k++) { const t = ((f / 40) + k / 3) % 1;
         out.push(card('st' + k + q(t, 2), (g, dw) => { g.strokeStyle = `rgba(255,255,255,${0.55 * Math.sin(t * PI)})`; g.lineWidth = 28; g.lineCap = 'round'; g.beginPath();
           for (let y = 950; y > 200; y -= 30) { const x = dw / 2 + Math.sin(y * 0.012 + k * 2) * 80; y === 950 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke(); }, P[0] + (k - 1) * 0.08, P[1] + 0.35 + t * 0.15, P[2], 0.22, { asp: 0.6, fog: false })); } }
@@ -226,16 +234,18 @@ export function makeDirector(EP, CUE, TOTAL) {
   function init(api) { const K = makeCast(api), P = makeProps(api, K); R = { api, K, X: makeHantu(api), P, v: new Map(), props: new Map() };
     const fill = new api.THREE.PointLight('#ffe6c8', 1.6, 5, 1.2); api.scene.add(fill); R.fill = fill; }
   function variant(name, a) {
-    const hold = a.hold, key = JSON.stringify([name, a.pose, a.expr, a.L, a.R, a.arms, hold, a.look, a.headTurn, a.headTilt, a.headUp, a.scale, a.glow, a.redEyes, a.redGlow, a.glowEyes, a.shade, a.tan]);
+    const hold = a.hold, key = JSON.stringify([name, a.pose, a.expr, a.L, a.R, a.arms, hold, a.look, a.headTurn, a.headTilt, a.headUp, a.scale, a.glow, a.redEyes, a.redGlow, a.glowEyes, a.shade, a.tan, !!a.torch, !!a.garuk]);
     if (R.v.has(key)) return R.v.get(key);
-    const { K, P, api } = R; let g; const o = { pose: a.pose, expr: a.expr || 'smile', L: a.L, R: a.R, arms: a.arms, look: a.look, headTurn: a.headTurn, headTilt: a.headTilt, headUp: a.headUp, glowEyes: a.glowEyes };
+    const { K, P, api } = R; let g; const o = { pose: a.pose, expr: a.expr || 'smile', L: a.L, R: a.R, arms: a.arms, look: a.look, headTurn: a.headTurn, headTilt: a.headTilt, headUp: a.headUp, glowEyes: a.glowEyes, torch: !!a.torch, garuk: !!a.garuk };
     if (hold === 'book') { o.arms = 'book'; o.hold = (B, h) => { const b = P.bookClosed(); b.position.set(0, h[0][1] + 0.03, h[0][2] + 0.02); b.rotation.x = -0.25; B.add(b); }; }
     if (hold === 'gorengan') { o.L = o.R = 'carry'; o.hold = (B, h) => { const b = P.gorengan(); b.position.set(0, h[0][1] + 0.04, h[0][2] + 0.02); B.add(b); }; }
     if (hold === 'stick') { o.R = 'hit'; o.hold = (B, h) => { const st = P.stick(); st.position.set(...h[1]); st.rotation.x = 1.1; B.add(st); }; }
+    if (hold === 'stick_low') { o.R = 'hang'; o.hold = (B, h) => { const st = P.stick(); st.position.set(...h[1]); st.rotation.x = 2.2; B.add(st); }; }   // pemukul dijinjing rendah (tidak menutupi wajah), sejak ep22
+    if (hold === 'garuk') { o.garuk = true; o.R = 'reach'; o.hold = (B, h) => { const st = P.stick(); st.position.set(...h[1]); st.rotation.x = 1.75; B.add(st); }; }   // pemukul diarahkan ke depan, dipakai menggaruk
     if (hold === 'phone') o.R = 'phone';
     if (hold === 'rantang' && name !== 'gendu') { o.L = o.R = 'carry'; o.hold = (B, h) => { const r = P.rantang(); r.scale.setScalar(0.72); r.position.set(0, h[0][1] - 0.07, h[0][2] + 0.03); B.add(r); }; }
     if (hold === 'bakwan') { o.R = o.R || 'phone'; o.hold = (B, h) => { P.bakwan(B, h[1][0], h[1][1] + 0.07, h[1][2] + 0.04); }; }
-    if (name === 'poci') { g = K.pocong({ expr: o.expr === 'grin' || o.expr === 'smile' || o.expr === 'sleep' ? o.expr : 'grin', look: a.look }); g.userData.s0 = a.scale ?? (a.pose === 'sit' ? 0.62 : 0.78); }
+    if (name === 'poci') { g = K.pocong({ expr: o.expr === 'grin' || o.expr === 'smile' || o.expr === 'sleep' || o.expr === 'memelas' ? o.expr : 'grin', look: a.look }); g.userData.s0 = a.scale ?? (a.pose === 'sit' ? 0.62 : 0.78); }
     else if (name === 'gendu') { g = K.gendu(hold === 'rantang' ? { hold: (G) => { const r = P.rantang(); r.position.set(0, 0.5, 0.42); G.add(r); } } : {}); g.userData.s0 = a.scale ?? 1; }
     else if (name in HANTU) { const e = ['smile', 'grin', 'shock', 'flat', 'sleep'].includes(o.expr) ? o.expr : 'smile';
       g = R.X[name]({ expr: e, look: a.look, headTurn: a.headTurn, headTilt: a.headTilt, arms: a.arms === 'up' ? 'up' : undefined, redEyes: a.redEyes, redGlow: a.redGlow }); g.userData.s0 = a.scale ?? HANTU[name]; }
@@ -268,10 +278,16 @@ export function makeDirector(EP, CUE, TOTAL) {
     for (const A of castAt(s, f)) { if (c.hide === A.name) continue; const g = variant(A.name, A.a);
       g.visible = true; g.position.set(...A.p); g.rotation.set(0, A.ry, 0); g.rotateX(A.lean); g.rotateZ(A.tilt);
       const s0 = (g.userData.s0 || 1) * (A.gk || 1); g.scale.set(s0, s0 * A.sq, s0);
-      g.traverse((m) => { if (m.isLight && m.userData.i0 !== undefined) m.intensity = m.userData.i0 * Math.pow(A.gk || 1, 1.5); }); }
+      g.traverse((m) => { if (m.isLight && m.userData.i0 !== undefined) m.intensity = m.userData.i0 * Math.pow(A.gk || 1, 1.5) * (m.userData.torch ? torchAt(A.a.torch, f) : 1);
+        else if (m.userData.torch) m.material.color.set(m.geometry.type === 'BoxGeometry' ? '#bfe3ff' : '#ffffff').multiplyScalar(0.06 + 0.94 * torchAt(A.a.torch, f)); });
+      // garuk: { at, until, period, amp, base } — ayunan lengan kanan di poros bahu
+      if (g.userData.armR) { const k = A.a.garuk === true ? {} : A.a.garuk || {}, on = f >= at(k.at ?? s.f0) && f < (k.until !== undefined ? at(k.until) : s.f1); g.userData.armR.rotation.x = (k.base ?? 0.12) + (on ? (k.amp ?? 0.13) * Math.sin(2 * PI * (f - at(k.at ?? s.f0)) / (k.period ?? 14)) : 0); } }
     for (const p of s.props || []) { const g = propObj(p); g.visible = true; g.position.set(...pos3(p.at)); g.rotation.set(0, p.ry ?? 0, 0);
       if (p.fall) { const t = M.easeIn(clamp((f - at(p.fall.at)) / 14)); const a2 = pos3(p.fall.from); g.position.set(lerp(a2[0], g.position.x, t), lerp(a2[1], g.position.y, t), lerp(a2[2], g.position.z, t)); g.rotation.x = t * 1.2; } }
   }
+  // torch: true | { flicker: [cue…], off: cue } — cahaya HP; kedip = pola redup-terang ±18 frame per cue
+  const FLK = [1, .15, .1, .7, 1, .2, .08, .08, .5, 1, 1, .3, .1, .4, .9, .2, .6, 1];
+  const torchAt = (t, f) => { if (!t || t === true) return 1; if (t.off !== undefined && f >= at(t.off)) return 0.0; for (const c of t.flicker || []) { const d = f - at(c); if (d >= 0 && d < FLK.length) return FLK[d]; } return 1; };
   // debug hooks for check.mjs
   const enterEnd = (s, n) => { const A = s.castFull[n]; return A && A.enter ? at(A.enter.until ?? (at(A.enter.start ?? s.f0) + (A.enter.dur ?? 45))) : -1; };
   const exitStart = (s, n) => { const A = s.castFull[n]; return A && A.exit ? at(A.exit.start ?? s.f1 - (A.exit.dur ?? 45)) : 1e9; };

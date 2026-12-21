@@ -182,7 +182,7 @@ function drawActors(list, cam) {
     const s = a.s || 1; c.mesh.scale.set(s * (a.flip ? -1 : 1), s, s);
     if (a.face) c.mesh.rotation.set(a.face[0] || 0, a.face[1] || 0, a.face[2] || 0);
     else c.mesh.rotation.set(0, Math.atan2(cam.position.x - a.x, cam.position.z - a.z) + (a.yaw || 0), a.roll || 0);
-    c.mat.color.set(a.tint || '#ffffff'); c.mat.opacity = a.alpha ?? 1; c.mat.fog = a.fog !== false;
+    c.mat.color.set(a.tint || '#ffffff'); c.mat.opacity = a.alpha ?? 1; c.mat.fog = a.fog !== false; c.mat.alphaTest = a.alphaTest ?? 0.02;   // kabut (mist) memakai 0 supaya tepinya lembut
     c.mesh.castShadow = a.shadow !== false; c.mesh.renderOrder = a.order || 2;
     if (a.blob !== false && a.blobOn) { c.blob.visible = true; c.blob.position.set(a.x, (a.ground ?? 0) + 0.015, a.z); c.blob.scale.set(0.9 * s * (a.blobW || 1), 0.5 * s, 1); }
   });

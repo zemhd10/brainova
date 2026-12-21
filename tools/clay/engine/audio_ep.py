@@ -8,7 +8,7 @@ Reads <project>/web/cues.js (frame cues) and <project>/sound.json:
 }
 music styles: mystery, fact, sea (sfxlib loops), drone (tense hum), none (silence).
 sfx: any sfxlib name (whoosh thud step sting pop ting laugh click off creak knock wind shutter splash ring heart ...)
-     plus kretek (api berderak), kerikil (tik di genteng), napas (napas berat), tok (kentongan), clank (metal), snore, scrape, peluit (priiit), siul (fiuuu), isak (isak tangis jauh), tetes (plik tetesan), krek (leher berbunyi), hop (soft thud), steps (n steps), lampsoff (n clicks spread to "until"), doorcreak.
+     plus garuk (srek srek), dengung (listrik korslet), daun (daun berdesir), kretek (api berderak), kerikil (tik di genteng), napas (napas berat), tok (kentongan), clank (metal), snore, scrape, peluit (priiit), siul (fiuuu), isak (isak tangis jauh), tetes (plik tetesan), krek (leher berbunyi), hop (soft thud), steps (n steps), lampsoff (n clicks spread to "until"), doorcreak.
 Writes <project>/music.wav and <project>/sfx.wav; then mix with tools/semi3d/engine/mix.py voice.wav music.wav sfx.wav.
 """
 import sys, os, re, json
@@ -100,7 +100,21 @@ def kretek():   # "kretek-kretek": api berderak (letupan kecil acak + desis api 
     for t0 in np.sort(r.random(26) * (d - 0.05)):
         n = int(0.012 * SR); i0 = int(t0 * SR); x[i0:i0 + n] += hpf(noise(0.012, 0.0005, 0.004), 1200)[:n] * (0.5 + r.random() * 0.8)
     return x * 0.8
-CUSTOM = {'kretek': kretek, 'kerikil': kerikil, 'napas': napas, 'tok': tok, 'clank': clank, 'snore': snore, 'scrape': scrape, 'peluit': peluit, 'siul': siul, 'isak': isak, 'tetes': tetes, 'krek': krek}
+def garuk():    # "srek srek": pemukul menggaruk kain, 4 gesekan pendek bolak-balik (periode 0,25 dtk), sejak ep22
+    x = np.zeros(int(1.0 * SR))
+    for k in range(4):
+        n = int(0.19 * SR); i0 = int(k * 0.25 * SR); b = hpf(lpf(noise(0.19, 0.04, 0.1), 3400 if k % 2 else 2600), 700)[:n]
+        x[i0:i0 + n] += b * (1.0 if k % 2 else 0.8)
+    return x * 1.1
+def dengung():  # dengung listrik lampu/HP korslet: 100 Hz + harmonik, putus-putus, sejak ep22
+    d = 0.6; t = np.arange(int(d * SR)) / SR
+    g = (np.sin(2 * np.pi * 9 * t) + np.sin(2 * np.pi * 14.3 * t + 1) > -0.2).astype(float)
+    g = np.convolve(g, np.ones(200) / 200, 'same')
+    return lpf(np.sign(np.sin(2 * np.pi * 100 * t)) * 0.4 + np.sin(2 * np.pi * 2000 * t) * 0.06, 2400) * g * np.minimum(1, (d - t) / 0.05)
+def daun():     # daun beringin berdesir: desis pita tinggi naik-turun pelan, sejak ep22
+    d = 2.2; t = np.arange(int(d * SR)) / SR
+    return hpf(lpf(noise(d, 0.5, 0.9), 5200), 1500) * (0.55 + 0.45 * np.sin(2 * np.pi * 2.3 * t + 0.6) * np.sin(2 * np.pi * 0.7 * t)) * 0.5
+CUSTOM = {'garuk': garuk, 'dengung': dengung, 'daun': daun, 'kretek': kretek, 'kerikil': kerikil, 'napas': napas, 'tok': tok, 'clank': clank, 'snore': snore, 'scrape': scrape, 'peluit': peluit, 'siul': siul, 'isak': isak, 'tetes': tetes, 'krek': krek}
 
 m = np.zeros(N); s = np.zeros(N)
 mus = sorted(SND.get('music', []), key=lambda x: T(x['at']))
@@ -122,6 +136,10 @@ for e in SND.get('sfx', []):
     elif name == 'doorcreak': put(s, sfx('creak'), t0, g)
     elif name in CUSTOM: put(s, CUSTOM[name](), t0, g)
     else: put(s, sfx(name), t0, g)
+# duck: [{"at": cue, "until": cue|detik, "offset": dtk, "db": -12}] — musik & SFX diturunkan supaya bisikan VO terdengar (VO tidak disentuh), sejak ep22
+for e in SND.get('duck', []):
+    a0, b0 = T(e['at']) + e.get('offset', 0), T(e['until']) + e.get('offset2', 0); tt = np.arange(N) / SR; r0 = 0.25
+    k = np.clip(np.minimum((tt - (a0 - r0)) / r0, ((b0 + r0) - tt) / r0), 0, 1); gk = 10 ** (e.get('db', -12) * k / 20); m[:N] *= gk[: len(m)]; s[:N] *= gk[: len(s)]
 m = m / max(1e-6, np.abs(m).max()) * 0.6
 wav(os.path.join(P, 'music.wav'), m); wav(os.path.join(P, 'sfx.wav'), s / max(1e-6, np.abs(s).max()) * 0.8)
 print('stems ok', round(DUR, 2), 's')

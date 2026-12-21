@@ -43,6 +43,9 @@ export function makeClay(api) {
     { const p = body.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
         const k = 1 + 0.06 * vn(x * 2.2 + 4, y * 2.2, z * 2.2) * (y < 0.8 ? 1 : 0.4); p.setXYZ(i, x * k + 0.03 * y * y, y, z * k); } body.computeVertexNormals(); }
     lump(body, 0.02, 7, 3); lump(body, 0.006, 22, 9);
+    // kain di balik lubang wajah ditekan ke dalam supaya tidak menembus wajah (perbaikan bug ep22: wajah belang; desain sama)
+    { const p = body.attributes.position; for (let i = 0; i < p.count; i++) { const z = p.getZ(i); if (z <= 0) continue; const q2 = (p.getX(i) / 0.165) ** 2 + ((p.getY(i) - 1.07) / 0.178) ** 2;
+        if (q2 < 1) p.setZ(i, Math.min(z, 0.2 + 0.03 * q2)); } body.computeVertexNormals(); }
     mesh(body, CL, G);
     for (const [y, R] of [[0.8, 0.205], [0.135, 0.165]]) { const t = mesh(lump(tor(R, 0.026), 0.004), '#d6ccb6', G, 0, y, 0); t.rotation.x = Math.PI / 2; }
     mesh(sph(0.06, 16, 0.004), '#e6dfcf', G, 0, 1.39, 0);
@@ -55,6 +58,7 @@ export function makeClay(api) {
     for (const s of [-1, 1]) { mesh(sph(0.05, 14, 0), '#bfb5cc', F, s * 0.058, 0.02, 0.04, 1.05, 1.0, 0.3);
       if (ex === 'sleep') closedEye(F, s * 0.058, 0.02, 0.075); else eye(F, s * 0.058, 0.025, 0.06, 1, o.look || [0, 0]); blush(F, s * 0.1, -0.045, 0.05); }
     if (ex === 'grin') { const m = mesh(sph(0.03, 14, 0), '#5a2232', F, 0, -0.07, 0.06, 1.1, 0.6, 0.4); mesh(new THREE.BoxGeometry(0.012, 0.012, 0.01), '#ffffff', F, -0.008, -0.06, 0.072); }
+    else if (ex === 'memelas') { const m = mesh(tor(0.02, 0.0065, Math.PI * 0.8), '#3a1e24', F, 0, -0.078, 0.062); m.rotation.z = Math.PI * 0.1; }   // mulut melengkung ke bawah (ekspresi saja, sejak ep22)
     else smile(F, 0, -0.058, 0.064, 0.022);
     return G;
   }

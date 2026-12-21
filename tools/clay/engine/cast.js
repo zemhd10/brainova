@@ -17,7 +17,8 @@ export function makeCast(api) {
     for (let i = 0; i < 26; i++) { const x = r() * 256, y = r() * 256; g.fillStyle = b; for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(x + Math.cos(k * 1.26) * 9, y + Math.sin(k * 1.26) * 9, 6, 0, 7); g.fill(); } g.fillStyle = '#ffffff'; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); } }, [3, 3]);
   const ARM = { hang: [[0.25, 0.18, 0.0], [0.26, -0.02, 0.04]], lap: [[0.23, 0.2, 0.06], [0.1, 0.1, 0.2]], front: [[0.24, 0.19, 0.08], [0.06, 0.1, 0.19]],
     phone: [[0.23, 0.2, 0.1], [0.07, 0.3, 0.22]], up: [[0.33, 0.52, 0.02], [0.37, 0.74, 0.04]], reach: [[0.2, 0.34, 0.2], [0.16, 0.33, 0.41]], coin: [[0.3, 0.42, 0.1], [0.24, 0.62, 0.2]],
-    hit: [[0.28, 0.46, 0.12], [0.16, 0.55, 0.34]], carry: [[0.22, 0.24, 0.18], [0.1, 0.3, 0.34]], book: [[0.2, 0.3, 0.2], [0.11, 0.36, 0.38]], belly: [[0.26, 0.2, 0.12], [0.07, 0.2, 0.22]] };
+    hit: [[0.28, 0.46, 0.12], [0.16, 0.55, 0.34]], carry: [[0.22, 0.24, 0.18], [0.1, 0.3, 0.34]], book: [[0.2, 0.3, 0.2], [0.11, 0.36, 0.38]], belly: [[0.26, 0.2, 0.12], [0.07, 0.2, 0.22]],
+    hidung: [[0.29, 0.36, 0.2], [0.05, 0.6, 0.27]] };   // hidung: menutup hidung (sejak ep22)
 
   function head(H, sp, o) {
     const SK = sp.skin, ex = o.expr || 'smile', R = 0.2, fz = 0.178; const shock = ex === 'shock';
@@ -89,15 +90,21 @@ export function makeCast(api) {
     const long = sp.top === 'jacket' || sp.top === 'dress'; const armCol = long ? sp.topCol : SK; const sleeve = sp.flower ? toonOf({ map: floral(sp.topCol, sp.flower) }) : sp.topCol;
     const poses = [o.L || o.arms || (sit ? 'lap' : 'hang'), o.R || o.arms || (sit ? 'lap' : 'hang')];
     const hands = [];
-    [-1, 1].forEach((s, i) => { const [e, h] = ARM[poses[i]] || ARM.hang; const S = [s * 0.21, 0.38, 0], E = [s * e[0], e[1], e[2]], Hn = [s * h[0], h[1], h[2]];
+    let armStart = 0;
+    [-1, 1].forEach((s, i) => { armStart = B.children.length; const [e, h] = ARM[poses[i]] || ARM.hang; const S = [s * 0.21, 0.38, 0], E = [s * e[0], e[1], e[2]], Hn = [s * h[0], h[1], h[2]];
       if (sp.top !== 'none') mesh(sph(0.075, 16, 0.004), sleeve, B, s * 0.2, 0.4, 0);
       limb(B, S, E, 0.045, long ? sleeve : armCol); limb(B, E, Hn, 0.042, long ? sleeve : SK);
       mesh(sph(0.05, 16, 0.004), SK, B, ...Hn); hands.push(Hn);
       if (poses[i] === 'phone') { const ph = mesh(new THREE.BoxGeometry(0.06, 0.11, 0.012), '#1d1f2a', B, Hn[0], Hn[1] + 0.05, Hn[2] + 0.03); ph.rotation.x = -0.5;
-        const sc = mesh(new THREE.BoxGeometry(0.05, 0.09, 0.002), new THREE.MeshBasicMaterial({ color: '#bfe3ff' }), B, Hn[0], Hn[1] + 0.05, Hn[2] + 0.025); sc.rotation.x = -0.5; }
+        const sc = mesh(new THREE.BoxGeometry(0.05, 0.09, 0.002), new THREE.MeshBasicMaterial({ color: '#bfe3ff' }), B, Hn[0], Hn[1] + 0.05, Hn[2] + 0.025); sc.rotation.x = -0.5;
+        // torch (opsi per shot, sejak ep22): HP jadi senter — titik lampu di punggung HP + cahaya; director mengatur kedipnya
+        if (o.torch) { const led = mesh(sph(0.016, 12, 0), new THREE.MeshBasicMaterial({ color: '#ffffff' }), B, Hn[0], Hn[1] + 0.075, Hn[2] + 0.034); led.userData.torch = true; sc.userData.torch = true; sc.material.userData = {};
+          const tl = new THREE.PointLight('#e2ecff', 1.5, 5.5, 1.3); tl.position.set(Hn[0], Hn[1] + 0.12, Hn[2] + 0.34); tl.userData.torch = true; B.add(tl); } }
       if (poses[i] === 'coin') { const c = mesh(lump(new THREE.CylinderGeometry(0.07, 0.07, 0.018, 28), 0.002), toonOf({ color: '#e8b830', roughness: 0.35, metalness: 0.4 }), B, Hn[0], Hn[1] + 0.07, Hn[2]); c.rotation.x = Math.PI / 2; }
     });
     if (o.hold) o.hold(B, hands);
+    // garuk (sejak ep22): lengan kanan + benda yang dipegang dipasang di poros bahu, supaya bisa digerakkan naik-turun (userData.armR)
+    if (o.garuk) { const pv = new THREE.Group(); pv.position.set(0.21, 0.38, 0); const ms = B.children.slice(armStart); ms.forEach((m) => { m.position.sub(pv.position); pv.add(m); }); B.add(pv); G.userData.armR = pv; }
     limb(B, [0, 0.42, 0], [0, 0.5, 0], 0.06, SK);
     const H = new THREE.Group(); H.position.set(0, 0.5, 0); H.rotation.z = o.headTilt ?? 0; H.rotation.y = o.headTurn ?? 0; H.rotation.x = -(o.headUp ?? 0); B.add(H); head(H, sp, o);   // headUp (rad): mendongak (sejak ep20)
     if (sp.kid) { H.scale.setScalar(1.3); H.position.y = 0.46; G.scale.setScalar(0.7); }
