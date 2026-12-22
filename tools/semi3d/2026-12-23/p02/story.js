@@ -71,7 +71,7 @@ const shots = [
   // 7 "Gelombang dari Selat Sunda itu mengelilingi bumi tiga sampai empat kali." globe with the wave circling, counter
   { f0: 1228, flash: true, light: 'markas', world: () => MARKAS, cam: CAM_MH,
     actors: (lf, f) => [arkM(f, { ...POSE.kaget, tuft: 1, look: [0.2, -0.5] })],
-    hud: (lf, f) => { const t = q(3.5 * ramp(f, 1234, 1300), 2); const n = f >= 1312 ? 4 : Math.min(3, Math.floor(t)); return [D(f, 'gl' + t + '_' + n + '_' + ph(f, 60), globeCard(t, n, ph(f, 60)), 1230, { y: 0.34, s: 0.9, asp: 0.95 }),
+    hud: (lf, f) => { const t = q(f <= 1300 ? 3.5 * ramp(f, 1234, 1300) : 3.5 + (f - 1300) / 40, 2); const n = f >= 1312 ? 4 : Math.min(3, Math.floor(t)); return [D(f, 'gl' + t + '_' + n + '_' + ph(f, 60), globeCard(t, n, ph(f, 60)), 1230, { y: 0.34, s: 0.9, asp: 0.95 }),
       hudText(f, '3–4× KELILING BUMI', 1296, 1345, 0.92, { size: 76, col: '#ffe81a' })]; } },
   // 8 loop: back to the island, the ring sweeps over the jetty; Arka on the jetty points at the viewer; logo
   { f0: 1345, flash: true, light: 'pulau', world: (lf, f) => ({ zone: 'pulau', wave: nearRings(f, 1345) }), cam: CAM_ISL,
