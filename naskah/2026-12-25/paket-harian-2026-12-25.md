@@ -8,8 +8,8 @@ Disusun otomatis Rabu, 23 Des 2026 ±05.50 WIB (tugas terjadwal, jadwal produksi
 
 | # | File | Jam tayang (WIB) | Pilar | Jenis pembuka | Judul YouTube | Jenis VO | Kata |
 |---|------|------------------|-------|---------------|---------------|----------|------|
-| 01 | `01-bersin-kena-matahari.md` | 08.00 | 2 — sains tubuh & kehidupan sehari-hari | (d) situasi yang dialami penonton ("kamu pernah… langsung bersin?") + klaim "itu warisan dari orang tuamu" | Bersin Gara-Gara Kena Matahari? Itu Warisan Orang Tua | fakta (Charon) | 114 |
-| 02 | `02-ubur-ubur-kakaban-tak-menyengat.md` | 12.00 | 4 — misteri nyata Indonesia | (b) anggapan umum yang dibalik ("Ubur-ubur itu nyengat, kan?") | Danau Penuh Ubur-Ubur yang Nggak Nyengat, Ada di Indonesia | fakta (Charon) | 113 |
+| 01 | `01-bersin-kena-matahari.md` | 08.00 | 2 — sains tubuh & kehidupan sehari-hari | (d) situasi yang dialami penonton ("kamu pernah… langsung bersin?") + klaim "itu warisan dari orang tuamu" | Bersin Gara-Gara Kena Matahari? Itu Warisan Orang Tua | fakta (Charon) | 110 |
+| 02 | `02-ubur-ubur-kakaban-tak-menyengat.md` | 12.00 | 4 — misteri nyata Indonesia | (b) anggapan umum yang dibalik ("Ubur-ubur itu nyengat, kan?") | Danau Penuh Ubur-Ubur yang Nggak Nyengat, Ada di Indonesia | fakta (Charon) | 107 |
 
 YouTube dan TikTok di jam yang sama. Pilar 25 Des (2 dan 4) berbeda satu sama lain dan tidak ada yang sama dengan 24 Des (pilar 3 dan 1). Sesuai rekomendasi analisis 22 Des: 1 dari 2 video adalah fakta tubuh yang dialami penonton (slot 08.00), dan topik tempat jauh hanya 1 (slot 12.00).
 

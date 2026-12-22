@@ -1,5 +1,5 @@
 # Bersin Gara-Gara Kena Matahari? Itu Warisan Orang Tua
-Channel: Brainova | Format: Sains pop (pilar 2: sains tubuh & kehidupan sehari-hari) | Jenis VO: fakta | Tayang: Jumat, 25 Des 2026, 08.00 WIB | Perkiraan durasi: ±50 detik | Jumlah kata: 114
+Channel: Brainova | Format: Sains pop (pilar 2: sains tubuh & kehidupan sehari-hari) | Jenis VO: fakta | Tayang: Jumat, 25 Des 2026, 08.00 WIB | Perkiraan durasi: ±50 detik | Jumlah kata: 110
 
 **Kenapa topik ini:** pengalaman yang dialami banyak penonton (keluar ke terik lalu bersin), jenis (a) fakta tubuh yang menurut insight 23 Des paling kuat di TikTok (retensi 31–34%). Belum pernah dibahas di naskah/. Pilar 24 Des = 3 dan 1, jadi 25 Des memakai pilar 2 dan 4 (tidak berturut-turut).
 **Pembuka:** jenis (d) situasi yang dialami penonton ("kamu pernah…") + klaim mengejutkan ("itu warisan dari orang tuamu"). Video 02 hari ini memakai pembuka jenis (b) anggapan umum yang dibalik.

@@ -1,5 +1,5 @@
 # Danau Penuh Ubur-Ubur yang Nggak Nyengat, Ada di Indonesia
-Channel: Brainova | Format: Misteri/fenomena nyata (pilar 4: misteri nyata Indonesia) | Jenis VO: fakta | Tayang: Jumat, 25 Des 2026, 12.00 WIB | Perkiraan durasi: ±50 detik | Jumlah kata: 113
+Channel: Brainova | Format: Misteri/fenomena nyata (pilar 4: misteri nyata Indonesia) | Jenis VO: fakta | Tayang: Jumat, 25 Des 2026, 12.00 WIB | Perkiraan durasi: ±50 detik | Jumlah kata: 107
 
 **Kenapa topik ini:** membalik anggapan yang semua orang tahu (ubur-ubur = nyengat), tempatnya nyata di Indonesia, dan jawabannya bisa dijelaskan dalam satu alur (atol terangkat → air terperangkap → tanpa pemangsa → sengat melemah). Belum pernah dibahas di naskah/ (Indonesia yang sudah: Kelimutu, Manusia Flores, Gunung Padang, Krakatau, Tambora). Tidak menyentuh topik suara bawah laut.
 **Pembuka:** jenis (b) anggapan umum yang dibalik ("Ubur-ubur itu nyengat, kan?"). Video 01 hari ini memakai jenis (d) "kamu pernah…".
