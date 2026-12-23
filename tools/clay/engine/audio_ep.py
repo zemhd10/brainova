@@ -8,7 +8,7 @@ Reads <project>/web/cues.js (frame cues) and <project>/sound.json:
 }
 music styles: mystery, fact, sea (sfxlib loops), drone (tense hum), none (silence).
 sfx: any sfxlib name (whoosh thud step sting pop ting laugh click off creak knock wind shutter splash ring heart ...)
-     plus garuk (srek srek), dengung (listrik korslet), daun (daun berdesir), kretek (api berderak), kerikil (tik di genteng), napas (napas berat), tok (kentongan), clank (metal), snore, scrape, peluit (priiit), siul (fiuuu), isak (isak tangis jauh), senandung (nenek bersenandung lirih), tetes (plik tetesan), krek (leher berbunyi), hop (soft thud), steps (n steps), lampsoff (n clicks spread to "until"), doorcreak.
+     plus garuk (srek srek), dengung (listrik korslet), daun (daun berdesir), kretek (api berderak), kerikil (tik di genteng), napas (napas berat), tok (kentongan), clank (metal), snore, scrape, peluit (priiit), siul (fiuuu), isak (isak tangis jauh), kuku (klik gunting kuku), ketuk (kuku mengetuk tanah, jauh), senandung (nenek bersenandung lirih), tetes (plik tetesan), krek (leher berbunyi), hop (soft thud), steps (n steps), lampsoff (n clicks spread to "until"), doorcreak.
 Writes <project>/music.wav and <project>/sfx.wav; then mix with tools/semi3d/engine/mix.py voice.wav music.wav sfx.wav.
 """
 import sys, os, re, json
@@ -114,6 +114,17 @@ def dengung():  # dengung listrik lampu/HP korslet: 100 Hz + harmonik, putus-put
 def daun():     # daun beringin berdesir: desis pita tinggi naik-turun pelan, sejak ep22
     d = 2.2; t = np.arange(int(d * SR)) / SR
     return hpf(lpf(noise(d, 0.5, 0.9), 5200), 1500) * (0.55 + 0.45 * np.sin(2 * np.pi * 2.3 * t + 0.6) * np.sin(2 * np.pi * 0.7 * t)) * 0.5
+def kuku():      # "tik": gunting kuku menjepit (klik logam kering: tekan + patah), sejak ep24
+    t = np.arange(int(0.18 * SR)) / SR
+    x = (np.sin(2 * np.pi * 4200 * t) * 0.6 + np.sin(2 * np.pi * 6100 * t) * 0.35) * np.exp(-t * 160) + hpf(noise(0.18, 0.0003, 0.006), 4000) * 0.7
+    b = int(0.018 * SR); x[b:] += (np.sin(2 * np.pi * 2900 * t) * np.exp(-t * 220))[: len(x) - b] * 0.5
+    return x * 0.75
+def ketuk():     # "tik…": kuku panjang mengetuk tanah dari kejauhan (klik tumpul teredam + gema), sejak ep24
+    t = np.arange(int(0.6 * SR)) / SR
+    hit = lambda a: (np.sin(2 * np.pi * 1700 * t) * np.exp(-t * 90) + np.sin(2 * np.pi * 2600 * t) * np.exp(-t * 120) * 0.4) * a
+    x = lpf(hit(1.0) + hpf(noise(0.6, 0.0005, 0.01), 1800) * 0.3, 3500)
+    for d, a in [(0.13, 0.35), (0.27, 0.15)]: b = int(d * SR); x[b:] += x[: len(x) - b] * a
+    return x * 0.7
 def senandung():   # senandung nenek-nenek lirih dari kejauhan: 5 nada pelan bervibrato, suara "hmm" teredam, sejak ep23
     notes = [(294, 0.55), (330, 0.45), (294, 0.5), (262, 0.6), (247, 0.9)]; d = sum(n[1] for n in notes); x = np.zeros(int(d * SR)); t0 = 0.0
     for f0, nd in notes:
@@ -124,7 +135,7 @@ def senandung():   # senandung nenek-nenek lirih dari kejauhan: 5 nada pelan ber
     x = lpf(x, 900) + hpf(lpf(noise(d, 0.3, 0.5), 1500), 400) * 0.05
     b = int(0.21 * SR); x[b:] += x[:len(x) - b] * 0.35
     return x * 0.6
-CUSTOM = {'garuk': garuk, 'dengung': dengung, 'daun': daun, 'kretek': kretek, 'kerikil': kerikil, 'napas': napas, 'tok': tok, 'clank': clank, 'snore': snore, 'scrape': scrape, 'peluit': peluit, 'siul': siul, 'isak': isak, 'tetes': tetes, 'krek': krek, 'senandung': senandung}
+CUSTOM = {'kuku': kuku, 'ketuk': ketuk, 'garuk': garuk, 'dengung': dengung, 'daun': daun, 'kretek': kretek, 'kerikil': kerikil, 'napas': napas, 'tok': tok, 'clank': clank, 'snore': snore, 'scrape': scrape, 'peluit': peluit, 'siul': siul, 'isak': isak, 'tetes': tetes, 'krek': krek, 'senandung': senandung}
 
 m = np.zeros(N); s = np.zeros(N)
 mus = sorted(SND.get('music', []), key=lambda x: T(x['at']))

@@ -112,14 +112,15 @@ export function buildWorld(api) {
   add(new THREE.BoxGeometry(0.06, 1.95, 0.9), toon({ map: K.tx(P.planks(6, 1), 1, 1) }), 0, 0.975, -0.45, doorP);
   add(new THREE.SphereGeometry(0.03, 8, 6), toon({ color: '#d8b040' }), 0.05, 0.95, -0.8, doorP);
   const doorDark = add(new THREE.BoxGeometry(0.02, 1.95, 0.9), toon({ color: '#0d0f1c' }), -3.775, 1.125, 0, Rm, { cast: false });   // in front of the door-frame box, so an open door shows a dark interior
-  for (const zz of [-1.9, 1.9]) { add(new THREE.BoxGeometry(0.06, 0.95, 1.1), frame, -3.83, 1.6, zz, Rm, { cast: false }); add(new THREE.BoxGeometry(0.07, 0.8, 0.95), lit, -3.82, 1.6, zz, Rm, { cast: false }); }
+  const litR = glow('#ffd77a'), bulbR = glow('#fff0c0');   // jendela & bohlam teras rumah ikut meredup bersama S.rumah (sejak ep24)
+  for (const zz of [-1.9, 1.9]) { add(new THREE.BoxGeometry(0.06, 0.95, 1.1), frame, -3.83, 1.6, zz, Rm, { cast: false }); add(new THREE.BoxGeometry(0.07, 0.8, 0.95), litR, -3.82, 1.6, zz, Rm, { cast: false }); }
   const over = add(new THREE.BoxGeometry(1.9, 0.08, 9.0), toon({ map: K.tx(P.roof(12), 2, 4) }), -3.1, 2.75, 0, Rm); over.rotation.z = -0.18;
   for (const zz of [-3.6, 3.6]) add(new THREE.CylinderGeometry(0.07, 0.07, 2.6, 8), toon({ color: '#f1ede4' }), -2.45, 1.45, zz, Rm);
   const chair = new THREE.Group(); chair.position.set(-3.1, 0.15, -2.0); Rm.add(chair);
   add(new THREE.BoxGeometry(0.45, 0.05, 0.45), wood, 0, 0.45, 0, chair); add(new THREE.BoxGeometry(0.05, 0.5, 0.45), wood, -0.22, 0.7, 0, chair);
   for (const [a, b] of [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]]) add(new THREE.BoxGeometry(0.04, 0.45, 0.04), wood, a, 0.22, b, chair);
   K.plant(-2.7, -25 + 1.2, 1, W); K.plant(-2.7, -25 - 3.2, 0.8, W);
-  add(new THREE.SphereGeometry(0.06, 10, 8), glow('#fff0c0'), -3.72, 2.35, 0.75, Rm, { cast: false });
+  add(new THREE.SphereGeometry(0.06, 10, 8), bulbR, -3.72, 2.35, 0.75, Rm, { cast: false });
   const rl = new THREE.PointLight('#ffd9a0', 5, 6, 1.4); rl.position.set(-3.3, 2.3, -24.3); scene.add(rl);
   const yardR = add(new THREE.PlaneGeometry(2.0, 9.0), toon({ map: K.tx(P.grass(7), 2, 4) }), -3.3, 0.008, 0, Rm, { cast: false }); yardR.rotation.x = -Math.PI / 2;
   // ---------- LAPANGAN + POHON BERINGIN (end of the alley) ----------
@@ -145,7 +146,7 @@ export function buildWorld(api) {
       lamps.forEach((l, i) => { const k = Math.max(0, Math.min(1, off - i)); l.light.intensity = 9 * (S.lamps ?? 1) * (1 - k); l.head.material.color.set(k > 0.5 ? '#3a3a40' : '#ffe7a8'); });
       hl.intensity = 7 * (S.hut ?? 1);
       kp.rotation.x = S.kSwing || 0; kp.rotation.z = (S.kSwing || 0) * 0.4;
-      wl.intensity = 6 * (S.warung ?? 1); rl.intensity = 5 * (S.rumah ?? 1); ml.intensity = 6 * (S.field ?? 1);
+      wl.intensity = 6 * (S.warung ?? 1); rl.intensity = 5 * (S.rumah ?? 1); { const kr = Math.max(0, Math.min(1, S.rumah ?? 1)); litR.color.set('#ffd77a').multiplyScalar(0.1 + 0.9 * kr); bulbR.color.set('#fff0c0').multiplyScalar(0.12 + 0.88 * kr); } ml.intensity = 6 * (S.field ?? 1);
       doorP.rotation.y = -1.6 * (S.door || 0); doorDark.visible = (S.door || 0) > 0.02;
       const sw = S.sway || 0; canopy.forEach(([c, x, y, z], i) => { c.position.set(x + sw * 0.16 * Math.sin(f * 0.21 + i * 1.7), y + sw * 0.05 * Math.sin(f * 0.33 + i), z + sw * 0.1 * Math.sin(f * 0.17 + i * 2.3)); c.rotation.z = sw * 0.06 * Math.sin(f * 0.19 + i); });
     },

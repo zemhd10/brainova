@@ -222,6 +222,16 @@ export function makeDirector(EP, CUE, TOTAL) {
       if (fx.type === 'mist') { const c0 = pos3(fx.at), n = fx.n ?? 5; for (let k = 0; k < n; k++) { const u = (k + 0.5) / n - 0.5, dr = (fx.drift ?? 0.004) * (f - s.f0);
         out.push({ ...card('mist', (g, dw) => { for (let j = 0; j < 5; j++) { const x = dw * (0.22 + 0.14 * j), y = 500 + 90 * Math.sin(j * 2.1), r = 330 + 60 * Math.cos(j * 1.7), gr = g.createRadialGradient(x, y, 0, x, y, r); [[0, .22], [.25, .18], [.5, .09], [.75, .025], [1, 0]].forEach(([q0, a0]) => gr.addColorStop(q0, `rgba(205,215,240,${a0})`)); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); } },
           c0[0] + u * (fx.spread ?? 3) + dr * (k % 2 ? 1 : -0.7), c0[1] + 0.05 * Math.sin(k * 2.3 + f * 0.03), c0[2] + 0.25 * Math.sin(k * 4.1), fx.w ?? 0.7, { asp: 2, order: 1 }), alphaTest: 0, alpha: (fx.alpha ?? 0.6) * (0.75 + 0.25 * Math.sin(f * 0.05 + k * 1.9)) }); } }
+      // kuku: { at: cue, p: [x,y,z], w, n, dir: 1|-1, grow, dur } — pop grafis kuku hitam panjang melengkung yang menjulur di lantai (2D, bukan prop/desain tokoh), sejak ep24
+      if (fx.type === 'kuku') { const f0 = at(fx.at), dur = fx.dur ?? 9999; if (f >= f0 && f < f0 + dur) { const gr = q(M.smooth(clamp((f - f0) / (fx.grow ?? 24))), 2), wb = q(Math.sin(f * 0.45), 1), n = fx.n ?? 3, dir = fx.dir ?? 1, c0 = pos3(fx.p);
+        out.push(card('ku' + n + dir + gr + wb, (g, dw) => { for (let k = 0; k < n; k++) { const x0 = dir > 0 ? 80 : dw - 80, y0 = 560 + k * 85, L = (1500 - k * 160) * gr, x1 = x0 + dir * L, y1 = 930 + wb * 10 * (k % 2 ? 1 : -1), cx = x0 + dir * L * 0.55, cy = 380 + k * 70;
+            const P = (t) => [(1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1, (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * cy + t * t * y1], top = [], bot = [];
+            for (let i = 0; i <= 24; i++) { const t = i / 24, [x, y] = P(t), [xa, ya] = P(Math.min(1, t + 0.01)), [xb, yb] = P(Math.max(0, t - 0.01)), dx = xa - xb, dy = ya - yb, l = Math.hypot(dx, dy) || 1, w = 46 * (1 - t) + 6;
+              top.push([x - dy / l * w, y + dx / l * w]); bot.push([x + dy / l * w, y - dx / l * w]); }
+            g.beginPath(); top.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); bot.reverse().forEach(([x, y]) => g.lineTo(x, y)); g.closePath();
+            g.fillStyle = '#1e1712'; g.strokeStyle = '#000000'; g.lineWidth = 10; g.lineJoin = 'round'; g.stroke(); g.fill();
+            g.beginPath(); for (let i = 2; i <= 20; i++) { const [x, y] = P(i / 24); i === 2 ? g.moveTo(x, y - 10) : g.lineTo(x, y - 10); } g.strokeStyle = 'rgba(150,120,95,0.55)'; g.lineWidth = 7; g.stroke(); } },
+          c0[0], c0[1], c0[2], fx.w ?? 0.5, { asp: 2, fog: false })); } }
       if (fx.type === 'steam') { const P = propPos(fx.on); for (let k = 0; k < 3; k++) { const t = ((f / 40) + k / 3) % 1;
         out.push(card('st' + k + q(t, 2), (g, dw) => { g.strokeStyle = `rgba(255,255,255,${0.55 * Math.sin(t * PI)})`; g.lineWidth = 28; g.lineCap = 'round'; g.beginPath();
           for (let y = 950; y > 200; y -= 30) { const x = dw / 2 + Math.sin(y * 0.012 + k * 2) * 80; y === 950 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke(); }, P[0] + (k - 1) * 0.08, P[1] + 0.35 + t * 0.15, P[2], 0.22, { asp: 0.6, fog: false })); } }
@@ -274,7 +284,7 @@ export function makeDirector(EP, CUE, TOTAL) {
   function update3d(api, f) {
     if (!R) init(api);
     for (const g of R.v.values()) g.visible = false; for (const g of R.props.values()) g.visible = false;
-    const s = shotIdx(f), c = camOf(s, f); R.fill.position.set(c.pos[0], c.pos[1] + 0.35, c.pos[2]);
+    const s = shotIdx(f), c = camOf(s, f); R.fill.position.set(c.pos[0], c.pos[1] + 0.35, c.pos[2]); R.fill.intensity = s.fill ?? 1.6;   // fill: intensitas lampu isi di kamera per shot (bawaan 1,6), sejak ep24
     for (const A of castAt(s, f)) { if (c.hide === A.name) continue; const g = variant(A.name, A.a);
       g.visible = true; g.position.set(...A.p); g.rotation.set(0, A.ry, 0); g.rotateX(A.lean); g.rotateZ(A.tilt);
       const s0 = (g.userData.s0 || 1) * (A.gk || 1); g.scale.set(s0, s0 * A.sq, s0);
