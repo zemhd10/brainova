@@ -54,7 +54,7 @@ Sumber yang dilihat saat cek: [Sunardi Hilang Diculik Genderuwo (Mojok)](https:/
 ## Metadata final
 
 ### YouTube Shorts
-Judul: Pak Wiryo Datang Dua Kali, Jangan Ikuti yang Kedua (51 karakter)
+Judul: Pak Wiryo Datang Dua Kali, Jangan Ikuti yang Kedua (50 karakter)
 Deskripsi:
 Jam satu Pak Wiryo pamit pulang. Jam dua dia datang lagi ke pos, diam saja, dan melambai mengajak Bimo ikut ke beringin.
 Follow Kampung Ngeri, besok ada cerita baru.
