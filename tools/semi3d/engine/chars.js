@@ -300,8 +300,10 @@ function face(g, sp, ps, t) {
   const ex = ps.expr || 'neutral'; const lk = ps.look || [0, 0]; const bl = ps.blink || 0;
   const eyeY = 268 + lk[1] * 6, ox = lk[0] * 9;
   const closed = ex === 'laugh' || ex === 'sleep' || bl >= 0.99;
+  const squeeze = ex === 'squint' || ex === 'sneeze'; // 25 Des 2026: mata terpejam rapat >< (mau bersin / bersin)
   for (const s of [-1, 1]) {
     const x = s * 54 + ox;
+    if (squeeze) { g.strokeStyle = OL; g.lineWidth = 8; g.lineJoin = 'round'; g.beginPath(); g.moveTo(x - s * 22, eyeY - 16); g.lineTo(x + s * 18, eyeY); g.lineTo(x - s * 22, eyeY + 16); g.stroke(); continue; }
     if (closed) { g.strokeStyle = OL; g.lineWidth = 7; g.beginPath(); if (ex === 'laugh') g.arc(x, eyeY + 8, 22, R(200), R(340)); else g.arc(x, eyeY - 4, 22, R(20), R(160)); g.stroke(); continue; }
     const shock = ex === 'shock' || ex === 'scared';
     const rxe = shock ? 24 : 25, rye = (shock ? 33 : 31) * (1 - bl * 0.85);
@@ -312,7 +314,7 @@ function face(g, sp, ps, t) {
   }
   // brows
   g.strokeStyle = shade(sp.hairCol || '#333', -0.2); g.lineWidth = sp.thickBrow ? 13 : 8;
-  const bro = { neutral: [0, 0], smile: [0, -2], grin: [-4, -4], shock: [-14, 0], scared: [-10, 10], frown: [8, -14], sad: [-6, 12], skeptic: [0, 0], worry: [-6, 12], talk: [-2, 0], laugh: [-6, 0], sleep: [0, 0], determined: [6, -12], curious: [0, 0], bored: [8, 0] }[ex] || [0, 0];
+  const bro = { neutral: [0, 0], smile: [0, -2], grin: [-4, -4], shock: [-14, 0], scared: [-10, 10], frown: [8, -14], sad: [-6, 12], skeptic: [0, 0], worry: [-6, 12], talk: [-2, 0], laugh: [-6, 0], sleep: [0, 0], determined: [6, -12], curious: [0, 0], bored: [8, 0], squint: [6, -10], sneeze: [-8, -12] }[ex] || [0, 0];
   for (const s of [-1, 1]) { const x = s * 54 + ox; let up = bro[0], tilt = bro[1]; if (ex === 'skeptic' && s === 1) up -= 12; if (ex === 'curious' && s === -1) up -= 16;
     g.beginPath(); g.moveTo(x - 20, eyeY - 46 + up - s * tilt * 0.5 * -1); g.quadraticCurveTo(x, eyeY - 54 + up, x + 20, eyeY - 46 + up + s * tilt * 0.5 * -1); g.stroke(); }
   // blush
@@ -339,6 +341,8 @@ function face(g, sp, ps, t) {
     case 'sleep': ell(g, mx, my, 6, 4); g.stroke(); break;
     case 'curious': ell(g, mx + 6, my + 2, 9, 8); fillStroke(g, '#5a1f28', 5); break;
     case 'bored': g.moveTo(mx - 20, my + 2); g.quadraticCurveTo(mx, my - 2, mx + 20, my + 4); g.stroke(); break;
+    case 'squint': ell(g, mx, my + 4, 12, 9); fillStroke(g, '#5a1f28', 5); break;
+    case 'sneeze': ell(g, mx, my + 10, 30, 26); fillStroke(g, '#5a1f28', 5); ell(g, mx, my + 22, 14, 7); g.fillStyle = '#e8737f'; g.fill(); break;
     default: g.arc(mx, my - 6, 14, R(35), R(145)); g.stroke();
   }
 }
@@ -433,6 +437,15 @@ function torso0(g, sp) {
 }
 
 /** Draw a character into g (design 600x1000). ps: pose state. */
+/** 25 Des 2026: masker snorkel kartun (lensa biru bening di atas kedua mata, bingkai kuning, tali hitam, pipa snorkel di sisi kanan penonton). */
+function snorkelMask(g, ps) { const lk = ps.look || [0, 0]; const ox = lk[0] * 9, ey = 268 + lk[1] * 6;
+  g.strokeStyle = '#1e1f26'; g.lineWidth = 16; g.beginPath(); g.moveTo(-150, ey - 30); g.quadraticCurveTo(-158, ey - 6, -150, ey + 14); g.stroke(); g.beginPath(); g.moveTo(150, ey - 30); g.quadraticCurveTo(158, ey - 6, 150, ey + 14); g.stroke();
+  g.beginPath(); g.roundRect(-118 + ox, ey - 62, 236, 116, 46); fillStroke(g, '#f2c230', 6);
+  g.beginPath(); g.roundRect(-104 + ox, ey - 50, 208, 92, 36); g.fillStyle = 'rgba(150,215,240,0.42)'; g.fill(); g.lineWidth = 4; g.strokeStyle = OL; g.stroke();
+  g.fillStyle = 'rgba(255,255,255,0.55)'; g.beginPath(); g.roundRect(-90 + ox, ey - 42, 60, 14, 7); g.fill();
+  g.beginPath(); g.moveTo(-12 + ox, ey + 42); g.quadraticCurveTo(ox, ey + 70, 12 + ox, ey + 42); fillStroke(g, '#f2c230', 5);
+  g.lineCap = 'round'; g.strokeStyle = OL; g.lineWidth = 30; g.beginPath(); g.moveTo(40, 352); g.quadraticCurveTo(150, 360, 158, 250); g.lineTo(162, 60); g.stroke();
+  g.strokeStyle = '#2bb3a3'; g.lineWidth = 20; g.stroke(); g.fillStyle = '#f2c230'; g.beginPath(); g.roundRect(146, 40, 34, 40, 8); g.fill(); g.lineWidth = 5; g.strokeStyle = OL; g.stroke(); g.lineCap = 'butt'; }
 export function drawChar(g, sp, ps = {}) {
   if (sp.hair === 'wavy') sp = { ...sp, _tuft: ps.tuft ?? (ps.expr === 'shock' ? 1 : 0) };
   const t = ps.t || 0, step = ps.step ?? null;
@@ -475,6 +488,7 @@ export function drawChar(g, sp, ps = {}) {
     if (sp.hair === 'bun') ball(g, 0, 210, 52, sp.hairCol); if (sp.hair === 'halfup') ball(g, 0, 190, 38, sp.hairCol); }
   else { if (!sp.faceless) face(g, sp, ps, t); else { ell(g, 0, 300, 120, 80); g.fillStyle = 'rgba(30,30,40,0.18)'; g.fill(); }
   hairFront(g, sp);
+  if (ps.mask) snorkelMask(g, ps);
   const fo = ps.foam || 0; if (fo > 0) { g.globalAlpha = fo; for (const [x, y, r] of [[-110, 330, 40], [-80, 375, 44], [-30, 398, 46], [30, 398, 46], [80, 375, 44], [110, 330, 40], [0, 372, 34], [-120, 290, 28], [120, 290, 28]]) { ell(g, x, y, r, r * 0.85); g.fillStyle = '#ffffff'; g.fill(); g.lineWidth = 4; g.strokeStyle = '#c8d0dc'; g.stroke(); }
     if (ps.foamCut) { g.save(); g.globalAlpha = 1; g.fillStyle = shade(sp.skin, 0.1); g.beginPath(); g.roundRect(-150 + 0, 300, ps.foamCut * 300, 120, 30); g.restore(); } g.globalAlpha = 1; } }
   if (sp.phones) { g.strokeStyle = OL; g.lineWidth = 22; g.beginPath(); g.arc(0, 250, 172, Math.PI * 1.08, Math.PI * 1.92); g.stroke(); g.strokeStyle = '#3a3e48'; g.lineWidth = 12; g.stroke();

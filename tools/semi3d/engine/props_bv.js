@@ -72,6 +72,14 @@ export function logo(g, dw, sub = '') {
   if (sub) { g.font = 'bold 100px sans-serif'; g.fillStyle = '#ffffff'; g.fillText(sub, dw / 2, 620); }
   g.textBaseline = 'alphabetic';
 }
+/** 25 Des 2026: penutup "FOLLOW BRAINOVA" (logo + ajakan follow) untuk video yang VO-nya tidak mengucapkan follow. */
+export function followLogo(g, dw) {
+  g.beginPath(); g.roundRect(60, 180, dw - 120, 640, 60); fillStroke(g, '#1d2340', 12);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  g.font = 'bold 130px sans-serif'; g.lineWidth = 18; g.strokeStyle = OL; g.strokeText('FOLLOW', dw / 2, 350); g.fillStyle = '#ffffff'; g.fillText('FOLLOW', dw / 2, 350);
+  g.font = 'bold 190px sans-serif'; g.lineWidth = 22; g.strokeText('BRAINOVA', dw / 2, 600); g.fillStyle = '#ffe81a'; g.fillText('BRAINOVA', dw / 2, 600);
+  g.textBaseline = 'alphabetic';
+}
 /** Phone screen that shows a recording: label + rec dot + optional speed badge. */
 export function recScreen(g, dw, opts = {}) {
   const x = 60, y = 60, w = dw - 120, h = 880;

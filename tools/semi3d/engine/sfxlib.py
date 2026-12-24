@@ -73,6 +73,9 @@ def sfx(name):
     if name == 'static': return hpf(noise(1.5, 0.05, 0.3), 1200) * 0.25
     if name == 'thunder': t = np.arange(int(2.8 * SR)) / SR; x = lpf(noise(2.8, 0.03, 2.0), 260) * (0.6 + 0.4 * np.sin(2 * np.pi * 1.7 * t) ** 2); return ad(x * 1.2, sfx('thud') * 0.8)
     if name == 'rain': x = hpf(lpf(noise(4.0, 0.6, 0.8), 5000), 700); return x * 0.35
+    if name == 'sneeze':  # 25 Des 2026: "ha-" (napas naik) lalu "CHIH" (desis), kartun
+        t = np.arange(int(0.32 * SR)) / SR; ha = lpf(noise(0.32, 0.15, 0.05), 900) * 0.35 + np.sin(2 * np.pi * np.cumsum(220 + 260 * t / 0.32) / SR) * env(len(t), 0.2, 0.05) * 0.12
+        ch = hpf(noise(0.4, 0.004, 0.3), 2500) * 0.9; return np.concatenate([ha, np.zeros(int(0.06 * SR)), ch])
     if name == 'type': return np.concatenate([np.concatenate([sfx('click') * 0.5, np.zeros(int(0.09 * SR))]) for _ in range(8)])
     raise KeyError(name)
 
